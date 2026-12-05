@@ -25,7 +25,9 @@ import unicodedata
 from functools import lru_cache
 
 # ---- G2P settings: the content phonemizer MUST use these exact values ------
-ESPEAK_LANG = {"es": "es-419", "fr": "fr-fr"}   # es-419 = Latin-American (seseo)
+# es-419 = Latin-American (seseo); en-us = General American, the accent most ESL
+# materials model.
+ESPEAK_LANG = {"es": "es-419", "fr": "fr-fr", "en": "en-us"}
 PHONE_SEP, WORD_SEP = " ", " | "
 G2P_VERSION = "espeak-ng-1.52"
 

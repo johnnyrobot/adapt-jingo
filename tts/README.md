@@ -87,6 +87,26 @@ download. **No model weights are committed to this repo**; fetch at deploy time:
 ./scripts/fetch_voice.sh es_MX-ald-medium
 ```
 
+## English clips rendered with Phonon
+
+English (ESL) "Hear it" clips come from [Phonon](https://ollama.com) `phonon:en`
+(31M, Apache-2.0) in Ollama. Ollama runs Phonon on Apple Silicon only (MLX), so the
+box never synthesizes English: render on the Mac and place the clips in the cache.
+
+```bash
+python3 scripts/render_phonon.py ../authoring/packs/en-explorations-1.tsv out/en --takes 3
+# keep one take per drill (score them through /practice-score), write out/en/manifest.tsv
+# as "<file>\t<lang>\t<text>", copy out/en to the box, then inside the container:
+python3 scripts/cache_place.py /path/to/out/en
+```
+
+The box needs an `en` entry in its voice map, or the cache key falls back to the
+default voice (`Mia`) and labels the clip as Polly's. On the Polly box that means
+`POLLY_VOICES='{"es":"Mia","fr":"Lea","en":"phonon-en"}'`. Keep `es` and `fr`
+unchanged so their cached clips keep their keys. Without Polly credentials the box
+is cache-only, so an English prompt that wasn't rendered gets a 503 and the button
+stays silent. Don't use `phonon:40m-en`: it is CC BY-NC 4.0.
+
 ## Single-word quality: carrier extraction (Gemini)
 
 Gemini reads a *lone* word with an unpredictable (sometimes English) accent and

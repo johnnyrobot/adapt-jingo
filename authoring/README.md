@@ -78,7 +78,23 @@ export JINGO_ENGINE_SRC=/path/to/other-checkout/engine/src
   python augment_spanish_pack.py <in_pack.json> <out_pack.json>
   ```
 
-Both scripts must be run with the G2P-capable venv described above — they
+- **`gen_word_records.py`** — writes one scorer record per line of a word or
+  sentence list (`<exercise_id>\t<text>`), for drills placed straight into a
+  book rather than imported as an ADAPT pack. Each record labels its word spans
+  with their text so the UI can colour whole words. espeak joins some English
+  words into one span ("I am" becomes `aɪɐm`); such a span is labelled with all
+  the words it covers ("I am"). Usage:
+  ```bash
+  python gen_word_records.py --words packs/en-explorations-1.tsv --out ./out --lang en
+  ```
+  Copy `out/en/` into the scorer's `JINGO_RECORDS_DIR`. No restart is needed.
+
+`packs/en-explorations-1.tsv` holds the English (ESL) drills for *Explorations 1:
+Grammar for the Experienced Beginner* (chapters 1–3), quoted from the book. The
+widget's prompt is the drill text, so write apostrophes as curly `’`. The widget
+reads a straight `'` as a quote mark when it picks the words "Hear it" speaks.
+
+All three scripts must be run with the G2P-capable venv described above — they
 `import jingo_engine` directly.
 
 ## The phoneme -> id vocabulary

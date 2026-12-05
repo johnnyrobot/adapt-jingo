@@ -31,6 +31,9 @@ jobs:
       - run: pip install ./engine pytest==8.2.0
       - run: python -m pytest -v
         working-directory: engine
+      # The authoring tests use a fake G2P, so they need only the engine.
+      - run: python -m pytest -v tests
+        working-directory: authoring
 
   service:
     runs-on: ubuntu-latest

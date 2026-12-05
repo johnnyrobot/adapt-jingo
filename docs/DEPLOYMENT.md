@@ -212,7 +212,7 @@ so run the `/score` smoke test in step 9 to confirm scoring works.
 `/score` expects a `problemJWT` (opaque to jingo — it's echoed back inside
 the signed `answerJWT`, ADAPT is the one that interprets it), an
 `exercise_id` that has a matching record under `JINGO_RECORDS_DIR` (e.g.
-`es-u1-l1-e1` for the seeded Spanish 1 pack), a `language` code (`es`, `fr`),
+`es-u1-l1-e1` for the seeded Spanish 1 pack), a `language` code (`es`, `fr`, `en`),
 and an `audio_url` your jingo container can reach:
 
 ```bash

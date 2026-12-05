@@ -10,3 +10,4 @@ engine/dist/
 .superpowers/
 # never commit deploy secrets (WEBWORK_JWT_SECRET, AWS keys); see docs/DEPLOYMENT.md
 .env
+build/

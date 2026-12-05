@@ -38,7 +38,8 @@ prompt via the optional [`tts/`](tts/) service. When ADAPT is configured with a 
 `pronunciation` question shows a **🔊 Hear it** button above the recorder — "listen, then
 record." It synthesizes on demand from the same text as the question (no per-word audio files
 to manage), caches the result, and the demo cache is pre-warmed so playback is instant.
-Spanish + French supported.
+Spanish and French are supported. English (ESL) clips are rendered ahead of time with Phonon;
+see [`tts/README.md`](tts/README.md#english-clips-rendered-with-phonon).
 
 The engine is pluggable via `TTS_ENGINE` (see [`tts/README.md`](tts/README.md)): the default
 is open-source **Kokoro-82M** (Apache-2.0). For the most natural voices, an optional

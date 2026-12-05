@@ -4,7 +4,8 @@
 for language-learning applications. Scoring runs over a CTranslate2 wav2vec2
 phone-CTC model — **torch-free at runtime** (just `numpy` + `ctranslate2`),
 fully offline on CPU. Spanish and French are calibrated today; the mechanics
-are language-agnostic given a phone-CTC model and a G2P front end.
+are language-agnostic given a phone-CTC model and a G2P front end. English (`en`,
+espeak `en-us`) records score with the same curve but have not been calibrated.
 
 License: **MIT** (see `LICENSE`).
 
