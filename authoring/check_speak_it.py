@@ -25,11 +25,11 @@ records for the pack must be in place. Requests are paced (--pace) to stay
 under the scorer's rate limit.
 """
 import argparse
+import http.client
 import io
 import json
 import sys
 import time
-import urllib.error
 import urllib.request
 import uuid
 import wave
@@ -137,7 +137,7 @@ def main():
                                     is_phonemes=(kind == "ph"))
         try:
             result = score(args.scorer, exercise_id, wav_bytes(samples, sr))
-        except (urllib.error.URLError, ValueError) as exc:
+        except (OSError, http.client.HTTPException, ValueError) as exc:  # OSError covers URLError and timeouts
             result = {"status": f"error: {exc}"}
         time.sleep(args.pace)
         if result.get("status") != "scored":
@@ -154,6 +154,10 @@ def main():
             result = say(voice, "text", text, ex_id)
             if result is None or not result.get("words"):
                 # No response, or no word labels to colour: nothing was checked.
+                if result is not None:
+                    print(f"  {'note' if voice in accents else 'FAIL'} {ex_id:28} {voice:11} no word labels")
+                    log.append({"check": "no-words", "exercise_id": ex_id, "voice": voice, "response": result})
+                    save()
                 failures += voice not in accents
                 continue
             red = red_words(result)

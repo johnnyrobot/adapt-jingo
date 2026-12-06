@@ -128,7 +128,7 @@ so a clip placed before the map changes lands under a key `/say` never looks up.
    ```bash
    cd /tmp
    docker exec jingo-tts rm -rf /tmp/en
-   docker cp out/en jingo-tts:/tmp/en
+   docker cp en jingo-tts:/tmp/en
    docker cp cache_place.py jingo-tts:/tmp/cache_place.py
    docker exec -e APP_DIR=/app jingo-tts python3 /tmp/cache_place.py /tmp/en
    ```
