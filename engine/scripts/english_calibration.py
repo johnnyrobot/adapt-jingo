@@ -304,6 +304,8 @@ def _with_english(cal, block: dict):
 def pick(train: list[dict], before) -> tuple[float, float, dict]:
     """Fewest clean words flagged on train, catching at least as many marked errors as before."""
     floor = evaluate(train, before, "en")["err_caught"]
+    if floor is None or evaluate(train, before, "en")["clean_flag"] is None:
+        raise SystemExit("train needs both clean and error-marked words")
     best = None
     for q in GRID_Q:
         for target in GRID_TARGET:
@@ -326,7 +328,8 @@ def speaker_range(utts: list[dict], before, after, reps: int = 300) -> dict:
         sample = [u for s in (rng.choice(speakers) for _ in speakers) for u in by[s]]
         a, b = evaluate(sample, before, "en"), evaluate(sample, after, "en")
         for k in a:
-            diffs[k].append(b[k] - a[k])
+            if a[k] is not None and b[k] is not None:  # a sample can lack a class
+                diffs[k].append(b[k] - a[k])
     lo, hi = int(0.025 * reps), math.ceil(0.975 * reps) - 1
     return {k: (round(sorted(v)[lo], 4), round(sorted(v)[hi], 4)) for k, v in diffs.items()}
 

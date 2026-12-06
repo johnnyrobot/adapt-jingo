@@ -57,7 +57,7 @@ speakers.
   ratio raised before the shared curve, so it isn't marked down when experts
   rated it correct. Shifts are never negative, so a perfect sound still scores
   100.
-- **R-coloured vowels are unchanged.** ɚ, ɜː, ɑːɹ, ɔːɹ, ɛɹ, ɪɹ, ʊɹ and aɪɚ are
+- **R-coloured vowels are unchanged.** ɚ, ɜː, ɑːɹ, ɔːɹ, oːɹ, ɛɹ, ɪɹ, ʊɹ and aɪɚ are
   scored as before, as the owner chose. The corpus's reference is non-rhotic,
   so fitted shifts would in effect accept non-rhotic vowels.
 - **Which sounds are judged.** The Spanish/French skip rules don't apply: they
