@@ -1,8 +1,12 @@
 """Place carrier-extracted word clips (from gen_carrier_words.py) into the
 jingo-tts disk cache under the exact key the service computes, so /say serves
-them. Run on the deploy host with the same engine/voice env as the container:
+them. Run it INSIDE the container, so it sees the container's own engine,
+voice map and TTS_RATE (on the host it would miss them and orphan every clip):
 
-    TTS_ENGINE=polly python3 cache_place.py /path/to/words_dir
+    docker exec jingo-tts rm -rf /tmp/words
+    docker cp words_dir jingo-tts:/tmp/words
+    docker cp cache_place.py jingo-tts:/tmp/cache_place.py
+    docker exec -e APP_DIR=/app jingo-tts python3 /tmp/cache_place.py /tmp/words
 
 The words_dir must contain the clips + a manifest.tsv of "<file>\t<lang>\t<word>".
 Keeps the service itself unchanged — this is a build-time cache-population step.
