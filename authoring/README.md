@@ -105,7 +105,7 @@ export JINGO_ENGINE_SRC=/path/to/other-checkout/engine/src
   ```
 
 `packs/en-explorations-1.tsv` holds the English (ESL) drills for *Explorations 1:
-Grammar for the Experienced Beginner* (chapters 1–3), quoted from the book. The
+Grammar for the Experienced Beginner* (chapters 1–4), quoted from the book. The
 widget's prompt is the drill text, so write apostrophes as curly `’`, as the book
 does. When the widget picks the words "Hear it" speaks, a straight `'` can open a
 quote and cut the prompt short ("They're … isn't" would play only "re … isn");

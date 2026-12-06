@@ -115,7 +115,7 @@ so a clip placed before the map changes lands under a key `/say` never looks up.
    sounded like "thins", and a vowel Kokoro put before "sleeps" and "fixes".
 3. Check the clips (needs `mlx-whisper` for the words check):
    ```bash
-   python3 scripts/check_clips.py out/en --alias tatiana=tatyana
+   python3 scripts/check_clips.py out/en --alias tatiana=tatyana --alias "parent's=parents'"
    ```
    Every clip must pass: the right words, no added vowel, no cut-off, no
    distortion, even volume and pace. Then listen to a few.

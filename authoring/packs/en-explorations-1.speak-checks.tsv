@@ -39,3 +39,9 @@ en-x1-c3-sleeps	sleeps	ph	slˈɪps	long ee said short ("slips")
 en-x1-c3-lives-sister	lives	text	He leaves with his sister.	short i said long ("leaves")
 en-x1-c3-lives-sister	lives	ph	hiː lˈɪbz wɪð hɪz sˈɪstɚ.	v said as b
 en-x1-c1-she-is-young	She	ph	sˈiː ɪz jˈʌŋ.	sh said as s ("see")
+# Chapter 4: the progressive needs BE + -ing; a stative verb stays simple
+en-x1-c4-studying-grammar	studying	text	You are study grammar this term.	present progressive needs -ing
+en-x1-c4-living-valley	living	text	I am live in Happy Valley.	present progressive needs -ing
+en-x1-c4-working-cashier	working	text	I am work as a cashier.	present progressive needs -ing
+en-x1-c4-planning-party	planning	text	We are plan John’s party right now.	present progressive needs -ing
+en-x1-c4-ahmed-cake	eats	text	Ahmed always eat cake at his birthday party.	third person singular -s

@@ -1,5 +1,5 @@
 # English drills for "Explorations 1: Grammar for the Experienced Beginner"
-# (Caisse, Emens-Hesslink, Rueda; CC BY-NC-SA 4.0), chapters 1-3. Every prompt
+# (Caisse, Emens-Hesslink, Rueda; CC BY-NC-SA 4.0), chapters 1-4. Every prompt
 # is quoted from the book (one joins the A and B lines of a dialogue example),
 # which writes apostrophes curly (’). Keep them
 # curly: see authoring/README.md for why a straight ' breaks "Hear it".
@@ -57,3 +57,22 @@ en-x1-c3-drink-coffee	Does he drink coffee in the morning? No, he doesn’t
 # Chapter 3: the story (Yuri & Palani)
 en-x1-c3-bike-school	I bike to school, but Palani drives to school.
 en-x1-c3-takes-shower	I take a shower in the morning, but Palani takes a shower at night.
+# Chapter 4: simple present or present progressive (uses table)
+en-x1-c4-gets-older	Everyone gets older.
+en-x1-c4-getting-older	You are getting older right now.
+en-x1-c4-ahmed-cake	Ahmed always eats cake at his birthday party.
+en-x1-c4-studying-grammar	You are studying grammar this term.
+# Chapter 4: signal words (Activity 4.6 examples)
+en-x1-c4-alex-party	Alex always has a party at his parent’s house.
+en-x1-c4-planning-party	We are planning John’s party right now.
+# Chapter 4: think, stative or active (Snapshot)
+en-x1-c4-think-spicy	I think that Thai food is too spicy.
+en-x1-c4-thinking-sister	I’m thinking about my sister today.
+# Chapter 4: short answers (examples)
+en-x1-c4-kids-fun	Are the kids having fun? Yes, they are.
+en-x1-c4-halloween	Do you like to celebrate Halloween? Yes, I do.
+# Chapter 4: temporary state (examples)
+en-x1-c4-live-valley	I live in Happy Valley.
+en-x1-c4-living-valley	I am living in Happy Valley.
+en-x1-c4-work-cashier	I work as a cashier.
+en-x1-c4-working-cashier	I am working as a cashier.
