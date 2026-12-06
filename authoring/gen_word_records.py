@@ -46,15 +46,62 @@ def slug_id(word, lang):
 _WORD_TOKEN_RE = re.compile(r"[^\W\d_][\w'’-]*", re.UNICODE)
 
 
-def _attach_word_text(text, spans):
+# How far a group's isolated pronunciation may differ in length from the espeak
+# span it is matched to. Connected speech reduces words ("and" ænd -> ɐn), so an
+# exact match is too strict; one sound either way still pins the alignment.
+_SPAN_LEN_TOLERANCE = 1
+
+
+def _group_tokens(tokens, spans, lang_code, g2p):
+    """Split `tokens` into len(spans) consecutive groups whose isolated phone
+    counts best fit the span lengths. Returns the groups, or None when no split
+    keeps every group within _SPAN_LEN_TOLERANCE of its span."""
+    lengths = [sum(len(w) for w in g2p(tok, lang_code)) for tok in tokens]
+    n_tok, n_span = len(tokens), len(spans)
+    inf = float("inf")
+    # best[i][j]: least total deviation placing the first j tokens in the first i spans.
+    best = [[inf] * (n_tok + 1) for _ in range(n_span + 1)]
+    back = [[None] * (n_tok + 1) for _ in range(n_span + 1)]
+    best[0][0] = 0
+    for i in range(1, n_span + 1):
+        want = spans[i - 1]["len"]
+        for j in range(i, n_tok + 1):
+            for k in range(i - 1, j):           # span i covers tokens k..j-1
+                if best[i - 1][k] == inf:
+                    continue
+                dev = abs(sum(lengths[k:j]) - want)
+                if dev <= _SPAN_LEN_TOLERANCE and best[i - 1][k] + dev < best[i][j]:
+                    best[i][j] = best[i - 1][k] + dev
+                    back[i][j] = k
+    if best[n_span][n_tok] == inf:
+        return None
+    groups, j = [], n_tok
+    for i in range(n_span, 0, -1):
+        k = back[i][j]
+        groups.append(tokens[k:j])
+        j = k
+    return groups[::-1]
+
+
+def _attach_word_text(text, spans, lang_code=None, g2p=None):
     """Label each espeak word-span with its source token so the UI can colour
-    real words. espeak only ever MERGES tokens across elisions (e.g. "Qu'est-ce
-    que" -> one span), never splits one, so equal counts make a 1:1 zip safe. On
-    a mismatch we leave text off and the UI falls back to the flat per-sound view."""
+    real words. espeak never splits a token, but it MERGES some: across elisions
+    (French "Qu'est-ce que") and across English function words ("I am" -> one
+    span, aɪɐm). Equal counts make a 1:1 zip safe. With fewer spans than tokens
+    and a G2P to measure the tokens, each span is labelled with the words it
+    covers ("I am"). When the lengths can't be matched, text is left off and the
+    UI falls back to the flat per-sound view."""
     tokens = _WORD_TOKEN_RE.findall(text or "")
-    if spans and len(tokens) == len(spans):
+    if not spans:
+        return spans
+    if len(tokens) == len(spans):
         for span, tok in zip(spans, tokens):
             span["text"] = tok
+    elif len(tokens) > len(spans) and g2p is not None:
+        groups = _group_tokens(tokens, spans, lang_code, g2p)
+        if groups is not None:
+            for span, group in zip(spans, groups):
+                span["text"] = " ".join(group)
     return spans
 
 
@@ -62,7 +109,7 @@ def record(word, lang, g2p):
     rec = phonetics_for(word, lang, g2p, str(DEFAULT_VOCAB_PATH))
     if rec.get("coverage", 0) < 1.0:
         return None, rec.get("unknown")
-    words = _attach_word_text(word, rec.get("words", []))
+    words = _attach_word_text(word, rec.get("words", []), rec.get("espeak_voice"), g2p)
     return {
         "lang": rec.get("lang", lang), "phones": rec["phones"], "ids": rec["ids"],
         "words": words, "coverage": rec.get("coverage", 1.0),

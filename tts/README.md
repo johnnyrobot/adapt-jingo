@@ -87,6 +87,59 @@ download. **No model weights are committed to this repo**; fetch at deploy time:
 ./scripts/fetch_voice.sh es_MX-ald-medium
 ```
 
+## English clips rendered with Kokoro
+
+English (ESL) "Hear it" clips use Kokoro's American voice `af_heart` (Apache-2.0).
+The live box runs Polly with no credentials, so it serves only cached clips: render
+on the Mac, check the clips, then place them in the box's cache. (Phonon's English
+voices were tried first and sound British, so learners copying them scored lower
+against the American references; `phonon:40m-en` is also CC BY-NC 4.0.)
+
+Steps, in this order. The voice map comes first: the cache key includes the voice,
+so a clip placed before the map changes lands under a key `/say` never looks up.
+
+1. Give the box an `en` voice. Without one the key falls back to the default voice
+   (`Mia`) and labels the clip as Polly's. On the Polly box, add
+   `POLLY_VOICES: '{"es":"Mia","fr":"Lea","en":"kokoro-af_heart"}'` to the
+   service's environment and recreate the container. Keep `es` and `fr` unchanged
+   so their cached clips keep their keys.
+2. Render on the Mac with the service's requirements, `ffmpeg` on the PATH and
+   the Kokoro model (`./scripts/fetch_kokoro.sh`). `--rate` is the box's `TTS_RATE`. The script
+   writes the clips and `manifest.tsv`:
+   ```bash
+   python3 scripts/render_clips.py ../authoring/packs/en-explorations-1.tsv out/en --rate 0.9 \
+     --say-as "en-x1-c1-not-thin=We are not thin" \
+     --trim-onset en-x1-c3-sleeps --trim-onset en-x1-c3-fixes
+   ```
+   The two options repair what the check below found in this pack: a breath that
+   sounded like "thins", and a vowel Kokoro put before "sleeps" and "fixes".
+3. Check the clips (needs `mlx-whisper` for the words check):
+   ```bash
+   python3 scripts/check_clips.py out/en --alias tatiana=tatyana --alias "parent's=parents'"
+   ```
+   Every clip must pass: the right words, no added vowel, no cut-off, no
+   distortion, even volume and pace. Then listen to a few.
+4. Place the clips from inside the container, so the key uses the container's own
+   settings (voice map, `TTS_RATE`). Copy the clips and the script to the box
+   first (for example `scp -r out/en scripts/cache_place.py <box>:/tmp/`), then run
+   these on the box. The image ships only `app/`, so they go into the container
+   too. Remove any earlier copy, or `docker cp` nests the new one inside it and
+   the old clips are placed:
+   ```bash
+   cd /tmp
+   docker exec jingo-tts rm -rf /tmp/en
+   docker cp en jingo-tts:/tmp/en
+   docker cp cache_place.py jingo-tts:/tmp/cache_place.py
+   docker exec -e APP_DIR=/app jingo-tts python3 /tmp/cache_place.py /tmp/en
+   ```
+   Running `cache_place.py` on the host instead misses the container's environment
+   and orphans every clip.
+
+Without Polly credentials the box is cache-only, so an English prompt that wasn't
+rendered gets a 503 and the button stays silent. If Polly credentials are added
+later, an unrendered English prompt goes to Polly with voice `kokoro-af_heart`,
+which Polly rejects (500): render it first, or map `en` to a real Polly voice.
+
 ## Single-word quality: carrier extraction (Gemini)
 
 Gemini reads a *lone* word with an unpredictable (sometimes English) accent and

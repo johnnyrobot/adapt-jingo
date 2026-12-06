@@ -78,7 +78,40 @@ export JINGO_ENGINE_SRC=/path/to/other-checkout/engine/src
   python augment_spanish_pack.py <in_pack.json> <out_pack.json>
   ```
 
-Both scripts must be run with the G2P-capable venv described above — they
+- **`gen_word_records.py`** — writes one scorer record per line of a word or
+  sentence list (`<exercise_id>\t<text>`), for drills placed straight into a
+  book rather than imported as an ADAPT pack. Each record labels its word spans
+  with their text so the UI can colour whole words. espeak joins some English
+  words into one span ("I am" becomes `aɪɐm`); such a span is labelled with all
+  the words it covers ("I am"). Usage:
+  ```bash
+  python gen_word_records.py --words packs/en-explorations-1.tsv --out ./out --lang en
+  ```
+  Copy `out/en/` into the scorer's `JINGO_RECORDS_DIR`. No restart is needed.
+
+- **`check_speak_it.py`** — checks a running scorer against a pack: synthetic
+  speakers (Kokoro) read every drill correctly, and no word may turn red; then
+  they read each learner error in `packs/<pack>.speak-checks.tsv` (a dropped
+  BE verb, -ing or -s; /z/ said /s/; ship/sheep), and the target word must turn
+  amber or red, as the widget colours it. Unlike the scripts above it needs no
+  G2P: install `kokoro-onnx` and `numpy`, fetch the model with
+  `../tts/scripts/fetch_kokoro.sh`, and place the pack's records on the scorer
+  first. It is a regression check, not a calibration: real learner speech with
+  human scores is the measure of accuracy.
+  ```bash
+  python check_speak_it.py --pack packs/en-explorations-1.tsv \
+      --cases packs/en-explorations-1.speak-checks.tsv \
+      --scorer https://<scorer>/practice-score --kokoro-dir ../tts/kokoro
+  ```
+
+`packs/en-explorations-1.tsv` holds the English (ESL) drills for *Explorations 1:
+Grammar for the Experienced Beginner* (chapters 1–4), quoted from the book. The
+widget's prompt is the drill text, so write apostrophes as curly `’`, as the book
+does. When the widget picks the words "Hear it" speaks, a straight `'` can open a
+quote and cut the prompt short ("They're … isn't" would play only "re … isn");
+a curly `’` never opens one.
+
+The first three scripts must be run with the G2P-capable venv described above — they
 `import jingo_engine` directly.
 
 ## The phoneme -> id vocabulary
