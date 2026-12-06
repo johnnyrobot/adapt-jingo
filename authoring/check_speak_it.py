@@ -157,7 +157,7 @@ def main():
                 # No response, no word labels, or no word with a judged sound: nothing was checked.
                 if result is not None:
                     print(f"  {'note' if voice in accents else 'FAIL'} {ex_id:28} {voice:11} no judged words")
-                    log.append({"check": "no-words", "exercise_id": ex_id, "voice": voice, "response": result})
+                    log.append({"check": "no-judged-words", "exercise_id": ex_id, "voice": voice, "response": result})
                     save()
                 failures += voice not in accents
                 continue
