@@ -152,10 +152,11 @@ def main():
     for ex_id, text in drills:
         for voice in voices + accents:
             result = say(voice, "text", text, ex_id)
-            if result is None or not result.get("words"):
-                # No response, or no word labels to colour: nothing was checked.
+            judged = result is not None and any(b != NA for _, b, _ in word_bands(result))
+            if not judged:
+                # No response, no word labels, or no word with a judged sound: nothing was checked.
                 if result is not None:
-                    print(f"  {'note' if voice in accents else 'FAIL'} {ex_id:28} {voice:11} no word labels")
+                    print(f"  {'note' if voice in accents else 'FAIL'} {ex_id:28} {voice:11} no judged words")
                     log.append({"check": "no-words", "exercise_id": ex_id, "voice": voice, "response": result})
                     save()
                 failures += voice not in accents
@@ -188,7 +189,7 @@ def main():
             caught += hit
             failures += not hit
             log.append({"check": "learner-error", "exercise_id": ex_id, "voice": voice, "said": said,
-                        "target": target, "band": b, "avg": avg, "why": why})
+                        "target": target, "band": b, "avg": avg, "why": why, "response": result})
             save()
             shown = f"{avg:.0f}" if avg is not None else "-"
             print(f"  {'ok  ' if hit else 'MISS'} {ex_id:28} {voice:11} {said!r:40} {target}: {b} {shown}  ({why})")

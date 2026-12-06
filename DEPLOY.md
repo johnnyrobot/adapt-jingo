@@ -207,7 +207,8 @@ the pre-warm script drifted from the service — it lacked the Polly engine tier
 and the rate component — so on a Polly box with a non-default rate, **every clip
 it placed landed at a key the service never looks up.** The script now imports
 the service's own `app.clip_key`, which is why it must run with the container's
-own environment. Run it inside the container, not on the host:
+own environment. Run it inside the container, not on the host, from the
+repository root:
 
 ```bash
 docker exec jingo-tts rm -rf /tmp/words
