@@ -64,11 +64,19 @@ def test_unaligned_sound_still_scores_zero():
     assert calibrate(float("-inf") + 3.0) == 0.0
 
 
+def test_scorer_uses_the_curve_of_its_own_calibration():
+    cal = replace(load_calibration(), curve_midpoint=-1.0)
+    res, _ = score(["ɪ"], 2.0, lang="es", cal=cal)
+    raw = res.phoneme_scores[0].ratio
+    assert res.phoneme_scores[0].score == round(calibrate(raw, -1.0, cal.curve_slope), 1)
+    assert res.phoneme_scores[0].score != round(calibrate(raw), 1)
+
+
 @pytest.mark.parametrize("lang", ["es", "fr", None, "de"])
 def test_languages_without_an_entry_match_the_global_settings(lang):
     cal = load_calibration()
     for phone in VOCAB:
-        assert cal.phone_shift(lang, phone) == 0.0
+        assert cal.phone_shift(phone, lang) == 0.0
         assert cal.phone_is_reliable(phone, lang) == cal.phone_is_reliable(phone)
         for frames, reliable in ((0, True), (3, True), (3, False)):
             assert (cal.phone_uncertainty(phone, 70.0, frames, reliable=reliable, lang=lang)
@@ -92,12 +100,15 @@ def test_english_judges_sounds_the_spanish_and_french_bands_skipped():
         assert cal.phone_uncertainty(phone, 90.0, 3, reliable=True)["abstain"] is True
         en = cal.phone_uncertainty(phone, 90.0, 3, reliable=cal.phone_is_reliable(phone, "en"), lang="en")
         assert en["abstain"] is False, phone
+        assert en["band"] == cal.uncertainty.default_band  # no English bands
 
 
 def test_english_skip_list_replaces_the_global_one():
     cal = load_calibration()
-    assert not cal.phone_is_reliable("ɜː") and cal.phone_is_reliable("ɜː", "en")
-    assert not cal.phone_is_reliable("ᵻ", "en")
+    assert not cal.phone_is_reliable("dʒ") and cal.phone_is_reliable("dʒ", "en")
+    assert cal.phone_is_reliable("ᵻ") and not cal.phone_is_reliable("ᵻ", "en")
+    assert not cal.phone_is_reliable("ɜː", "en")  # r-coloured vowels stay as in v1.3
+    assert cal.phone_is_reliable("ɔː", "en")
     u = cal.phone_uncertainty("ᵻ", 90.0, 3, reliable=False, lang="en")
     assert u["abstain"] is True and u["reason"] == "quarantined_phone"
 
@@ -111,9 +122,16 @@ def test_english_payload_counts_z_in_the_word_score():
     assert payload["word_scores"][0]["reliable"] is True
 
 
-def test_packaged_english_entry_is_complete():
+R_COLOURED = {"ɚ", "ɜː", "ɑːɹ", "ɔːɹ", "ɛɹ", "ɪɹ", "ʊɹ", "aɪɚ", "aʊɚ", "oːɹ"}
+
+
+def test_packaged_english_entry():
     en = load_calibration().languages["en"]
-    assert len(en.phone_shifts) > 40 and all(-3.0 <= v <= 3.0 for v in en.phone_shifts.values())
-    assert en.unreliable_phones == frozenset({"ᵻ"})
-    assert en.max_abstain_band == 100.0 and en.phone_bands
-    assert set(en.phone_bands) == set(en.phone_shifts)
+    assert len(en.phone_shifts) > 20 and set(en.phone_shifts) <= set(VOCAB)
+    # Shifts only forgive, so a perfect English sound still scores 100.
+    assert all(0.0 < v <= 3.0 for v in en.phone_shifts.values())
+    assert all(round(calibrate(min(0.0, v)), 1) == 100.0 for v in en.phone_shifts.values())
+    assert not set(en.phone_shifts) & R_COLOURED  # scored as in v1.3
+    assert not set(en.phone_shifts) & en.unreliable_phones
+    assert en.unreliable_phones == frozenset({"ᵻ", "ɜː"})
+    assert en.phone_bands == {}

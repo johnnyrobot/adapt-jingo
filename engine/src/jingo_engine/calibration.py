@@ -54,8 +54,8 @@ class LanguageCalibration:
     # score = curve(min(0, ratio + shift)).
     phone_shifts: dict[str, float] = field(default_factory=dict)
     unreliable_phones: frozenset[str] | None = None
+    # {} means no bands for this language: every sound gets the default band.
     phone_bands: dict[str, PhoneUncertaintyBand] | None = None
-    max_abstain_band: float | None = None
 
 
 @dataclass(frozen=True)
@@ -73,7 +73,7 @@ class Calibration:
     def _language(self, lang: str | None) -> LanguageCalibration | None:
         return self.languages.get(lang) if lang else None
 
-    def phone_shift(self, lang: str | None, phone: str) -> float:
+    def phone_shift(self, phone: str, lang: str | None = None) -> float:
         language = self._language(lang)
         return language.phone_shifts.get(phone, 0.0) if language else 0.0
 
@@ -103,12 +103,8 @@ class Calibration:
 
         language = self._language(lang)
         bands = cfg.phone_bands
-        max_abstain_band = cfg.max_abstain_band
-        if language is not None:
-            if language.phone_bands is not None:
-                bands = language.phone_bands
-            if language.max_abstain_band is not None:
-                max_abstain_band = language.max_abstain_band
+        if language is not None and language.phone_bands is not None:
+            bands = language.phone_bands
 
         band_info = bands.get(phone) or bands.get(_phone_base(phone))
         n = band_info.n if band_info else 0
@@ -129,7 +125,7 @@ class Calibration:
         elif frames < cfg.min_frames:
             abstain = True
             reason = "too_few_frames"
-        elif band > max_abstain_band:
+        elif band > cfg.max_abstain_band:
             if _phone_base(phone) in cfg.wide_band_score_phones:
                 reason = "wide_native_band_scoring_enabled"
             else:
@@ -181,7 +177,6 @@ def _load_language(raw: dict) -> LanguageCalibration:
         phone_shifts={str(p): float(v) for p, v in raw.get("phone_shifts", {}).items()},
         unreliable_phones=frozenset(unreliable) if unreliable is not None else None,
         phone_bands=_load_bands(unc["phone_bands"]) if "phone_bands" in unc else None,
-        max_abstain_band=_maybe_float(unc.get("max_abstain_band")),
     )
 
 

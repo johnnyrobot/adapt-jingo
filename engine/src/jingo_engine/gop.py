@@ -208,7 +208,7 @@ class GopResult:
 class GopScorer:
     """Loads a converted wav2vec2 phoneme-CTC model and scores utterances."""
 
-    # Source of the per-language sound shifts; Engine passes its own.
+    # The curve and per-language sound shifts; Engine passes its own calibration.
     _cal: Calibration = _CAL
 
     def __init__(self, ct2_model_dir: str, vocab_path: str, *, device: str = "cpu",
@@ -315,8 +315,9 @@ class GopScorer:
                 ratio = float((plp[frames] - per_frame_max[frames]).mean())
                 nframes = int(len(frames))
             # The shift moves only the score; the reported ratio stays the raw evidence.
-            shift = self._cal.phone_shift(phonetics.get("lang"), phones[i])
-            scores.append(PhonemeScore(phones[i], round(calibrate(ratio + shift), 1),
+            shift = self._cal.phone_shift(phones[i], phonetics.get("lang"))
+            score = calibrate(ratio + shift, self._cal.curve_midpoint, self._cal.curve_slope)
+            scores.append(PhonemeScore(phones[i], round(score, 1),
                                        nframes, round(logpost, 3), round(ratio, 3)))
 
         word_scores = self._aggregate_words(scores, phonetics.get("words", []))

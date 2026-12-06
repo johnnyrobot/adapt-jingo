@@ -30,9 +30,12 @@ print(payload["overall"], payload["weak_tags"])
 scored against:
 
 ```python
-{"phones": ["b", "o", "l", "a"], "ids": [54, 27, 31, 5],
+{"lang": "es", "phones": ["b", "o", "l", "a"], "ids": [54, 27, 31, 5],
  "words": [{"start": 0, "len": 4, "phones": [...]}]}   # word spans optional
 ```
+
+`lang` picks that language's settings from the calibration file (see below); a
+record without it is scored with the global settings.
 
 ## Model asset — not bundled
 
@@ -44,25 +47,36 @@ converted to CTranslate2 int8) is **not** bundled with this package. Point
 ## English calibration
 
 English has its own settings under `languages.en` in the calibration file;
-Spanish and French have no entry and are scored exactly as before. They are fitted
-on speechocean762 (Zhang et al., Interspeech 2021, CC BY 4.0): adult learners,
-all Mandarin L1, each sound rated 0-2 by five experts.
+Spanish and French have no entry and are scored exactly as before. The English
+settings are fitted on speechocean762 (Zhang et al., Interspeech 2021, CC BY
+4.0): adult learners, all Mandarin L1, each sound rated 0-2 by five experts.
+They are fitted on the 67 train-split speakers and checked on the 61 test-split
+speakers.
 
-- **Shifts.** Each sound's raw GOP ratio is shifted before the shared curve, so
-  that sounds the model finds hard (schwa, flap t, th, r-coloured vowels) are not
-  marked down when experts rated them correct.
+- **Shifts.** A sound the model finds hard (schwa, flap t, th) gets its raw GOP
+  ratio raised before the shared curve, so it isn't marked down when experts
+  rated it correct. Shifts are never negative, so a perfect sound still scores
+  100.
+- **R-coloured vowels are unchanged.** ɚ, ɜː, ɑːɹ, ɔːɹ, ɛɹ, ɪɹ, ʊɹ and aɪɚ are
+  scored as before, as the owner chose. The corpus's reference is non-rhotic,
+  so fitted shifts would in effect accept non-rhotic vowels.
 - **Which sounds are judged.** The Spanish/French skip rules don't apply: they
   skipped 26% of English sounds, including z, so /z/ said as /s/ was never
-  caught. English skips only ᵻ (the -es vowel), whose correct and wrong
-  instances the model can't tell apart (AUC 0.68).
+  caught. English skips ᵻ (the -es vowel), whose correct and wrong instances
+  the model can't tell apart (AUC 0.68), and ɜː, which was already skipped. No
+  English sound is skipped for its band; every one gets the default band.
 - **Results on held-out speakers**, words coloured as the ADAPT widget does:
-  words experts rated correct shown red 20.2% → 8.8%; words with an
-  expert-marked error flagged 80.3% → 79.7% (no measurable change).
+  - Words the experts rated correct, shown red: 20.2% → 12.0%.
+  - The same words, shown red or amber: 28.3% → 20.6%.
+  - Words with an expert-marked error, shown red or amber: 80.3% → 79.7%. The
+    95% range over speakers is −3.2 to +2.0 points, so there is no measurable
+    change.
 - **Known gaps.** Added sounds (an extra vowel, "eschool") are not scored. th
   said as d is accepted (the global ð/d class). th said as t is forgiven more
   often than before.
 
-`scripts/english_calibration.py` reproduces the fit and the numbers.
+`scripts/english_calibration.py` reproduces the fit: it picks the settings on
+the train split and prints the held-out numbers and their range over speakers.
 
 ## Accuracy disclaimer
 

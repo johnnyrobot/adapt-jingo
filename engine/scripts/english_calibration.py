@@ -13,14 +13,16 @@ Steps, each reading the previous step's output under <work>/<split>/:
        train/test parquet from https://huggingface.co/datasets/mispeech/speechocean762
        -> audio/*.wav, items.json (expert labels), drills.tsv
   2. records: run authoring/gen_word_records.py on drills.tsv with --lang en
-       (English G2P records, espeak en-us), into <work>/<split>/records
+       (English G2P records, espeak en-us; English support came with the
+       English drills, LT-600), into <work>/<split>/records
   3. score  <model_dir> <work> <split>
        -> raw.jsonl: each sound's raw GOP ratio, scored with no English settings
   4. align  <work> <split>
        -> labeled.jsonl: each scored sound with the expert accuracy of the
           ARPAbet sound(s) it lines up with
   5. fit    <work> [--out en.json]
-       -> the languages.en block, and held-out numbers against the current file
+       -> picks Q and TARGET on train, prints the languages.en block's held-out
+          numbers against the current file and their 95% range over speakers
 
 Needs pyarrow (prep) and this package with ctranslate2 (score). Scores depend
 slightly on the CPU's int8 kernels, so refit on the hardware you report from.
@@ -33,15 +35,23 @@ import collections
 import json
 import math
 import os
+import random
 import statistics
 import sys
 
 GOOD, BAD = 1.6, 0.6  # mean expert accuracy (0-2): correct at or above, wrong at or below
-# Chosen on train (see fit): the q-th percentile of a sound's ratio over
-# expert-correct instances goes to the ratio the curve maps to TARGET.
-# MIN_AUC 0.70 and 0.75 tie on train; 0.75 would also skip ɔ, and the engine's
-# skip list ignores length marks, so it would take ɔː (AUC 0.91) with it.
-Q, TARGET, SHRINK_K, CAP, MIN_AUC, MIN_WRONG = 0.1, 85.0, 30, 3.0, 0.70, 10
+# A sound's shift moves the q-th percentile of its ratio over expert-correct
+# instances to the ratio the curve maps to target; fit picks q and target on train.
+GRID_Q, GRID_TARGET = (0.05, 0.1, 0.2, 0.3), (60.0, 75.0, 85.0, 90.0, 95.0)
+SHRINK_K, CAP, MIN_WRONG = 30, 3.0, 10
+# Skip a sound whose correct and wrong instances separate with AUC below this.
+# ɔ (0.75) is kept: the engine's skip list ignores length marks, so skipping ɔ
+# would also skip ɔː (AUC 0.91).
+MIN_AUC = 0.70
+# The owner kept r-coloured vowels as v1.3 scores them: no shift, and ɜː (in
+# v1.3's skip list) stays skipped. speechocean762's reference is non-rhotic, so
+# shifts fitted on these sounds would in effect accept non-rhotic vowels.
+STILL_SKIPPED = ("ɜː",)
 
 
 # ---------------------------------------------------------------- prep
@@ -177,7 +187,7 @@ def align(work: str, split: str) -> None:
             for w in d["words"]:
                 toks = [t.strip(".,!?;:").lower() for t in (w["text"] or "").split()]
                 cover = item["words"][k:k + len(toks)]
-                if [c["text"] for c in cover] != toks:
+                if not toks or [c["text"] for c in cover] != toks:
                     break
                 k += len(toks)
                 span = range(w["start"], w["start"] + w["len"])
@@ -212,44 +222,48 @@ def _ratio_for(score: float) -> float:
     return hi
 
 
-def _fin(r) -> bool:
+def _finite(r) -> bool:
     return r is not None and math.isfinite(r)
 
 
-def fit_language(train: list[dict], q=Q, target=TARGET) -> dict:
-    """The languages.en block: shifts, skip list (AUC) and bands, from train only."""
-    calibrate = _calibrate()
+def r_coloured(phone: str) -> bool:
+    """espeak en-us r-coloured vowels: ɚ, ɜː ("bird") and vowel + ɹ."""
+    return phone != "ɹ" and ("ɹ" in phone or "ɚ" in phone or "ɝ" in phone or phone == "ɜː")
+
+
+def fit_language(train: list[dict], q: float, target: float) -> dict:
+    """The languages.en block (shifts and skip list) from train only, plus each sound's AUC."""
     good, bad = collections.defaultdict(list), collections.defaultdict(list)
     for u in train:
         for p, r, _f, lab, *_ in u["phones"]:
-            if lab is None or not _fin(r):
+            if lab is None or not _finite(r):
                 continue
             if lab >= GOOD:
                 good[p].append(r)
             elif lab <= BAD:
                 bad[p].append(r)
-    rt = _ratio_for(target)
+    target_ratio = _ratio_for(target)
     shifts = {}
-    for p, g in good.items():
-        g = sorted(g)
-        qv = g[min(len(g) - 1, int(q * len(g)))]
-        shifts[p] = round(max(-CAP, min(CAP, (rt - qv) * len(g) / (len(g) + SHRINK_K))), 3)
-    auc = {}
-    for p, b in bad.items():
-        if len(b) < MIN_WRONG or p not in good:
+    for p, ratios in good.items():
+        if r_coloured(p):
             continue
-        gs = sorted(good[p])
-        tot = sum((len(gs) - bisect.bisect_right(gs, x)) + 0.5 * (bisect.bisect_right(gs, x) - bisect.bisect_left(gs, x))
-                  for x in b)
-        auc[p] = round(tot / (len(gs) * len(b)), 3)
-    bands = {}
-    for p, g in good.items():
-        xs = sorted(100.0 - calibrate(min(0.0, r + shifts[p])) for r in g)
-        k = min(len(xs) - 1, math.ceil((len(xs) + 1) * 0.9) - 1)
-        bands[p] = {"n": len(xs), "band": round(xs[k], 1)}
-    return {"phone_shifts": dict(sorted(shifts.items())),
-            "unreliable_phones": sorted(p for p, a in auc.items() if a < MIN_AUC),
-            "uncertainty": {"max_abstain_band": 100.0, "phone_bands": dict(sorted(bands.items()))},
+        ratios = sorted(ratios)
+        low = ratios[min(len(ratios) - 1, int(q * len(ratios)))]
+        shift = round(min(CAP, (target_ratio - low) * len(ratios) / (len(ratios) + SHRINK_K)), 3)
+        if shift > 0:  # shifts only forgive, so a perfect sound still scores 100
+            shifts[p] = shift
+    auc = {}
+    for p, wrong in bad.items():
+        if len(wrong) < MIN_WRONG or p not in good:
+            continue
+        right = sorted(good[p])
+        above = sum((len(right) - bisect.bisect_right(right, x))
+                    + 0.5 * (bisect.bisect_right(right, x) - bisect.bisect_left(right, x)) for x in wrong)
+        auc[p] = round(above / (len(right) * len(wrong)), 3)
+    skipped = {p for p, a in auc.items() if a < MIN_AUC} | set(STILL_SKIPPED)
+    return {"phone_shifts": {p: v for p, v in sorted(shifts.items()) if p not in skipped},
+            "unreliable_phones": sorted(skipped),
+            "uncertainty": {"phone_bands": {}},
             "auc": dict(sorted(auc.items()))}
 
 
@@ -259,7 +273,7 @@ def evaluate(utts: list[dict], cal, lang: str | None) -> dict:
     c = collections.Counter()
     for u in utts:
         ph = u["phones"]
-        scores = [calibrate(r + cal.phone_shift(lang, p)) if _fin(r) else 0.0 for p, r, *_ in ph]
+        scores = [calibrate(r + cal.phone_shift(p, lang)) if _finite(r) else 0.0 for p, r, *_ in ph]
         judged = []
         for (p, _r, frames, *_), s in zip(ph, scores):
             rel = cal.phone_is_reliable(p, lang)
@@ -276,22 +290,62 @@ def evaluate(utts: list[dict], cal, lang: str | None) -> dict:
                 c["clean"] += 1; c["clean_red"] += band == "r"; c["clean_flag"] += band != "g"
             if ph[idx[0]][5]:
                 c["err"] += 1; c["err_red"] += band == "r"; c["err_caught"] += band != "g"
-    return {k: round(c[k] / c[k.split("_")[0]], 4) for k in ("clean_red", "clean_flag", "err_red", "err_caught")}
+    return {k: round(c[k] / c[k.split("_")[0]], 4) if c[k.split("_")[0]] else None
+            for k in ("clean_red", "clean_flag", "err_red", "err_caught")}
+
+
+def _with_english(cal, block: dict):
+    from dataclasses import replace
+
+    from jingo_engine.calibration import _load_language
+    return replace(cal, languages={"en": _load_language(block)})
+
+
+def pick(train: list[dict], before) -> tuple[float, float, dict]:
+    """Fewest clean words flagged on train, catching at least as many marked errors as before."""
+    floor = evaluate(train, before, "en")["err_caught"]
+    best = None
+    for q in GRID_Q:
+        for target in GRID_TARGET:
+            block = fit_language(train, q, target)
+            m = evaluate(train, _with_english(before, block), "en")
+            if m["err_caught"] >= floor and (best is None or m["clean_flag"] < best[2]["clean_flag"]):
+                best = (q, target, m, block)
+    if best is None:
+        raise SystemExit("no setting in the grid keeps the train catch rate")
+    return best[0], best[1], best[3]
+
+
+def speaker_range(utts: list[dict], before, after, reps: int = 300) -> dict:
+    """95% range of the change, resampling speakers (seed fixed)."""
+    by = collections.defaultdict(list)
+    for u in utts:
+        by[u["speaker"]].append(u)
+    speakers, rng, diffs = sorted(by), random.Random(602), collections.defaultdict(list)
+    for _ in range(reps):
+        sample = [u for s in (rng.choice(speakers) for _ in speakers) for u in by[s]]
+        a, b = evaluate(sample, before, "en"), evaluate(sample, after, "en")
+        for k in a:
+            diffs[k].append(b[k] - a[k])
+    lo, hi = int(0.025 * reps), math.ceil(0.975 * reps) - 1
+    return {k: (round(sorted(v)[lo], 4), round(sorted(v)[hi], 4)) for k, v in diffs.items()}
 
 
 def fit(work: str, out: str | None) -> None:
     from dataclasses import replace
 
-    from jingo_engine.calibration import _load_language, load_calibration
+    from jingo_engine.calibration import load_calibration
 
     train = [json.loads(x) for x in open(f"{work}/train/labeled.jsonl")]
     test = [json.loads(x) for x in open(f"{work}/test/labeled.jsonl")]
-    block = fit_language(train)
     before = replace(load_calibration(), languages={})
-    after = replace(before, languages={"en": _load_language(block)})
+    q, target, block = pick(train, before)
+    after = _with_english(before, block)
+    print(f"picked on train: q={q} target={target}")
     for name, utts in (("train", train), ("test (held out)", test)):
         print(f"{name}: without English settings {evaluate(utts, before, 'en')}")
         print(f"{' ' * len(name)}  with English settings    {evaluate(utts, after, 'en')}")
+    print("test change, 95% over speakers:", speaker_range(test, before, after))
     print("skipped in English:", block["unreliable_phones"])
     if out:
         json.dump(block, open(out, "w"), ensure_ascii=False, indent=1)
