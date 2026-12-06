@@ -6,10 +6,11 @@
 For each clip in the manifest ("<file>\t<lang>\t<text>") it checks:
 
 - words: Whisper's transcript matches the prompt (the clip says what the
-  widget shows). Needs mlx-whisper (Apple Silicon); without it this check is
-  skipped and says so.
+  widget shows). Needs mlx-whisper (Apple Silicon); without it the run fails
+  unless --no-words is given.
 - cut-off: there is silence before and after the speech, so no sound was
-  clipped at either end (the service pads 0.12 s before and 0.30 s after).
+  clipped at either end (the service pads TTS_PAD_LEAD_S before and
+  TTS_PAD_TRAIL_S after; the minimums here sit well below the defaults).
 - added vowel: a prompt that starts with s, sh or f starts with that hiss, not
   with a voiced lead-in ("uh-sleeps"). Kokoro adds one to some lone words,
   and it models the very error ("eschool") ESL learners are taught to avoid.
@@ -132,14 +133,17 @@ def main():
     ap.add_argument("clips")
     ap.add_argument("--alias", action="append", default=[], metavar="PROMPT=HEARD",
                     help="accept HEARD for the word PROMPT in the transcript")
+    ap.add_argument("--no-words", action="store_true",
+                    help="skip the Whisper words check (when mlx-whisper can't run)")
     args = ap.parse_args()
     aliases = dict(a.lower().split("=", 1) for a in args.alias)
     root = Path(args.clips)
     rows = [line.rstrip("\n").split("\t") for line in open(root / "manifest.tsv", encoding="utf-8")
             if line.strip()]
-    asr = transcriber()
-    if asr is None:
-        print("mlx-whisper not installed: skipping the words check", file=sys.stderr)
+    asr = None if args.no_words else transcriber()
+    if asr is None and not args.no_words:
+        raise SystemExit("mlx-whisper is not installed: install it, or pass --no-words "
+                         "to skip the words check")
 
     results = []
     for name, _lang, text in rows:

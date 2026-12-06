@@ -1,9 +1,11 @@
 """The word colouring check_speak_it.py uses must match the widget's."""
+import sys
 from pathlib import Path
 
 import pytest
 
-import check_speak_it as c
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import check_speak_it as c  # noqa: E402
 
 PACKS = Path(__file__).resolve().parent.parent / "packs"
 
