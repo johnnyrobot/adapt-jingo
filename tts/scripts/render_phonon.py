@@ -25,7 +25,14 @@ import argparse
 import json
 import os
 import subprocess
+import sys
 import urllib.request
+from pathlib import Path
+
+# Padding and bitrate come from the service's own config, so the clips keep
+# matching what /say would produce if those defaults change.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from app import config  # noqa: E402
 
 OLLAMA = os.environ.get("OLLAMA_URL", "http://localhost:11434")
 
@@ -35,8 +42,8 @@ def read_drills(path):
     for line in open(path, encoding="utf-8"):
         line = line.rstrip("\n")
         if line.strip() and not line.startswith("#"):
-            exid, text = line.split("\t", 1)
-            rows.append((exid.strip(), text.strip()))
+            ex_id, text = line.split("\t", 1)
+            rows.append((ex_id.strip(), text.strip()))
     return rows
 
 
@@ -63,18 +70,20 @@ def main():
     ap.add_argument("out")
     ap.add_argument("--takes", type=int, default=3)
     ap.add_argument("--model", default="phonon:en")
+    # The live box sets TTS_RATE=0.9; the service's own default is 1.0.
     ap.add_argument("--rate", type=float, default=0.9, help="the box's TTS_RATE")
-    ap.add_argument("--lead", type=float, default=0.12)
-    ap.add_argument("--trail", type=float, default=0.30)
-    ap.add_argument("--kbps", type=int, default=96)
-    a = ap.parse_args()
-    os.makedirs(a.out, exist_ok=True)
-    for exid, text in read_drills(a.drills):
-        for take in range(1, a.takes + 1):
-            dest = os.path.join(a.out, f"{exid}.t{take}.mp3")
+    ap.add_argument("--lead", type=float, default=config.PAD_LEAD_S)
+    ap.add_argument("--trail", type=float, default=config.PAD_TRAIL_S)
+    ap.add_argument("--kbps", type=int, default=int(config.MP3_KBPS))
+    args = ap.parse_args()
+    os.makedirs(args.out, exist_ok=True)
+    for ex_id, text in read_drills(args.drills):
+        for take in range(1, args.takes + 1):
+            dest = os.path.join(args.out, f"{ex_id}.t{take}.mp3")
             if not os.path.exists(dest):
-                to_mp3(render(a.model, text), dest, a.rate, a.lead, a.trail, a.kbps)
-        print(exid, flush=True)
+                to_mp3(render(args.model, text), dest, args.rate, args.lead, args.trail,
+                       args.kbps)
+        print(ex_id, flush=True)
 
 
 if __name__ == "__main__":

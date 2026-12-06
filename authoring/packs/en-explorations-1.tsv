@@ -1,7 +1,7 @@
 # English drills for "Explorations 1: Grammar for the Experienced Beginner"
 # (Caisse, Emens-Hesslink, Rueda; CC BY-NC-SA 4.0), chapters 1-3. Every prompt
-# is quoted verbatim from the book. Apostrophes are curly (’): the ADAPT widget
-# reads a straight ' as a quote mark when it picks the words "Hear it" speaks.
+# is quoted verbatim from the book, which writes apostrophes curly (’). Keep them
+# curly: see authoring/README.md for why a straight ' breaks "Hear it".
 # Chapter 1: BE verb, uses
 en-x1-c1-i-am-happy	I am happy.
 en-x1-c1-she-is-young	She is young.

@@ -105,7 +105,9 @@ default voice (`Mia`) and labels the clip as Polly's. On the Polly box that mean
 `POLLY_VOICES='{"es":"Mia","fr":"Lea","en":"phonon-en"}'`. Keep `es` and `fr`
 unchanged so their cached clips keep their keys. Without Polly credentials the box
 is cache-only, so an English prompt that wasn't rendered gets a 503 and the button
-stays silent. Don't use `phonon:40m-en`: it is CC BY-NC 4.0.
+stays silent. If Polly credentials are added later, an unrendered English prompt goes
+to Polly with voice `phonon-en`, which Polly rejects (500): render it first, or map
+`en` to a real Polly voice. Don't use `phonon:40m-en`: it is CC BY-NC 4.0.
 
 ## Single-word quality: carrier extraction (Gemini)
 
