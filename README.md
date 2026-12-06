@@ -115,7 +115,7 @@ jingo scores at the **phoneme** level and rolls up to a single 0–100 number.
    bite harder, this is the place to change the aggregation (e.g. penalize the
    worst phoneme, or use a low percentile instead of the mean).
 
-### Current curve — **STRICT** (`midpoint −2.0, slope 1.5`; since `v1.3-strict-rr-2026.09`, unchanged in `v1.4-en-2026.12`)
+### Current curve — **STRICT** (`midpoint −2.0, slope 1.5`; since `v1.3-strict-rr-2026.09`, unchanged in `v1.4-en-2026.12` and `v1.5-en-2026.12`)
 
 | Sound quality | GOP ratio | Score |
 |---|---|---|
@@ -156,7 +156,9 @@ container — a plain restart is not enough.
 - **`languages.<lang>`** — settings for one language, used when a record's
   `lang` matches. `phone_shifts` are added to a sound's GOP ratio before the
   curve; `unreliable_phones` and `uncertainty.phone_bands` replace the global
-  values (`{}` means no bands). A language with no entry uses the global values.
+  values (`{}` means no bands). `phone_parts` scores a record sound as the
+  tokens the model hears for it (ɑːɹ as ɑː then ɹ), each part accepting the
+  tokens listed. A language with no entry uses the global values.
   Only English has one: see
   [`engine/README.md`](engine/README.md#english-calibration).
 

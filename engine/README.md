@@ -57,9 +57,13 @@ speakers.
   ratio raised before the shared curve, so it isn't marked down when experts
   rated it correct. Shifts are never negative, so a perfect sound still scores
   100.
-- **R-coloured vowels are unchanged.** ɚ, ɜː, ɑːɹ, ɔːɹ, oːɹ, ɛɹ, ɪɹ, ʊɹ and aɪɚ are
-  scored as before, as the owner chose. The corpus's reference is non-rhotic,
-  so fitted shifts would in effect accept non-rhotic vowels.
+- **R-coloured vowels are scored as their parts** (`phone_parts`, v1.5). The
+  model almost never outputs espeak's single ɑːɹ token: it hears ɑː, then ɹ. So
+  ɑːɹ, ɔːɹ, oːɹ, ɛɹ, ɪɹ, ʊɹ and aɪɚ are aligned and scored as vowel then r, and
+  the sound's ratio is the mean of the two. The r must be heard (ɹ or ɚ), so a
+  dropped r still scores low; "are" also accepts its weak form /ɚ/. t accepts
+  the flap ɾ ("at his"). These sounds get no shift: the corpus's reference is
+  non-rhotic, so fitted shifts would in effect accept non-rhotic vowels.
 - **Which sounds are judged.** The Spanish/French skip rules don't apply: they
   skipped 26% of English sounds, including z, so /z/ said as /s/ was never
   caught. English skips ᵻ (the -es vowel), whose correct and wrong instances
@@ -71,6 +75,12 @@ speakers.
   - Words with an expert-marked error, shown red or amber: 80.3% → 79.7%. The
     95% range over speakers is −3.2 to +2.0 points, so there is no measurable
     change.
+- **v1.5 (`phone_parts`) on the same speakers:** words rated correct shown red
+  12.0% → 10.3% (95% range over speakers −2.0 to −1.4 points); marked errors
+  shown red or amber 79.7% → 78.2% (−2.9 to −0.3 points), almost all on words
+  with an r-coloured vowel (65 → 57 of 74 caught), while correct words with one
+  shown red fall from 205 to 87 of 618. A correct American "are" now scores as
+  correct, as the owner asked; a non-rhotic "are" is marked.
 - **Known gaps.** Added sounds (an extra vowel, "eschool") are not scored. th
   said as d is accepted (the global ð/d class). th said as t is forgiven more
   often than before.

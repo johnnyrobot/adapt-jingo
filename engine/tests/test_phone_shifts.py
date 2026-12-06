@@ -135,3 +135,75 @@ def test_packaged_english_entry():
     assert not set(en.phone_shifts) & en.unreliable_phones
     assert en.unreliable_phones == frozenset({"ᵻ", "ɜː"})
     assert en.phone_bands == {}
+
+
+def score_frames(phones, heard, *, lang, cal):
+    """One frame per entry of ``heard``: that token at 0, every other at -12
+    (None is a blank frame)."""
+    scorer = GopScorer.__new__(GopScorer)
+    scorer._vocab = VOCAB
+    scorer._groups = _variant_groups(str(DEFAULT_VOCAB_PATH))
+    scorer._cal = cal
+    logits = np.full((len(heard), len(VOCAB)), -12.0)
+    for t, token in enumerate(heard):
+        logits[t, 0 if token is None else VOCAB[token]] = 0.0
+    scorer._frame_logprobs = lambda _: (log_softmax(logits), 1.0)
+    record = {"phones": phones, "ids": [VOCAB[p] for p in phones],
+              "words": [{"start": 0, "len": len(phones)}], "lang": lang}
+    return scorer.score("unused.wav", record)
+
+
+ARE = {"ɑːɹ": (("ɑː", "ɚ"), ("ɹ", "ɚ"))}
+
+
+def test_a_split_sound_scores_100_when_heard_as_its_parts():
+    cal = with_english(phone_parts=ARE)
+    res = score_frames(["ɑːɹ"], [None, "ɑː", None, "ɹ", None], lang="en", cal=cal)
+    assert res.phoneme_scores[0].score == 100.0
+    assert res.phoneme_scores[0].frames == 2  # both parts' frames
+    whole = score_frames(["ɑːɹ"], [None, "ɑː", None, "ɹ", None], lang="en", cal=with_english())
+    assert whole.phoneme_scores[0].score < 60  # the model's single ɑːɹ token isn't there
+
+
+def test_a_split_sound_accepts_each_parts_alternatives():
+    """The weak form of "are": /ɚ/ for both parts."""
+    res = score_frames(["ɑːɹ"], [None, "ɚ", None, "ɚ", None], lang="en", cal=with_english(phone_parts=ARE))
+    assert res.phoneme_scores[0].score == 100.0
+
+
+def test_a_split_sound_still_needs_every_part():
+    """A dropped r: the second part hears another sound, so the mean drops."""
+    res = score_frames(["ɑːɹ"], [None, "ɑː", None, "ʊ", None], lang="en", cal=with_english(phone_parts=ARE))
+    assert res.phoneme_scores[0].score < 60
+    assert res.phoneme_scores[0].ratio == pytest.approx(-6.0, abs=0.5)  # (0 + -12) / 2
+
+
+@pytest.mark.parametrize("lang", ["es", "fr", None])
+def test_other_languages_never_split(lang):
+    cal = with_english(phone_parts=ARE)
+    res = score_frames(["ɑːɹ"], [None, "ɑː", None, "ɹ", None], lang=lang, cal=cal)
+    plain = score_frames(["ɑːɹ"], [None, "ɑː", None, "ɹ", None], lang=lang, cal=with_english())
+    assert res.phoneme_scores == plain.phoneme_scores
+
+
+def test_phone_parts_and_their_neighbours_align_in_order():
+    cal = with_english(phone_parts=ARE)
+    res = score_frames(["k", "ɑːɹ", "t"], ["k", None, "ɑː", None, "ɹ", None, "t"], lang="en", cal=cal)
+    assert [p.score for p in res.phoneme_scores] == [100.0, 100.0, 100.0]
+    assert [p.frames for p in res.phoneme_scores] == [1, 2, 1]
+
+
+def test_packaged_english_phone_parts():
+    en = load_calibration().languages["en"]
+    parts = en.phone_parts
+    # Every token is one the model can output.
+    assert all(t in VOCAB for p in parts.values() for part in p for t in part)
+    # Each r-coloured vowel the records use is heard as its vowel, then r (or ɚ),
+    # so a correct American "are" isn't squeezed into the rarely-output ɑːɹ token.
+    for phone in ("ɑːɹ", "ɔːɹ", "oːɹ", "ɛɹ", "ɪɹ", "ʊɹ"):
+        assert len(parts[phone]) == 2 and parts[phone][1][0] == "ɹ", phone
+    # The weak form of "are" (/ɚ/) is accepted; a vowel alone is not.
+    assert "ɚ" in parts["ɑːɹ"][0] and "ɚ" in parts["ɑːɹ"][1]
+    assert "ɹ" in parts["ɚ"][0]
+    assert parts["t"] == (("t", "ɾ"),)  # the American flap ("at his")
+    assert load_calibration().phone_parts("ɑːɹ", "es") is None

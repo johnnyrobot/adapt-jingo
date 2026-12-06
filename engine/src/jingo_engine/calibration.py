@@ -56,6 +56,10 @@ class LanguageCalibration:
     unreliable_phones: frozenset[str] | None = None
     # {} means no bands for this language: every sound gets the default band.
     phone_bands: dict[str, PhoneUncertaintyBand] | None = None
+    # A record sound the model hears as several tokens, e.g. ɑːɹ as ɑː then ɹ:
+    # its parts in order, each a tuple of accepted tokens (the first is the one
+    # aligned). The sound's ratio is the mean of its parts' ratios.
+    phone_parts: dict[str, tuple[tuple[str, ...], ...]] = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
@@ -76,6 +80,10 @@ class Calibration:
     def phone_shift(self, phone: str, lang: str | None = None) -> float:
         language = self._language(lang)
         return language.phone_shifts.get(phone, 0.0) if language else 0.0
+
+    def phone_parts(self, phone: str, lang: str | None = None) -> tuple[tuple[str, ...], ...] | None:
+        language = self._language(lang)
+        return language.phone_parts.get(phone) if language else None
 
     @property
     def unreliable_bases(self) -> frozenset[str]:
@@ -177,6 +185,10 @@ def _load_language(raw: dict) -> LanguageCalibration:
         phone_shifts={str(p): float(v) for p, v in raw.get("phone_shifts", {}).items()},
         unreliable_phones=frozenset(unreliable) if unreliable is not None else None,
         phone_bands=_load_bands(unc["phone_bands"]) if "phone_bands" in unc else None,
+        phone_parts={
+            str(p): tuple(tuple(str(t) for t in part) for part in parts)
+            for p, parts in raw.get("phone_parts", {}).items()
+        },
     )
 
 
