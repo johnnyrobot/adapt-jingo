@@ -91,11 +91,12 @@ class Engine:
                 str(self.config.vocab_path),
                 device=self.config.device,
                 compute_type=self.config.compute_type,
+                calibration=self.calibration,
             )
         return self._scorer
 
-    def phone_is_reliable(self, phone: str) -> bool:
-        return self.calibration.phone_is_reliable(phone)
+    def phone_is_reliable(self, phone: str, lang: str | None = None) -> bool:
+        return self.calibration.phone_is_reliable(phone, lang)
 
     # -- scoring ------------------------------------------------------------ #
     def score(
@@ -155,11 +156,12 @@ def build_payload(
     tag_totals: dict[str, list[float]] = {}
     aggregate_values: list[float] = []
     exclude_abstain = _exclude_abstain_from_aggregates(cal)
+    lang = record.get("lang")
     for ps in result.phoneme_scores:
         tag = tag_map.get(ps.phoneme)
-        reliable = cal.phone_is_reliable(ps.phoneme)
+        reliable = cal.phone_is_reliable(ps.phoneme, lang)
         uncertainty = cal.phone_uncertainty(
-            ps.phoneme, ps.score, ps.frames, reliable=reliable,
+            ps.phoneme, ps.score, ps.frames, reliable=reliable, lang=lang,
         )
         phone_payload = {
             "phoneme": ps.phoneme,

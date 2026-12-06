@@ -11,7 +11,7 @@ validated on human-rated learner audio (the asset says so itself).
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
@@ -47,6 +47,22 @@ class UncertaintyConfig:
 
 
 @dataclass(frozen=True)
+class LanguageCalibration:
+    """Settings fitted for one language. Each field left as None falls back to
+    the global value, so a language with no entry is scored exactly as before."""
+    # Added to a sound's raw GOP ratio before the curve:
+    # score = curve(min(0, ratio + shift)).
+    phone_shifts: dict[str, float] = field(default_factory=dict)
+    unreliable_phones: frozenset[str] | None = None
+    # {} means no bands for this language: every sound gets the default band.
+    phone_bands: dict[str, PhoneUncertaintyBand] | None = None
+    # A record sound the model hears as several tokens, e.g. ɑːɹ as ɑː then ɹ:
+    # its parts in order, each a tuple of accepted tokens (the first is the one
+    # aligned). The sound's ratio is the mean of its parts' ratios.
+    phone_parts: dict[str, tuple[tuple[str, ...], ...]] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
 class Calibration:
     version: str
     provisional: bool
@@ -56,16 +72,31 @@ class Calibration:
     unreliable_phones: frozenset[str]
     equivalence_classes: tuple[frozenset[str], ...]
     uncertainty: UncertaintyConfig | None = None
+    languages: dict[str, LanguageCalibration] = field(default_factory=dict)
+
+    def _language(self, lang: str | None) -> LanguageCalibration | None:
+        return self.languages.get(lang) if lang else None
+
+    def phone_shift(self, phone: str, lang: str | None = None) -> float:
+        language = self._language(lang)
+        return language.phone_shifts.get(phone, 0.0) if language else 0.0
+
+    def phone_parts(self, phone: str, lang: str | None = None) -> tuple[tuple[str, ...], ...] | None:
+        language = self._language(lang)
+        return language.phone_parts.get(phone) if language else None
 
     @property
     def unreliable_bases(self) -> frozenset[str]:
         return frozenset(_phone_base(p) for p in self.unreliable_phones)
 
-    def phone_is_reliable(self, phone: str) -> bool:
+    def phone_is_reliable(self, phone: str, lang: str | None = None) -> bool:
+        language = self._language(lang)
+        if language is not None and language.unreliable_phones is not None:
+            return _phone_base(phone) not in {_phone_base(p) for p in language.unreliable_phones}
         return _phone_base(phone) not in self.unreliable_bases
 
     def phone_uncertainty(self, phone: str, score: float, frames: int, *,
-                          reliable: bool) -> dict[str, object] | None:
+                          reliable: bool, lang: str | None = None) -> dict[str, object] | None:
         """Return a shadow uncertainty band for one scored phone.
 
         The default asset uses split-conformal native score bands: the band is
@@ -78,7 +109,12 @@ class Calibration:
         if cfg is None or not cfg.enabled:
             return None
 
-        band_info = cfg.phone_bands.get(phone) or cfg.phone_bands.get(_phone_base(phone))
+        language = self._language(lang)
+        bands = cfg.phone_bands
+        if language is not None and language.phone_bands is not None:
+            bands = language.phone_bands
+
+        band_info = bands.get(phone) or bands.get(_phone_base(phone))
         n = band_info.n if band_info else 0
         if band_info and n >= cfg.min_native_observations:
             band = max(cfg.min_band, band_info.band)
@@ -138,13 +174,26 @@ def load_calibration(path: str | None = None) -> Calibration:
         unreliable_phones=frozenset(raw["unreliable_phones"]),
         equivalence_classes=tuple(frozenset(c) for c in raw["equivalence_classes"]),
         uncertainty=uncertainty,
+        languages={str(lang): _load_language(info) for lang, info in raw.get("languages", {}).items()},
     )
 
 
-def _load_uncertainty(raw: dict | None) -> UncertaintyConfig | None:
-    if not raw:
-        return None
-    bands = {
+def _load_language(raw: dict) -> LanguageCalibration:
+    unc = raw.get("uncertainty") or {}
+    unreliable = raw.get("unreliable_phones")
+    return LanguageCalibration(
+        phone_shifts={str(p): float(v) for p, v in raw.get("phone_shifts", {}).items()},
+        unreliable_phones=frozenset(unreliable) if unreliable is not None else None,
+        phone_bands=_load_bands(unc["phone_bands"]) if "phone_bands" in unc else None,
+        phone_parts={
+            str(p): tuple(tuple(str(t) for t in part) for part in parts)
+            for p, parts in raw.get("phone_parts", {}).items()
+        },
+    )
+
+
+def _load_bands(raw: dict) -> dict[str, PhoneUncertaintyBand]:
+    return {
         str(phone): PhoneUncertaintyBand(
             n=int(info["n"]),
             band=float(info["band"]),
@@ -153,8 +202,14 @@ def _load_uncertainty(raw: dict | None) -> UncertaintyConfig | None:
             native_p90=_maybe_float(info.get("native_p90")),
             frame_p50=_maybe_float(info.get("frame_p50")),
         )
-        for phone, info in raw.get("phone_bands", {}).items()
+        for phone, info in raw.items()
     }
+
+
+def _load_uncertainty(raw: dict | None) -> UncertaintyConfig | None:
+    if not raw:
+        return None
+    bands = _load_bands(raw.get("phone_bands", {}))
     return UncertaintyConfig(
         enabled=bool(raw.get("enabled", True)),
         method=str(raw.get("method", "split_conformal_native_score_band")),

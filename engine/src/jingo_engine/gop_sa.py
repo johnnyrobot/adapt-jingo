@@ -123,6 +123,11 @@ class ModeScorer:
         phones: list[str] = phonetics["phones"]
         if not ids:
             raise ValueError("phonetics record has no phone ids")
+        lang = phonetics.get("lang")
+        if any(self._s._cal.phone_parts(p, lang) for p in phonetics["phones"]):
+            # Production scores these sounds as parts (languages.<lang>.phone_parts);
+            # this harness aligns record ids only, so its numbers wouldn't match.
+            raise ValueError("record has sounds scored as phone_parts; ModeScorer doesn't support them")
         logp, dur = self._s._frame_logprobs(wav_path)
         T = logp.shape[0]
         if T < min_ctc_frames(ids):

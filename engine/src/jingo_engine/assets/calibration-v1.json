@@ -1,7 +1,9 @@
 {
-  "calibration_version": "v1.3-strict-rr-2026.09",
+  "calibration_version": "v1.5-en-2026.12",
   "provisional": true,
   "notes": [
+    "2026-12-06 v1.5: English phone_parts. Each r-coloured vowel is scored as its vowel then r, as the model hears it, so a correct American 'are' or 'for' is no longer marked wrong; flap t is accepted for t. Spanish and French are unchanged. See languages.en.notes.",
+    "2026-12-05 v1.4: English gets its own settings under languages.en; Spanish and French are unchanged (no entry, so every global value applies as before). Fitted on speechocean762 (CC BY 4.0, Zhang et al., Interspeech 2021) train-split adults (67 Mandarin-L1 speakers), checked on the 61 held-out test-split adults. R-coloured vowels are scored as in v1.3. See languages.en.notes.",
     "2026-09-08 v1.3: operator enabled numeric rolled-R (r) scoring and aggregation despite its wide native band. Evidence, model and curve are unchanged; scores remain provisional. Remove r from uncertainty.wide_band_score_phones to restore abstention.",
     "2026-07-08 v1.2: curve tightened -3.0/1.3 -> -2.0/1.5 (STRICT) per operator request + the real-audio 'low end too lenient' finding below. A mildly-off phone now scores ~86 (was 95), clearly-off ~52 (was 80), quite-wrong ~19 (was 51). Reversible: restore midpoint -3.0 / slope 1.3.",
     "ALL VALUES PROVISIONAL; v1 will ship without tutor ratings as a quiet-safe scorer.",
@@ -100,5 +102,66 @@
     ["ɣ", "ɡ"],
     ["β", "b"],
     ["ð", "d"]
-  ]
+  ],
+  "languages": {
+    "en": {
+      "notes": [
+        "Source: speechocean762 (https://www.openslr.org/101/, CC BY 4.0, Zhang et al. 2021), adults (16+) only: fitted on the 67 train-split speakers, checked on the 61 test-split speakers. Each sound's expert accuracy (0-2, five raters) was aligned to the espeak en-us sound jingo scores.",
+        "phone_shifts: added to a sound's raw GOP ratio before the curve. Each moves the 10th percentile of the sound's ratio, over instances the experts rated correct (>= 1.6 of 2), to the ratio the curve maps to 60; shrunk by n/(n+30) and capped at 3. Only positive shifts are kept, so a perfect sound still scores 100. Percentile and target were picked on train only: fewest clean words flagged while catching at least as many marked errors as v1.3. Reproduce with engine/scripts/english_calibration.py.",
+        "R-coloured vowels (ɚ, ɜː, ɑːɹ, ɔːɹ, oːɹ, ɛɹ, ɪɹ, ʊɹ, aɪɚ) get no shift, and ɜː stays skipped. speechocean762's reference is non-rhotic, so shifts fitted on them would in effect accept non-rhotic vowels.",
+        "phone_parts (v1.5, owner's decision 2026-12-06: a correct pronunciation must score as correct): the model almost never outputs espeak's single r-coloured tokens (ɑːɹ ...); it hears the vowel, then ɹ. Each such sound is aligned and scored as its parts, each part accepting the tokens listed, and its ratio is the mean of its parts'. The r part must be heard (ɹ or ɚ), so a dropped r still scores low; 'are' also accepts its weak form /ɚ/. t accepts the flap ɾ ('at his'). Shifts were fitted before phone_parts and are unchanged.",
+        "unreliable_phones replaces the global list for English: ᵻ (the -es vowel), whose expert-rated correct and wrong instances the model can't separate (AUC 0.68 on train), and ɜː (above). dʒ, skipped globally on Spanish and French evidence, is judged in English.",
+        "uncertainty: no English bands (phone_bands {}), so every English sound gets default_band and none is skipped for its band. The Spanish and French native bands skipped 26% of English sounds (z, w, aɪ, iː, f ...), hiding errors such as /z/ said as /s/.",
+        "Held-out test, words coloured as the widget does (mean of judged sounds; red < 60, amber < 75): words the experts rated correct shown red 20.2% -> 12.0% and red or amber 28.3% -> 20.6%; words with an expert-marked error shown red 63.9% -> 57.8% and red or amber 80.3% -> 79.7% (95% range over speakers: -3.2 to +2.0 points).",
+        "v1.5 on the same held-out speakers, through Engine.score: words rated correct shown red 12.0% -> 10.4% (95% range over speakers -1.9 to -1.4 points), red or amber 20.5% -> 18.2%; marked errors shown red or amber 79.7% -> 78.2% (-2.9 to -0.4 points). On words with an r-coloured vowel: correct words shown red 205 -> 89 of 618, marked errors caught 65 -> 57 of 74. The Speak-it check (Kokoro American voices, 59 drills): correct words shown red 35 -> 8 of 1176, learner errors caught 101 of 156 both.",
+        "Still not caught in English: added sounds (an extra vowel, 'eschool'), and th said as d (the global ð/d class). th said as t is forgiven more often than in v1.3 (θ shift 3.0): the raters accepted many th sounds the model scores low."
+      ],
+      "phone_shifts": {
+        "aɪ": 0.55,
+        "aɪə": 0.818,
+        "aʊ": 0.286,
+        "d": 0.256,
+        "eɪ": 0.34,
+        "h": 1.907,
+        "iə": 0.193,
+        "iː": 0.493,
+        "l": 1.935,
+        "n̩": 0.604,
+        "oʊ": 0.298,
+        "t": 0.402,
+        "uː": 0.401,
+        "v": 0.176,
+        "æ": 0.754,
+        "ð": 3.0,
+        "ɐ": 2.42,
+        "ɑː": 0.774,
+        "ɔ": 1.147,
+        "ɔɪ": 1.263,
+        "ɔː": 0.036,
+        "ə": 3.0,
+        "əl": 3.0,
+        "ɛ": 0.864,
+        "ɪ": 1.661,
+        "ɾ": 3.0,
+        "ʊ": 1.483,
+        "ʌ": 2.435,
+        "ʒ": 0.4,
+        "ʔ": 0.818,
+        "θ": 3.0
+      },
+      "unreliable_phones": ["ɜː", "ᵻ"],
+      "phone_parts": {
+        "ɑːɹ": [["ɑː", "ɚ", "ə"], ["ɹ", "ɚ"]],
+        "ɔːɹ": [["ɔː", "oː"], ["ɹ", "ɚ"]],
+        "oːɹ": [["oː", "ɔː"], ["ɹ", "ɚ"]],
+        "ɛɹ": [["ɛ"], ["ɹ", "ɚ"]],
+        "ɪɹ": [["ɪ", "i"], ["ɹ", "ɚ"]],
+        "ʊɹ": [["ʊ", "u"], ["ɹ", "ɚ"]],
+        "aɪɚ": [["aɪ"], ["ɚ", "ɹ"]],
+        "ɚ": [["ɚ", "ɹ"]],
+        "t": [["t", "ɾ"]]
+      },
+      "uncertainty": { "phone_bands": {} }
+    }
+  }
 }

@@ -116,7 +116,7 @@ jingo scores at the **phoneme** level and rolls up to a single 0–100 number.
    bite harder, this is the place to change the aggregation (e.g. penalize the
    worst phoneme, or use a low percentile instead of the mean).
 
-### Current curve — **STRICT** (`midpoint −2.0, slope 1.5`, `v1.3-strict-rr-2026.09`)
+### Current curve — **STRICT** (`midpoint −2.0, slope 1.5`; since `v1.3-strict-rr-2026.09`, unchanged in `v1.4-en-2026.12` and `v1.5-en-2026.12`)
 
 | Sound quality | GOP ratio | Score |
 |---|---|---|
@@ -154,6 +154,14 @@ container — a plain restart is not enough.
   and includes them in aggregates despite their wide confidence band. The band
   remains unchanged and scores remain provisional. Quarantined or unaligned
   sounds still abstain. Remove `"r"` from this list to restore the prior policy.
+- **`languages.<lang>`** — settings for one language, used when a record's
+  `lang` matches. `phone_shifts` are added to a sound's GOP ratio before the
+  curve; `unreliable_phones` and `uncertainty.phone_bands` replace the global
+  values (`{}` means no bands). `phone_parts` scores a record sound as the
+  tokens the model hears for it (ɑːɹ as ɑː then ɹ), each part accepting the
+  tokens listed. A language with no entry uses the global values.
+  Only English has one: see
+  [`engine/README.md`](engine/README.md#english-calibration).
 
 ### Feedback display (in ADAPT's UI)
 
@@ -173,7 +181,8 @@ phonemes render grey with a `–`. Word colour is the mean of the word's reliabl
 
 - All calibration values are **PROVISIONAL** — the curve was fit on a
   synthetic-TTS proxy and triaged against real audio (TalkBank/YouTube), not on
-  human-rated learner audio.
+  human-rated learner audio. Only the English per-sound settings are fitted on
+  human-rated learner audio (speechocean762, adult Mandarin-speaking learners).
 - Absolute thresholds are **channel-sensitive** — mic, codec, and room noise
   shift the raw ratios, which is exactly why every score is flagged *provisional
   — treat as approximate* in the UI.

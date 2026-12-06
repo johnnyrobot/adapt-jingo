@@ -33,7 +33,7 @@ from typing import Any
 
 import numpy as np
 
-from .calibration import load_calibration
+from .calibration import Calibration, load_calibration
 
 try:  # ctranslate2 is bundled at runtime; keep import errors actionable
     import ctranslate2
@@ -208,13 +208,18 @@ class GopResult:
 class GopScorer:
     """Loads a converted wav2vec2 phoneme-CTC model and scores utterances."""
 
+    # The curve and per-language sound shifts; Engine passes its own calibration.
+    _cal: Calibration = _CAL
+
     def __init__(self, ct2_model_dir: str, vocab_path: str, *, device: str = "cpu",
-                 compute_type: str = "int8") -> None:
+                 compute_type: str = "int8", calibration: Calibration | None = None) -> None:
         if ctranslate2 is None:  # pragma: no cover
             raise RuntimeError("ctranslate2 is required for acoustic phoneme scoring")
         self._model = ctranslate2.models.Wav2Vec2(ct2_model_dir, device=device,
                                                    compute_type=compute_type)
         self._groups = _variant_groups(vocab_path)
+        if calibration is not None:
+            self._cal = calibration
         with open(vocab_path) as f:
             self._vocab = json.load(f)
 
@@ -225,12 +230,21 @@ class GopScorer:
         return log_softmax(np.array(out)[0]), len(audio) / SAMPLE_RATE
 
     def _phone_logp(self, logp: np.ndarray, phone_id: int,
-                    alternative_id: int | None = None) -> np.ndarray:
+                    alternative_id: int | tuple[int, ...] | None = None) -> np.ndarray:
+        """Log-probability of the phone per frame: logsumexp over its variant
+        group plus the groups of any alternative ids."""
+        if alternative_id is None:
+            alternatives: tuple[int, ...] = ()
+        elif isinstance(alternative_id, int):
+            alternatives = (alternative_id,)
+        else:
+            alternatives = tuple(alternative_id)
         grp = self._groups.get(phone_id)
-        if alternative_id is not None:
-            grp = tuple(sorted(set(grp or (phone_id,)) | set(
-                self._groups.get(alternative_id, (alternative_id,))
-            )))
+        if alternatives:
+            accepted = set(grp or (phone_id,))
+            for alt in alternatives:
+                accepted |= set(self._groups.get(alt, (alt,)))
+            grp = tuple(sorted(accepted))
         if not grp:
             return logp[:, phone_id]
         sub = logp[:, list(grp)]
@@ -276,27 +290,25 @@ class GopScorer:
         phones: list[str] = phonetics["phones"]
         if not ids:
             raise ValueError("phonetics record has no phone ids")
+        owners, unit_ids, unit_alternatives, listed = self._units(phonetics)
         logp, dur = self._frame_logprobs(wav_path)
-        if logp.shape[0] < min_ctc_frames(ids):
+        align_logp, align_ids = self._alignment_targets(logp, unit_ids, unit_alternatives, listed)
+        if logp.shape[0] < min_ctc_frames(align_ids):
             # No valid CTC path exists (e.g. truncated recording vs a long
             # phrase). _ctc_align would silently backtrack through unreachable
             # states and mark every phone deleted; refuse instead so the
             # service degrades to "no acoustic score".
             raise ValueError(
                 f"audio too short to align: {logp.shape[0]} frames for "
-                f"{len(ids)} phones ({dur:.2f}s)"
+                f"{len(unit_ids)} phones ({dur:.2f}s)"
             )
-        frame_phone = self._ctc_align(logp, ids)
+        frame_phone = self._ctc_align(align_logp, align_ids)
         per_frame_max = logp.max(-1)
 
-        scores: list[PhonemeScore] = []
-        for i, pid in enumerate(ids):
-            alternative_id = (
-                self._vocab.get("r") if _spanish_preconsonantal_tap(phonetics, i)
-                else None
-            )
-            plp = self._phone_logp(logp, pid, alternative_id)
-            frames = np.where(frame_phone == i)[0]
+        evidence: list[list[tuple[float, float, int]]] = [[] for _ in ids]
+        for u, (pid, alternatives) in enumerate(zip(unit_ids, unit_alternatives)):
+            plp = self._phone_logp(logp, pid, alternatives or None)
+            frames = np.where(frame_phone == u)[0]
             if len(frames) == 0:
                 # Whenever a valid CTC path exists, Viterbi assigns every
                 # phone >=1 frame (verified by brute force), so this branch
@@ -309,12 +321,77 @@ class GopScorer:
                 logpost = float(plp[frames].mean())
                 ratio = float((plp[frames] - per_frame_max[frames]).mean())
                 nframes = int(len(frames))
-            scores.append(PhonemeScore(phones[i], round(calibrate(ratio), 1),
+            evidence[owners[u]].append((logpost, ratio, nframes))
+
+        scores: list[PhonemeScore] = []
+        for i, parts in enumerate(evidence):
+            if len(parts) == 1:
+                logpost, ratio, nframes = parts[0]
+            else:  # a sound heard as several tokens: the mean of its parts
+                logpost = float(np.mean([p[0] for p in parts]))
+                # Each part is capped at 0 first, as calibrate caps a whole
+                # sound: a part whose accepted tokens share the probability
+                # can sum above the frame's best token, and must not make up
+                # for a weak part (a dropped r).
+                ratio = float(np.mean([min(p[1], 0.0) for p in parts]))
+                nframes = sum(p[2] for p in parts)
+            # The shift moves only the score; the reported ratio stays the raw evidence.
+            shift = self._cal.phone_shift(phones[i], phonetics.get("lang"))
+            score = calibrate(ratio + shift, self._cal.curve_midpoint, self._cal.curve_slope)
+            scores.append(PhonemeScore(phones[i], round(score, 1),
                                        nframes, round(logpost, 3), round(ratio, 3)))
 
         word_scores = self._aggregate_words(scores, phonetics.get("words", []))
         overall = float(np.mean([s.score for s in scores])) if scores else 0.0
         return GopResult(scores, word_scores, round(overall, 1), round(dur, 3))
+
+    def _units(self, phonetics: dict[str, Any]) -> tuple[list[int], list[int], list[tuple[int, ...]], list[bool]]:
+        """What the audio is aligned to: one unit per record sound, or one per
+        part of a sound the language's calibration lists in phone_parts.
+        Returns each unit's record index, id and alternative ids, and whether
+        it came from phone_parts."""
+        lang = phonetics.get("lang")
+        owners: list[int] = []
+        unit_ids: list[int] = []
+        unit_alternatives: list[tuple[int, ...]] = []
+        listed: list[bool] = []
+        for i, (pid, phone) in enumerate(zip(phonetics["ids"], phonetics["phones"])):
+            parts = self._cal.phone_parts(phone, lang)
+            if parts:
+                for tokens in parts:
+                    owners.append(i)
+                    unit_ids.append(self._vocab[tokens[0]])
+                    unit_alternatives.append(tuple(self._vocab[t] for t in tokens[1:]))
+                    listed.append(True)
+                continue
+            tap = self._vocab.get("r") if _spanish_preconsonantal_tap(phonetics, i) else None
+            owners.append(i)
+            unit_ids.append(pid)
+            unit_alternatives.append((tap,) if tap is not None else ())
+            listed.append(False)
+        return owners, unit_ids, unit_alternatives, listed
+
+    def _alignment_targets(self, logp: np.ndarray, unit_ids: list[int],
+                           unit_alternatives: list[tuple[int, ...]],
+                           listed: list[bool]) -> tuple[np.ndarray, list[int]]:
+        """The matrix and ids to align on. A phone_parts unit with alternatives
+        is aligned on all its accepted tokens (an extra column holding their
+        logsumexp), so a flap heard for t still lands on the t. Every other
+        unit aligns on its own token's column, as before."""
+        align_ids = list(unit_ids)
+        columns: dict[tuple[int, tuple[int, ...]], int] = {}
+        extra: list[np.ndarray] = []
+        for u, (pid, alternatives, is_listed) in enumerate(zip(unit_ids, unit_alternatives, listed)):
+            if not (is_listed and alternatives):
+                continue
+            key = (pid, alternatives)
+            if key not in columns:
+                columns[key] = logp.shape[1] + len(extra)
+                extra.append(self._phone_logp(logp, pid, alternatives))
+            align_ids[u] = columns[key]
+        if not extra:
+            return logp, align_ids
+        return np.concatenate([logp, np.stack(extra, axis=1)], axis=1), align_ids
 
     @staticmethod
     def _aggregate_words(scores: list[PhonemeScore], words: list[dict[str, Any]]) -> list[dict[str, Any]]:
