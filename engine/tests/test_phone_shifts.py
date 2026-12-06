@@ -226,3 +226,12 @@ def test_a_part_above_zero_cannot_make_up_for_a_weak_part():
     record = {"phones": ["ɑːɹ"], "ids": [VOCAB["ɑːɹ"]], "words": [{"start": 0, "len": 1}], "lang": "en"}
     res = scorer.score("unused.wav", record)
     assert res.phoneme_scores[0].ratio == pytest.approx(-2.0, abs=0.05)  # (0 + -4) / 2
+
+
+def test_mode_scorer_refuses_records_with_phone_parts():
+    from jingo_engine.gop_sa import ModeScorer
+    scorer = GopScorer.__new__(GopScorer)
+    scorer._cal = with_english(phone_parts=ARE)
+    record = {"phones": ["ɑːɹ"], "ids": [VOCAB["ɑːɹ"]], "lang": "en"}
+    with pytest.raises(ValueError, match="phone_parts"):
+        ModeScorer(scorer).ratios("unused.wav", record)

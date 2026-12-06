@@ -123,6 +123,11 @@ class ModeScorer:
         phones: list[str] = phonetics["phones"]
         if not ids:
             raise ValueError("phonetics record has no phone ids")
+        lang = phonetics.get("lang")
+        if any(self._s._cal.phone_parts(p, lang) for p in phonetics["phones"]):
+            # Production scores these sounds as parts (languages.<lang>.phone_parts);
+            # this harness aligns record ids only, so its numbers wouldn't match.
+            raise ValueError("record has sounds scored as phone_parts; ModeScorer doesn't support them")
         logp, dur = self._s._frame_logprobs(wav_path)
         T = logp.shape[0]
         if T < min_ctc_frames(ids):
@@ -144,9 +149,7 @@ class ModeScorer:
         for k, pid in enumerate(ids):
             emis[:, 2 * k + 1] = plp_by_id[pid]
 
-        # ---- Viterbi baseline (production's math, except phone_parts) ---- #
-        # English sounds the calibration splits (languages.en.phone_parts) are
-        # aligned here on the record's own ids, so English numbers differ.
+        # ---- Viterbi baseline (identical math to production) -------------- #
         frame_phone = self._s._ctc_align(logp, ids)
         vit: list[float] = []
         for i, pid in enumerate(ids):
