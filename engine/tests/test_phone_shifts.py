@@ -1,0 +1,119 @@
+"""Per-language calibration (languages.<lang>): sound shifts, skip list and
+bands apply to that language only; every other language is scored as before."""
+import json
+from dataclasses import replace
+
+import numpy as np
+import pytest
+
+from jingo_engine.calibration import DEFAULT_VOCAB_PATH, LanguageCalibration, load_calibration
+from jingo_engine.engine import build_payload
+from jingo_engine.gop import GopScorer, _variant_groups, calibrate, log_softmax
+
+VOCAB = json.loads(DEFAULT_VOCAB_PATH.read_text())
+
+
+def score(phones, heard_logit, *, lang, cal=None):
+    """Each phone gets one frame; the canonical phone's logit sits heard_logit
+    below a competitor's, so its raw GOP ratio is negative."""
+    scorer = GopScorer.__new__(GopScorer)
+    scorer._vocab = VOCAB
+    scorer._groups = _variant_groups(str(DEFAULT_VOCAB_PATH))
+    if cal is not None:
+        scorer._cal = cal
+    logits = np.full((2 * len(phones) + 1, len(VOCAB)), -12.0)
+    logits[::2, 0] = 0.0
+    for i, phone in enumerate(phones):
+        logits[2 * i + 1, VOCAB[phone]] = -heard_logit
+        logits[2 * i + 1, VOCAB["ʊ"]] = 0.0  # competitor
+    scorer._frame_logprobs = lambda _: (log_softmax(logits), 1.0)
+    record = {"phones": phones, "ids": [VOCAB[p] for p in phones],
+              "words": [{"start": 0, "len": len(phones)}]}
+    if lang is not None:
+        record["lang"] = lang
+    return scorer.score("unused.wav", record), record
+
+
+def with_english(**fields):
+    return replace(load_calibration(), languages={"en": LanguageCalibration(**fields)})
+
+
+def test_shift_raises_only_its_language_and_sound():
+    cal = with_english(phone_shifts={"ɪ": 1.0})
+    en, _ = score(["ɪ", "t"], 2.0, lang="en", cal=cal)
+    es, _ = score(["ɪ", "t"], 2.0, lang="es", cal=cal)
+    raw = en.phoneme_scores[0].ratio
+    assert en.phoneme_scores[0].score == round(calibrate(raw + 1.0), 1)
+    assert en.phoneme_scores[1].score == round(calibrate(raw), 1)  # t has no shift
+    assert es.phoneme_scores[0].score == round(calibrate(raw), 1)
+    assert es.phoneme_scores[0].ratio == raw  # evidence is reported unshifted
+
+
+def test_shift_never_scores_above_100():
+    res, _ = score(["ɪ"], 2.0, lang="en", cal=with_english(phone_shifts={"ɪ": 9.0}))
+    assert res.phoneme_scores[0].score == 100
+
+
+def test_negative_shift_makes_a_sound_stricter():
+    strict, _ = score(["ɪ"], 1.0, lang="en", cal=with_english(phone_shifts={"ɪ": -1.0}))
+    plain, _ = score(["ɪ"], 1.0, lang="en", cal=with_english())
+    assert strict.phoneme_scores[0].score < plain.phoneme_scores[0].score
+
+
+def test_unaligned_sound_still_scores_zero():
+    assert calibrate(float("-inf") + 3.0) == 0.0
+
+
+@pytest.mark.parametrize("lang", ["es", "fr", None, "de"])
+def test_languages_without_an_entry_match_the_global_settings(lang):
+    cal = load_calibration()
+    for phone in VOCAB:
+        assert cal.phone_shift(lang, phone) == 0.0
+        assert cal.phone_is_reliable(phone, lang) == cal.phone_is_reliable(phone)
+        for frames, reliable in ((0, True), (3, True), (3, False)):
+            assert (cal.phone_uncertainty(phone, 70.0, frames, reliable=reliable, lang=lang)
+                    == cal.phone_uncertainty(phone, 70.0, frames, reliable=reliable))
+
+
+@pytest.mark.parametrize("lang", ["es", "fr"])
+def test_spanish_and_french_payloads_are_unchanged(lang):
+    """Same audio and record, scored with and without the English entry."""
+    phones = ["a", "s", "e", "z", "ʁ", "o"]
+    cal = load_calibration()
+    before = replace(cal, languages={})
+    res_new, record = score(phones, 1.5, lang=lang, cal=cal)
+    res_old, _ = score(phones, 1.5, lang=lang, cal=before)
+    assert build_payload(res_new, record, calibration=cal) == build_payload(res_old, record, calibration=before)
+
+
+def test_english_judges_sounds_the_spanish_and_french_bands_skipped():
+    cal = load_calibration()
+    for phone in ("z", "w", "aɪ", "iː", "f"):
+        assert cal.phone_uncertainty(phone, 90.0, 3, reliable=True)["abstain"] is True
+        en = cal.phone_uncertainty(phone, 90.0, 3, reliable=cal.phone_is_reliable(phone, "en"), lang="en")
+        assert en["abstain"] is False, phone
+
+
+def test_english_skip_list_replaces_the_global_one():
+    cal = load_calibration()
+    assert not cal.phone_is_reliable("ɜː") and cal.phone_is_reliable("ɜː", "en")
+    assert not cal.phone_is_reliable("ᵻ", "en")
+    u = cal.phone_uncertainty("ᵻ", 90.0, 3, reliable=False, lang="en")
+    assert u["abstain"] is True and u["reason"] == "quarantined_phone"
+
+
+def test_english_payload_counts_z_in_the_word_score():
+    cal = load_calibration()
+    res, record = score(["ɹ", "aɪ", "d", "z"], 1.0, lang="en", cal=cal)
+    payload = build_payload(res, record, calibration=cal)
+    z = payload["phoneme_scores"][3]
+    assert z["reliable"] is True and z["abstain"] is False
+    assert payload["word_scores"][0]["reliable"] is True
+
+
+def test_packaged_english_entry_is_complete():
+    en = load_calibration().languages["en"]
+    assert len(en.phone_shifts) > 40 and all(-3.0 <= v <= 3.0 for v in en.phone_shifts.values())
+    assert en.unreliable_phones == frozenset({"ᵻ"})
+    assert en.max_abstain_band == 100.0 and en.phone_bands
+    assert set(en.phone_bands) == set(en.phone_shifts)

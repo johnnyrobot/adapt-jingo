@@ -33,7 +33,7 @@ from typing import Any
 
 import numpy as np
 
-from .calibration import load_calibration
+from .calibration import Calibration, load_calibration
 
 try:  # ctranslate2 is bundled at runtime; keep import errors actionable
     import ctranslate2
@@ -208,13 +208,18 @@ class GopResult:
 class GopScorer:
     """Loads a converted wav2vec2 phoneme-CTC model and scores utterances."""
 
+    # Source of the per-language sound shifts; Engine passes its own.
+    _cal: Calibration = _CAL
+
     def __init__(self, ct2_model_dir: str, vocab_path: str, *, device: str = "cpu",
-                 compute_type: str = "int8") -> None:
+                 compute_type: str = "int8", calibration: Calibration | None = None) -> None:
         if ctranslate2 is None:  # pragma: no cover
             raise RuntimeError("ctranslate2 is required for acoustic phoneme scoring")
         self._model = ctranslate2.models.Wav2Vec2(ct2_model_dir, device=device,
                                                    compute_type=compute_type)
         self._groups = _variant_groups(vocab_path)
+        if calibration is not None:
+            self._cal = calibration
         with open(vocab_path) as f:
             self._vocab = json.load(f)
 
@@ -309,7 +314,9 @@ class GopScorer:
                 logpost = float(plp[frames].mean())
                 ratio = float((plp[frames] - per_frame_max[frames]).mean())
                 nframes = int(len(frames))
-            scores.append(PhonemeScore(phones[i], round(calibrate(ratio), 1),
+            # The shift moves only the score; the reported ratio stays the raw evidence.
+            shift = self._cal.phone_shift(phonetics.get("lang"), phones[i])
+            scores.append(PhonemeScore(phones[i], round(calibrate(ratio + shift), 1),
                                        nframes, round(logpost, 3), round(ratio, 3)))
 
         word_scores = self._aggregate_words(scores, phonetics.get("words", []))

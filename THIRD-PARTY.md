@@ -95,6 +95,21 @@ the deployer fetches them, with filenames, sizes and checksums pinned in
 `engine/src/jingo_engine/assets/model-manifest.json`. Distributing a built image
 therefore does not distribute the model unless you deliberately bake it in.
 
+### Calibration data
+
+The English settings in `engine/src/jingo_engine/assets/calibration-v1.json`
+(`languages.en`: per-sound shifts, skip list and bands) are numbers fitted on
+**speechocean762** — Junbo Zhang, Zhiwen Zhang, Yongqing Wang, Zhiyong Yan,
+Qiong Song, Yukai Huang, Ke Li, Daniel Povey and Yujun Wang, *speechocean762:
+An Open-Source Non-native English Speech Corpus for Pronunciation Assessment*,
+Interspeech 2021 ([OpenSLR 101](https://www.openslr.org/101/)), licensed
+**CC BY 4.0**. No audio or labels from the corpus are included; keep this
+attribution with any copy of the calibration file.
+
+The Speech Accent Archive (George Mason University, CC BY-NC-SA 4.0) was used
+only to check the English settings on Spanish-speaking learners. Nothing from it
+is included or derived into this repository.
+
 ## 5. The ADAPT patch set (`adapt-integration/`)
 
 Patch files and prose only — no vendored code. They are derived works of
