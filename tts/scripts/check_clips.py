@@ -43,6 +43,11 @@ MIN_TRAIL_S = 0.15
 MAX_PEAK_DBFS = -1.0
 LEVEL_TOLERANCE_DB = 4.0
 PACE_RATIO = 2.0
+# Zero crossings per second: a hiss (s, f, sh) crosses far more often than a
+# voiced sound. Per second, not per sample, so the check (16 kHz) and the trim
+# in render_clips.py (Kokoro's 24 kHz) agree.
+HISS_ZCR_HZ = 4800
+VOICED_ZCR_HZ = 2400
 WHISPER_REPO = "mlx-community/whisper-large-v3-mlx"
 
 
@@ -69,21 +74,22 @@ def speech_span(samples, frame_s=0.01):
 
 def voiced_lead_in(samples, sample_rate, frame_s=0.01):
     """Voiced sound before an opening fricative, as (speech start, hiss start)
-    in seconds, or None. A fricative frame is noisy (zero-crossing rate over
-    0.3); a voiced frame is periodic (under 0.15) and clearly audible."""
+    in seconds, or None. A fricative frame is noisy (over HISS_ZCR_HZ zero
+    crossings a second); a voiced frame is periodic (under VOICED_ZCR_HZ) and
+    clearly audible."""
     n = int(sample_rate * frame_s)
     frames = samples[: len(samples) // n * n].reshape(-1, n)
     energy = [db(np.sqrt(np.mean(f ** 2))) for f in frames]
-    zcr = (np.abs(np.diff(np.sign(frames), axis=1)) > 0).mean(axis=1)
+    zcr = (np.abs(np.diff(np.sign(frames), axis=1)) > 0).mean(axis=1) * sample_rate
     loud = [i for i, e in enumerate(energy) if e > SILENCE_DBFS]
     if not loud:
         return None
     start = loud[0]
     window = range(start, min(start + int(0.3 / frame_s), len(frames)))
-    hiss = next((i for i in window if zcr[i] > 0.3 and energy[i] > SILENCE_DBFS), None)
+    hiss = next((i for i in window if zcr[i] > HISS_ZCR_HZ and energy[i] > SILENCE_DBFS), None)
     if hiss is None:
         return None
-    voiced = sum(1 for i in range(start, hiss) if zcr[i] < 0.15 and energy[i] > -35)
+    voiced = sum(1 for i in range(start, hiss) if zcr[i] < VOICED_ZCR_HZ and energy[i] > -35)
     # Under ~40 ms a listener hears a soft onset, not an extra vowel.
     if voiced * frame_s < 0.04:
         return None

@@ -103,8 +103,8 @@ so a clip placed before the map changes lands under a key `/say` never looks up.
    `POLLY_VOICES: '{"es":"Mia","fr":"Lea","en":"kokoro-af_heart"}'` to the
    service's environment and recreate the container. Keep `es` and `fr` unchanged
    so their cached clips keep their keys.
-2. Render on the Mac with the service's requirements and the Kokoro model
-   (`./scripts/fetch_kokoro.sh`). `--rate` is the box's `TTS_RATE`. The script
+2. Render on the Mac with the service's requirements, `ffmpeg` on the PATH and
+   the Kokoro model (`./scripts/fetch_kokoro.sh`). `--rate` is the box's `TTS_RATE`. The script
    writes the clips and `manifest.tsv`:
    ```bash
    python3 scripts/render_clips.py ../authoring/packs/en-explorations-1.tsv out/en --rate 0.9 \
@@ -120,13 +120,16 @@ so a clip placed before the map changes lands under a key `/say` never looks up.
    Every clip must pass: the right words, no added vowel, no cut-off, no
    distortion, even volume and pace. Then listen to a few.
 4. Place the clips from inside the container, so the key uses the container's own
-   settings (voice map, `TTS_RATE`). The image ships only `app/`, so copy the script
-   and the clips in first. Remove any earlier copy, or `docker cp` nests the new
-   one inside it and the old clips are placed:
+   settings (voice map, `TTS_RATE`). Copy the clips and the script to the box
+   first (for example `scp -r out/en scripts/cache_place.py <box>:/tmp/`), then run
+   these on the box. The image ships only `app/`, so they go into the container
+   too. Remove any earlier copy, or `docker cp` nests the new one inside it and
+   the old clips are placed:
    ```bash
+   cd /tmp
    docker exec jingo-tts rm -rf /tmp/en
    docker cp out/en jingo-tts:/tmp/en
-   docker cp scripts/cache_place.py jingo-tts:/tmp/cache_place.py
+   docker cp cache_place.py jingo-tts:/tmp/cache_place.py
    docker exec -e APP_DIR=/app jingo-tts python3 /tmp/cache_place.py /tmp/en
    ```
    Running `cache_place.py` on the host instead misses the container's environment

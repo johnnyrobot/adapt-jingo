@@ -29,6 +29,7 @@ import io
 import json
 import sys
 import time
+import urllib.error
 import urllib.request
 import uuid
 import wave
@@ -122,23 +123,39 @@ def main():
     voices = [v for v in args.voices.split(",") if v]
     accents = [v for v in args.accent_voices.split(",") if v]
 
+    log, failures = [], 0
+
+    def save():
+        if args.out:  # after every request, so a long run that stops keeps its results
+            json.dump(log, open(args.out, "w"), ensure_ascii=False, indent=1)
+
     def say(voice, kind, said, exercise_id):
+        """The scorer's response, or None (logged) when it errs or doesn't score."""
+        # Kokoro's voice names start with b for British English, a for American.
         lang = "en-gb" if voice.startswith("b") else "en-us"
         samples, sr = kokoro.create(said, voice=voice, speed=args.speed, lang=lang,
                                     is_phonemes=(kind == "ph"))
-        result = score(args.scorer, exercise_id, wav_bytes(samples, sr))
+        try:
+            result = score(args.scorer, exercise_id, wav_bytes(samples, sr))
+        except (urllib.error.URLError, ValueError) as exc:
+            result = {"status": f"error: {exc}"}
         time.sleep(args.pace)
         if result.get("status") != "scored":
-            raise SystemExit(f"{exercise_id} ({voice}): not scored: {result}")
+            print(f"  ERR  {exercise_id:28} {voice:11} {result.get('status')}")
+            log.append({"check": "error", "exercise_id": exercise_id, "voice": voice, "response": result})
+            save()
+            return None
         return result
-
-    log, failures = [], 0
     drills = read_tsv(args.pack, 2)
     false_alarms = words = 0
     print("Clean speech: red words are false alarms")
     for ex_id, text in drills:
         for voice in voices + accents:
             result = say(voice, "text", text, ex_id)
+            if result is None or not result.get("words"):
+                # No response, or no word labels to colour: nothing was checked.
+                failures += voice not in accents
+                continue
             red = red_words(result)
             accent = voice in accents
             if not accent:
@@ -146,6 +163,7 @@ def main():
                 false_alarms += len(red)
                 failures += bool(red)
             log.append({"check": "clean", "exercise_id": ex_id, "voice": voice, "response": result})
+            save()
             if red:
                 print(f"  {'note' if accent else 'FAIL'} {ex_id:28} {voice:11} red: {red}")
     print(f"  false alarms: {false_alarms} of {words} words ({voices} voices)")
@@ -155,18 +173,23 @@ def main():
     caught = total = 0
     for ex_id, target, kind, said, why in cases:
         for voice in voices:
-            b, avg = target_band(say(voice, kind, said, ex_id), target)
+            result = say(voice, kind, said, ex_id)
             total += 1
+            try:
+                b, avg = target_band(result, target) if result else (None, None)
+            except KeyError as exc:
+                print(f"  ERR  {ex_id:28} {voice:11} {exc}")
+                b, avg = None, None
             hit = b in (OK, BAD)
             caught += hit
             failures += not hit
-            log.append({"check": "error", "exercise_id": ex_id, "voice": voice, "said": said,
+            log.append({"check": "learner-error", "exercise_id": ex_id, "voice": voice, "said": said,
                         "target": target, "band": b, "avg": avg, "why": why})
+            save()
             shown = f"{avg:.0f}" if avg is not None else "-"
             print(f"  {'ok  ' if hit else 'MISS'} {ex_id:28} {voice:11} {said!r:40} {target}: {b} {shown}  ({why})")
     print(f"  caught: {caught} of {total}")
-    if args.out:
-        json.dump(log, open(args.out, "w"), ensure_ascii=False, indent=1)
+    save()
     sys.exit(1 if failures else 0)
 
 

@@ -37,6 +37,7 @@ Needs the service's requirements (tts/requirements.txt) and the Kokoro model
 import argparse
 import json
 import os
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -94,6 +95,7 @@ def main():
     trim = set(args.trim_onset)
 
     # The service reads its settings at import, so set them first.
+    cache_dir = tempfile.mkdtemp(prefix="render-clips-")
     os.environ.update({
         "TTS_ENGINE": "kokoro",
         "TTS_DEFAULT_LANG": args.lang,
@@ -104,17 +106,27 @@ def main():
         "TTS_SPEED": str(args.speed),
         "TTS_RATE": str(args.rate),
         # app.main creates its cache dir on import; keep that out of the way.
-        "TTS_CACHE_DIR": tempfile.mkdtemp(prefix="render-clips-"),
+        "TTS_CACHE_DIR": cache_dir,
     })
     sys.path.insert(0, str(TTS_DIR))
-    from app.main import _f32_to_mp3, _pad  # noqa: E402
-    from app.provider import KokoroProvider  # noqa: E402
+    try:
+        render(args, say_as, trim)
+    finally:
+        shutil.rmtree(cache_dir, ignore_errors=True)
 
-    kokoro = KokoroProvider()
+
+def render(args, say_as, trim):
+    # app.main builds the provider TTS_ENGINE names (Kokoro, set above) on import.
+    from app.main import _f32_to_mp3, _pad, _provider as kokoro  # noqa: E402
+
     if not kokoro.available:
         raise SystemExit(f"Kokoro model not found in {args.model_dir}: run scripts/fetch_kokoro.sh")
 
     os.makedirs(args.out, exist_ok=True)
+    # A stale manifest next to a half-finished run would place old clips.
+    manifest_path = os.path.join(args.out, "manifest.tsv")
+    if os.path.exists(manifest_path):
+        os.remove(manifest_path)
     manifest = []
     drills = read_drills(args.drills)
     unknown = (set(say_as) | trim) - {ex_id for ex_id, _ in drills}
@@ -137,7 +149,7 @@ def main():
         os.replace(dest + ".part", dest)
         manifest.append(f"{name}\t{args.lang}\t{text}\n")
         print(ex_id, flush=True)
-    with open(os.path.join(args.out, "manifest.tsv"), "w", encoding="utf-8") as fh:
+    with open(manifest_path, "w", encoding="utf-8") as fh:
         fh.writelines(manifest)
 
 
