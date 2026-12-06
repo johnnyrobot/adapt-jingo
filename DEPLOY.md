@@ -206,11 +206,14 @@ This has already happened once: an earlier hand-rolled copy of the key logic in
 the pre-warm script drifted from the service — it lacked the Polly engine tier
 and the rate component — so on a Polly box with a non-default rate, **every clip
 it placed landed at a key the service never looks up.** The script now imports
-the service's own `app.clip_key`, which is why it must run with the same engine
-and voice environment as the container:
+the service's own `app.clip_key`, which is why it must run with the container's
+own environment. Run it inside the container, not on the host:
 
 ```bash
-TTS_ENGINE=polly python3 tts/scripts/cache_place.py /path/to/words_dir
+docker exec jingo-tts rm -rf /tmp/words
+docker cp /path/to/words_dir jingo-tts:/tmp/words
+docker cp tts/scripts/cache_place.py jingo-tts:/tmp/cache_place.py
+docker exec -e APP_DIR=/app jingo-tts python3 /tmp/cache_place.py /tmp/words
 ```
 
 Changing `TTS_ENGINE`, the voice, or `TTS_RATE` after warming invalidates the
