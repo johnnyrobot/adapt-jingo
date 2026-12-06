@@ -144,7 +144,9 @@ class ModeScorer:
         for k, pid in enumerate(ids):
             emis[:, 2 * k + 1] = plp_by_id[pid]
 
-        # ---- Viterbi baseline (identical math to production) -------------- #
+        # ---- Viterbi baseline (production's math, except phone_parts) ---- #
+        # English sounds the calibration splits (languages.en.phone_parts) are
+        # aligned here on the record's own ids, so English numbers differ.
         frame_phone = self._s._ctc_align(logp, ids)
         vit: list[float] = []
         for i, pid in enumerate(ids):

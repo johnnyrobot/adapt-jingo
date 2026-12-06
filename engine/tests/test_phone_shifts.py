@@ -207,3 +207,22 @@ def test_packaged_english_phone_parts():
     assert "ɹ" in parts["ɚ"][0]
     assert parts["t"] == (("t", "ɾ"),)  # the American flap ("at his")
     assert load_calibration().phone_parts("ɑːɹ", "es") is None
+
+
+def test_a_part_above_zero_cannot_make_up_for_a_weak_part():
+    """The vowel's probability spread over its accepted tokens sums above the
+    frame's best token; capped at 0, it can't lift a weak r."""
+    cal = with_english(phone_parts=ARE)
+    scorer = GopScorer.__new__(GopScorer)
+    scorer._vocab = VOCAB
+    scorer._groups = _variant_groups(str(DEFAULT_VOCAB_PATH))
+    scorer._cal = cal
+    logits = np.full((5, len(VOCAB)), -12.0)
+    logits[[0, 2, 4], 0] = 0.0
+    logits[1, VOCAB["ɑː"]] = logits[1, VOCAB["ɚ"]] = 0.0  # spread over accepted tokens
+    logits[3, VOCAB["ʊ"]] = 0.0
+    logits[3, VOCAB["ɹ"]] = -4.0  # weak r
+    scorer._frame_logprobs = lambda _: (log_softmax(logits), 1.0)
+    record = {"phones": ["ɑːɹ"], "ids": [VOCAB["ɑːɹ"]], "words": [{"start": 0, "len": 1}], "lang": "en"}
+    res = scorer.score("unused.wav", record)
+    assert res.phoneme_scores[0].ratio == pytest.approx(-2.0, abs=0.05)  # (0 + -4) / 2

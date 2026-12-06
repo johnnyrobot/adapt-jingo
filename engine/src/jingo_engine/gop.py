@@ -329,7 +329,11 @@ class GopScorer:
                 logpost, ratio, nframes = parts[0]
             else:  # a sound heard as several tokens: the mean of its parts
                 logpost = float(np.mean([p[0] for p in parts]))
-                ratio = float(np.mean([p[1] for p in parts]))
+                # Each part is capped at 0 first, as calibrate caps a whole
+                # sound: a part whose accepted tokens share the probability
+                # can sum above the frame's best token, and must not make up
+                # for a weak part (a dropped r).
+                ratio = float(np.mean([min(p[1], 0.0) for p in parts]))
                 nframes = sum(p[2] for p in parts)
             # The shift moves only the score; the reported ratio stays the raw evidence.
             shift = self._cal.phone_shift(phones[i], phonetics.get("lang"))
