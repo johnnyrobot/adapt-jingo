@@ -76,10 +76,10 @@ speakers.
     95% range over speakers is −3.2 to +2.0 points, so there is no measurable
     change.
 - **v1.5 (`phone_parts`) on the same speakers:** words rated correct shown red
-  12.0% → 10.3% (95% range over speakers −2.0 to −1.4 points); marked errors
-  shown red or amber 79.7% → 78.2% (−2.9 to −0.3 points), almost all on words
+  12.0% → 10.4% (95% range over speakers −1.9 to −1.4 points); marked errors
+  shown red or amber 79.7% → 78.2% (−2.9 to −0.4 points), almost all on words
   with an r-coloured vowel (65 → 57 of 74 caught), while correct words with one
-  shown red fall from 205 to 87 of 618. A correct American "are" now scores as
+  shown red fall from 205 to 89 of 618. A correct American "are" now scores as
   correct, as the owner asked; a non-rhotic "are" is marked.
 - **Known gaps.** Added sounds (an extra vowel, "eschool") are not scored. th
   said as d is accepted (the global ð/d class). th said as t is forgiven more
