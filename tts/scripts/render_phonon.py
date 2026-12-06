@@ -6,8 +6,9 @@ deployment box. This is a build-time step on the Mac: render each drill here,
 then place the clips into the box's cache with cache_place.py.
 
     python3 render_phonon.py <drills.tsv> <out_dir> [--takes 3] [--model phonon:en]
-    # then pick one take per drill, write <out_dir>/manifest.tsv, and on the box:
-    TTS_ENGINE=polly python3 cache_place.py <out_dir>
+    # then pick one take per drill, write <out_dir>/manifest.tsv, and place the
+    # clips from INSIDE the container: see "English clips rendered with Phonon"
+    # in tts/README.md for the order and the docker cp steps.
 
 <drills.tsv> is "<exercise_id>\t<text>" per line (# comments allowed), the
 format authoring/gen_word_records.py reads. The text must be EXACTLY what the
@@ -42,6 +43,8 @@ def read_drills(path):
     for line in open(path, encoding="utf-8"):
         line = line.rstrip("\n")
         if line.strip() and not line.startswith("#"):
+            if "\t" not in line:
+                raise SystemExit(f"{path}: need '<exercise_id>\\t<text>', got {line!r}")
             ex_id, text = line.split("\t", 1)
             rows.append((ex_id.strip(), text.strip()))
     return rows
@@ -56,12 +59,16 @@ def render(model, text):
 
 
 def to_mp3(wav, dest, rate, lead_s, trail_s, kbps):
-    filters = f"adelay={int(lead_s * 1000)},apad=pad_dur={trail_s:.2f}"
+    filters = f"adelay={int(lead_s * 1000)}:all=1,apad=pad_dur={trail_s:.2f}"
     if abs(rate - 1.0) > 1e-3:
         filters += f",atempo={rate:.3f}"
+    # Encode to a temp name and rename, so an interrupted run never leaves a
+    # half-written take that a rerun would skip as done.
+    tmp = dest + ".part"
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", "pipe:0",
-                    "-af", filters, "-ac", "1", "-b:a", f"{kbps}k", "-f", "mp3", dest],
+                    "-af", filters, "-ac", "1", "-b:a", f"{kbps}k", "-f", "mp3", tmp],
                    input=wav, check=True)
+    os.replace(tmp, dest)
 
 
 def main():

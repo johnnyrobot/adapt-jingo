@@ -93,17 +93,30 @@ English (ESL) "Hear it" clips come from [Phonon](https://ollama.com) `phonon:en`
 (31M, Apache-2.0) in Ollama. Ollama runs Phonon on Apple Silicon only (MLX), so the
 box never synthesizes English: render on the Mac and place the clips in the cache.
 
-```bash
-python3 scripts/render_phonon.py ../authoring/packs/en-explorations-1.tsv out/en --takes 3
-# keep one take per drill (score them through /practice-score), write out/en/manifest.tsv
-# as "<file>\t<lang>\t<text>", copy out/en to the box, then inside the container:
-python3 scripts/cache_place.py /path/to/out/en
-```
+Steps, in this order. The voice map comes first: the cache key includes the voice,
+so a clip placed before the map changes lands under a key `/say` never looks up.
 
-The box needs an `en` entry in its voice map, or the cache key falls back to the
-default voice (`Mia`) and labels the clip as Polly's. On the Polly box that means
-`POLLY_VOICES='{"es":"Mia","fr":"Lea","en":"phonon-en"}'`. Keep `es` and `fr`
-unchanged so their cached clips keep their keys. Without Polly credentials the box
+1. Give the box an `en` voice. Without one the key falls back to the default voice
+   (`Mia`) and labels the clip as Polly's. On the Polly box, add
+   `POLLY_VOICES: '{"es":"Mia","fr":"Lea","en":"phonon-en"}'` to the service's
+   environment and recreate the container. Keep `es` and `fr` unchanged so their
+   cached clips keep their keys.
+2. Render on the Mac, a few takes per drill:
+   ```bash
+   python3 scripts/render_phonon.py ../authoring/packs/en-explorations-1.tsv out/en --takes 3
+   ```
+3. Keep one take per drill (score the takes through `/practice-score`) and write
+   `out/en/manifest.tsv` as `<file>\t<lang>\t<text>`.
+4. Place the clips from inside the container, so the key uses the container's own
+   settings (voice map, `TTS_RATE`). The image ships only `app/`, so copy the script
+   and the clips in first:
+   ```bash
+   docker cp out/en jingo-tts:/tmp/en
+   docker cp scripts/cache_place.py jingo-tts:/tmp/cache_place.py
+   docker exec -e APP_DIR=/app jingo-tts python3 /tmp/cache_place.py /tmp/en
+   ```
+   Running `cache_place.py` on the host instead misses the container's environment
+   and orphans every clip. Without Polly credentials the box
 is cache-only, so an English prompt that wasn't rendered gets a 503 and the button
 stays silent. If Polly credentials are added later, an unrendered English prompt goes
 to Polly with voice `phonon-en`, which Polly rejects (500): render it first, or map
