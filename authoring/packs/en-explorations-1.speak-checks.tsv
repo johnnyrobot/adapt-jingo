@@ -1,0 +1,39 @@
+# Learner errors "Speak it" must catch in en-explorations-1 (check_speak_it.py).
+# exercise_id	target word	kind	said	why
+# kind: text = Kokoro reads "said"; ph = "said" is a Kokoro phoneme string.
+# Chapter 1: the BE verb, its contractions and negatives.
+en-x1-c1-i-am-happy	I am	text	I happy.	BE verb left out
+en-x1-c1-she-is-young	is	text	She young.	BE verb left out
+en-x1-c1-im-a-student	I’m	text	I a student.	contraction left out
+en-x1-c1-shes-at-work	She’s	text	She at work.	’s left off She’s
+en-x1-c1-theyre-smart	They’re	text	They smart.	’re left off They’re
+en-x1-c1-tigers-arent	aren’t	text	Tigers are blue and orange.	negative said as affirmative
+en-x1-c1-not-thin	not	text	We are no thin.	not said as no
+en-x1-c1-cats-soft	cats	text	Are cat soft? Yes, they are.	plural -s left off
+# Chapter 2: the present progressive (BE + -ing).
+en-x1-c2-smiling	are	text	They smiling.	BE verb left out of the present progressive
+en-x1-c2-running	running	text	run	-ing left off
+en-x1-c2-swimming	swimming	text	swim	-ing left off
+en-x1-c2-writing	writing	text	write	-ing left off
+en-x1-c2-raining-hard	raining	text	It is rain hard.	-ing left off in the present progressive
+en-x1-c2-sun-shining	shining	text	The sun is shine.	-ing left off in the present progressive
+en-x1-c2-washing-dishes	I’m	text	Are you washing dishes? No, I not.	’m left out of the short answer
+# Chapter 3: third-person -s and its three sounds, plural -es.
+en-x1-c3-laughs	laughs	text	laugh	-s left off
+en-x1-c3-sleeps	sleeps	text	sleep	-s left off
+en-x1-c3-rides	rides	text	ride	-s left off
+en-x1-c3-teaches	teaches	text	teach	-es left off
+en-x1-c3-fixes	fixes	text	fix	-es left off
+en-x1-c3-lives-sister	lives	text	He live with his sister.	third-person -s left off
+en-x1-c3-cooks-evening	cooks	text	He cook for her in the evening.	third-person -s left off
+en-x1-c3-washes-dishes	washes	text	He wash the dishes.	third-person -es left off
+en-x1-c3-takes-shower	takes	text	I take a shower in the morning, but Palani take a shower at night.	third-person -s left off
+en-x1-c3-cooks-dinner	cooks	text	How often does he cook dinner? He usually cook dinner.	third-person -s left off after a frequency word
+en-x1-c3-doesnt-eat	doesn’t	text	I eat breakfast at home, but Palani don’t eat breakfast.	doesn’t said as don’t
+en-x1-c3-rides	rides	ph	ɹˈaɪds	-s said /s/ where it is /z/
+en-x1-c3-plays	plays	ph	plˈeɪs	-s said /s/ where it is /z/ ("place")
+# Sound contrasts that change meaning (high functional load).
+en-x1-c3-sleeps	sleeps	ph	slˈɪps	long ee said short ("slips")
+en-x1-c3-lives-sister	lives	text	He leaves with his sister.	short i said long ("leaves")
+en-x1-c3-lives-sister	lives	ph	hiː lˈɪbz wɪð hɪz sˈɪstɚ.	v said as b
+en-x1-c1-she-is-young	She	ph	sˈiː ɪz jˈʌŋ.	sh said as s ("see")
