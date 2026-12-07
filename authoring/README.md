@@ -78,6 +78,14 @@ export JINGO_ENGINE_SRC=/path/to/other-checkout/engine/src
   python augment_spanish_pack.py <in_pack.json> <out_pack.json>
   ```
 
+- **`build_en_pack.py`** — builds `service/packs/english-explorations-1.json`
+  from `packs/en-explorations-1.tsv`, one unit per book chapter. It runs no
+  G2P: it embeds the existing English records (from `gen_word_records.py`)
+  verbatim, so it needs no espeak. Usage:
+  ```bash
+  python build_en_pack.py --records-dir <records>/en
+  ```
+
 - **`gen_word_records.py`** — writes one scorer record per line of a word or
   sentence list (`<exercise_id>\t<text>`), for drills placed straight into a
   book rather than imported as an ADAPT pack. Each record labels its word spans
