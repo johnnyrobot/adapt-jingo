@@ -176,7 +176,7 @@ def test_tsv_lines_are_checked(tmp_path, body, message):
 def test_builder_rejects_a_missing_chapter(pack, tmp_path):
     recs = tmp_path / "en"
     recs.mkdir()
-    rows = [d for u in pack["units"] for l in u["lessons"] for d in l["drills"] if d["id"].startswith("en-x1-c1-")]
+    rows = [d for d in all_drills(pack) if d["id"].startswith("en-x1-c1-")]
     for d in rows:
         (recs / f"{d['id']}.json").write_text(json.dumps(d["phonetics_record"]), encoding="utf-8")
     tsv = tmp_path / "drills.tsv"
