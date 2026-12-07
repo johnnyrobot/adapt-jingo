@@ -159,7 +159,7 @@ def build_payload(
     lang = record.get("lang")
     for ps in result.phoneme_scores:
         phoneme_scores.append(_phone_payload(ps.phoneme, ps.score, ps.frames, tag_map.get(ps.phoneme), cal, lang))
-    extra_vowel_words = set(result.extra_vowel_words)
+    extra_vowel_words = set(getattr(result, "extra_vowel_words", ()))  # stubs may lack it
     check = cal.extra_vowel(lang)
     if check is not None:
         for index in sorted(extra_vowel_words):

@@ -88,11 +88,13 @@ speakers.
   belongs to is lowered to an average of 70 (amber) if it was green; an amber
   or red word keeps its scores. Measured with `scripts/extra_vowel_eval.py`,
   words coloured as the widget does:
-  - One-vowel insertions in 174 synthetic drill clips, word not green: 2% → 53%.
-  - Clean native drill clips (1,176 words): unchanged, 32 not green, 8 red.
-  - speechocean762 test speakers, words rated 10 (perfect): red unchanged at
-    13.0%; red or amber 22.5% → 27.5%. Words rated below 10: red unchanged;
-    red or amber 69.2% → 76.3%.
+  - One-vowel insertions in 174 synthetic drill clips, word not green:
+    1.7% → 53.4%.
+  - Clean native drill clips (1,176 words): unchanged, 32 not green.
+  - speechocean762 test speakers (181 utterances whose words pair one to one
+    with the record's; 59 where espeak merged words are left out): words
+    rated 10 (perfect) shown red or amber 23.3% → 28.2%; words rated below
+    10, 71.0% → 77.6%. No word turns red: a lowered word averages 70.
 - **Known gaps.** About half of added vowels are still missed, and a vowel
   swapped for another can also be reported as added. th
   said as d is accepted (the global ð/d class). th said as t is forgiven more

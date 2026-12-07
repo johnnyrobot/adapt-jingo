@@ -58,7 +58,7 @@ def _insertions(phonemes: str):
     out = []
     if core[0] == "s" and core[1] not in VOWELS:
         out.append(("initial", "ɛ" + phonemes))
-    if core[0] not in VOWELS | {"s"} and core[1] in "ɹlw" and core[:2] not in ("tʃ", "dʒ"):
+    if core[0] not in VOWELS | {"s"} and core[1] in "ɹlw":
         cut = phonemes.index(core[0]) + 1
         out.append(("cluster", phonemes[:cut] + "ə" + phonemes[cut:]))
     if core[-1] not in VOWELS | {"ɹ"}:
@@ -116,7 +116,7 @@ def measure(model_dir: str, spk: str, ins: str, records: str, so: str, calibrati
     for it in json.load(open(f"{spk}/items.json")):
         if it["check"] != "clean" or not it["voice"].startswith("a"):
             continue
-        b = bands(it["wav"], json.load(open(f"{records}/{it['exercise_id']}.json")))
+        b = [x for x in bands(it["wav"], json.load(open(f"{records}/{it['exercise_id']}.json"))) if x != c.NA]
         r["clean"] += len(b)
         r["clean_marked"] += sum(x in (c.OK, c.BAD) for x in b)
     for it in json.load(open(f"{ins}/items.json")):
@@ -127,12 +127,20 @@ def measure(model_dir: str, spk: str, ins: str, records: str, so: str, calibrati
         path = f"{so}/records/en/{it['id']}.json"
         if not os.path.exists(path):
             continue
+        record = json.load(open(path))
+        spans = [re.sub(r"[^a-z]", "", w.get("text", "").lower()) for w in record["words"]]
+        if spans != [re.sub(r"[^a-z]", "", w["text"].lower()) for w in it["words"]]:
+            r["so_skipped_merged"] += 1  # espeak merged or dropped a word: no 1:1 pairing
+            continue
         try:
-            b = bands(f"{so}/audio/{it['id']}.wav", json.load(open(path)))
-        except ValueError:  # too short to align
+            b = bands(f"{so}/audio/{it['id']}.wav", record)
+        except ValueError as e:
+            if "too short to align" not in str(e):
+                raise
+            r["so_skipped_short"] += 1
             continue
         for i, w in enumerate(it["words"]):
-            if i < len(b) and b[i] != c.NA:
+            if b[i] != c.NA:
                 key = "perfect" if w["accuracy"] == 10 else "lower"
                 r[key] += 1
                 r[key + "_marked"] += b[i] in (c.OK, c.BAD)
@@ -141,6 +149,7 @@ def measure(model_dir: str, spk: str, ins: str, records: str, so: str, calibrati
     print(f"added-vowel words not green:  {pct('added')}")
     print(f"learner words rated 10, not green: {pct('perfect')}")
     print(f"learner words rated <10, not green: {pct('lower')}")
+    print(f"utterances skipped: {r['so_skipped_merged']} with merged words, {r['so_skipped_short']} too short")
 
 
 if __name__ == "__main__":

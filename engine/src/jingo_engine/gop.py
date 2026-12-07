@@ -406,7 +406,10 @@ class GopScorer:
         phones = phonetics["phones"]
         word_of = _word_of_phone(phonetics)
         unit_words = [word_of.get(o) for o in owners]
-        unit_phones = [phones[o] for o in owners]
+        # Each unit's own token: ɑːɹ split by phone_parts gives ɑː then ɹ, so
+        # an added vowel after "far" is judged against the ɹ, a consonant.
+        token_of = {i: t for t, i in self._vocab.items()}
+        unit_phones = [token_of.get(uid, phones[o]) for uid, o in zip(unit_ids, owners)]
         found: set[int] = set()
         t, n_frames = 0, len(frame_phone)
         while t < n_frames:

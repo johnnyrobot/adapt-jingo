@@ -162,6 +162,16 @@ def test_packaged_english_r_vowel_said_cleanly_is_not_flagged():
     assert payload_scores(res, record, cal=load_calibration())[0] == [100.0, 100.0]
 
 
+def test_an_added_vowel_after_an_r_vowel_marks_that_word():
+    """"farə away": ɑːɹ is split into ɑː + ɹ, so the gap after it follows a
+    consonant (ɹ) and belongs to "far", not to the next word."""
+    words = [["f", "ɑːɹ"], ["ə", "w", "eɪ"]]
+    frames = said("f", "ɑː", "ɹ") + [{"ɛ": 0.0, None: -5.0}] + said("ə", "w", "eɪ")
+    res, _ = score(words, frames, cal=replace(load_calibration(), languages={
+        "en": replace(load_calibration().languages["en"], extra_vowel=CHECK)}))
+    assert res.extra_vowel_words == [0]
+
+
 def test_packaged_check_is_english_only():
     cal = load_calibration()
     assert cal.extra_vowel("en") == ExtraVowelCheck(min_peak=0.9, word_cap=70.0)
