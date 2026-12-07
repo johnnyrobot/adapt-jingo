@@ -195,6 +195,7 @@ def build_payload(
             phoneme_scores,
             record.get("words", []),
             exclude_abstain=exclude_abstain,
+            extra_vowel_words=set(getattr(result, "extra_vowel_words", ()) or ()),
         ),
         "tag_scores": tag_scores,
         "weak_tags": weak_tags,
@@ -222,25 +223,30 @@ def _phone_is_actionable(phone: dict[str, Any], exclude_abstain: bool) -> bool:
 def _aggregate_words(
     phoneme_scores: list[dict[str, Any]], words: list[dict[str, Any]], *,
     exclude_abstain: bool = False,
+    extra_vowel_words: set[int] | frozenset[int] = frozenset(),
 ) -> list[dict[str, Any]]:
     """Per-word rollup over the payload phone dicts (mirrors GopScorer's word
     aggregation but skips unactionable phones). A word made up entirely of
     unreliable/abstained phones is flagged ``reliable: false`` with its raw
-    score — consumers must not surface its score/weakest as feedback."""
+    score — consumers must not surface its score/weakest as feedback. A word
+    where an added vowel was heard carries ``extra_vowel: true``."""
     out: list[dict[str, Any]] = []
-    for w in words:
+    for index, w in enumerate(words):
         start, length = w.get("start", 0), w.get("len", 0)
         seg = phoneme_scores[start:start + length]
         if not seg:
             continue
         actionable_seg = [p for p in seg if _phone_is_actionable(p, exclude_abstain)]
         basis = actionable_seg or seg
-        out.append({
+        word = {
             "phones": [p["phoneme"] for p in seg],
             "score": round(sum(p["score"] for p in basis) / len(basis), 1),
             "weakest": min(basis, key=lambda p: p["score"])["phoneme"],
             "reliable": bool(actionable_seg),
-        })
+        }
+        if index in extra_vowel_words:
+            word["extra_vowel"] = True
+        out.append(word)
     return out
 
 

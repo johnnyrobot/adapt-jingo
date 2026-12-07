@@ -86,6 +86,30 @@ EQUIVALENCE_CLASSES: list[frozenset[str]] = list(_CAL.equivalence_classes)
 # --------------------------------------------------------------------------- #
 # Audio + math helpers
 # --------------------------------------------------------------------------- #
+# A vocab token is a vowel when it starts with one of these (diphthongs and
+# r-coloured vowels included). Used to spot a vowel the learner added.
+VOWEL_LETTERS = frozenset("aeiouæɑɐɒɔəɛɜɚɪʊʌʏøœɤɯɨʉᵻ")
+
+
+def _gap_word(gap: int, unit_words: list[int | None], unit_phones: list[str]) -> int | None:
+    """The word an added vowel in ``gap`` belongs to (gap g sits before unit g).
+    Inside a word: that word. Before the first or after the last unit: the word
+    there. Between two words: the next word when it starts with s plus a
+    consonant ("eschool"), otherwise the previous word when it ends in a
+    consonant ("bigu"), otherwise the next word."""
+    n = len(unit_words)
+    left = unit_words[gap - 1] if gap > 0 else None
+    right = unit_words[gap] if gap < n else None
+    if left == right or right is None:
+        return left
+    if left is None:
+        return right
+    if (gap + 1 < n and unit_phones[gap] == "s" and unit_words[gap + 1] == right
+            and unit_phones[gap + 1][0] not in VOWEL_LETTERS):
+        return right
+    return left if unit_phones[gap - 1][0] not in VOWEL_LETTERS else right
+
+
 def load_wav_16k_mono(path: str) -> np.ndarray:
     """Load a 16 kHz mono 16-bit PCM WAV, normalized (zero-mean/unit-var)."""
     with wave.open(path, "rb") as w:
@@ -200,6 +224,8 @@ class GopResult:
     word_scores: list[dict[str, Any]] = field(default_factory=list)
     overall: float = 0.0
     duration_s: float = 0.0
+    # Record word indices where an added vowel was heard (see ExtraVowelCheck).
+    extra_vowel_words: list[int] = field(default_factory=list)
 
     def as_dimension(self) -> float:
         return round(self.overall, 1)
@@ -304,6 +330,11 @@ class GopScorer:
             )
         frame_phone = self._ctc_align(align_logp, align_ids)
         per_frame_max = logp.max(-1)
+        check = self._cal.extra_vowel(phonetics.get("lang"))
+        extra_words = (self._extra_vowel_words(logp, frame_phone, owners, phonetics, check.min_peak)
+                       if check else set())
+        capped = {i for w, span in enumerate(phonetics.get("words", [])) if w in extra_words
+                  for i in range(span.get("start", 0), span.get("start", 0) + span.get("len", 0))}
 
         evidence: list[list[tuple[float, float, int]]] = [[] for _ in ids]
         for u, (pid, alternatives) in enumerate(zip(unit_ids, unit_alternatives)):
@@ -338,12 +369,45 @@ class GopScorer:
             # The shift moves only the score; the reported ratio stays the raw evidence.
             shift = self._cal.phone_shift(phones[i], phonetics.get("lang"))
             score = calibrate(ratio + shift, self._cal.curve_midpoint, self._cal.curve_slope)
+            if i in capped:
+                score = min(score, check.word_cap)
             scores.append(PhonemeScore(phones[i], round(score, 1),
                                        nframes, round(logpost, 3), round(ratio, 3)))
 
         word_scores = self._aggregate_words(scores, phonetics.get("words", []))
         overall = float(np.mean([s.score for s in scores])) if scores else 0.0
-        return GopResult(scores, word_scores, round(overall, 1), round(dur, 3))
+        return GopResult(scores, word_scores, round(overall, 1), round(dur, 3), sorted(extra_words))
+
+    def _extra_vowel_words(self, logp: np.ndarray, frame_phone: np.ndarray, owners: list[int],
+                           phonetics: dict[str, Any], min_peak: float) -> set[int]:
+        """Record words with an added vowel: a run of frames the alignment gives
+        to no sound, where the model's summed vowel probability peaks at
+        min_peak or more. Each run sits in a gap between two aligned units."""
+        vowel_ids = [i for t, i in self._vocab.items() if t and t[0] in VOWEL_LETTERS]
+        vowel_mass = np.exp(logp[:, vowel_ids]).sum(-1)
+        phones = phonetics["phones"]
+        word_of: dict[int, int] = {}
+        for w, span in enumerate(phonetics.get("words", [])):
+            for i in range(span.get("start", 0), span.get("start", 0) + span.get("len", 0)):
+                word_of[i] = w
+        unit_words = [word_of.get(o) for o in owners]
+        unit_phones = [phones[o] for o in owners]
+        found: set[int] = set()
+        t, T = 0, len(frame_phone)
+        while t < T:
+            if frame_phone[t] != -1:
+                t += 1
+                continue
+            end = t
+            while end < T and frame_phone[end] == -1:
+                end += 1
+            if vowel_mass[t:end].max() >= min_peak:
+                gap = int(frame_phone[t - 1]) + 1 if t > 0 else 0
+                word = _gap_word(gap, unit_words, unit_phones)
+                if word is not None:
+                    found.add(word)
+            t = end
+        return found
 
     def _units(self, phonetics: dict[str, Any]) -> tuple[list[int], list[int], list[tuple[int, ...]], list[bool]]:
         """What the audio is aligned to: one unit per record sound, or one per

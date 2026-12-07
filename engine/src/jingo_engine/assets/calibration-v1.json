@@ -1,7 +1,8 @@
 {
-  "calibration_version": "v1.5-en-2026.12",
+  "calibration_version": "v1.6-en-2026.12",
   "provisional": true,
   "notes": [
+    "2026-12-06 v1.6: English extra_vowel. A vowel heard where the record has none (\"eschool\") makes that word amber. Spanish and French are unchanged. See languages.en.notes.",
     "2026-12-06 v1.5: English phone_parts. Each r-coloured vowel is scored as its vowel then r, as the model hears it, so a correct American 'are' or 'for' is no longer marked wrong; flap t is accepted for t. Spanish and French are unchanged. See languages.en.notes.",
     "2026-12-05 v1.4: English gets its own settings under languages.en; Spanish and French are unchanged (no entry, so every global value applies as before). Fitted on speechocean762 (CC BY 4.0, Zhang et al., Interspeech 2021) train-split adults (67 Mandarin-L1 speakers), checked on the 61 held-out test-split adults. R-coloured vowels are scored as in v1.3. See languages.en.notes.",
     "2026-09-08 v1.3: operator enabled numeric rolled-R (r) scoring and aggregation despite its wide native band. Evidence, model and curve are unchanged; scores remain provisional. Remove r from uncertainty.wide_band_score_phones to restore abstention.",
@@ -106,6 +107,7 @@
   "languages": {
     "en": {
       "notes": [
+        "extra_vowel (v1.6, owner's decision 2026-12-06): a stretch the alignment gives to no sound, where the model is at least min_peak sure it hears a vowel, marks an added vowel (\"eschool\", \"bigu\"); the word's sounds then score at most word_cap, so the widget shows it amber. Chosen at min_peak 0.9: it caught 51% of one-vowel insertions in 174 synthetic Kokoro drill clips, flagged none of 1,176 words in clean native drill clips, and capped 7.1% of words speechocean762 experts rated perfect (16.6% of words they rated lower).",
         "Source: speechocean762 (https://www.openslr.org/101/, CC BY 4.0, Zhang et al. 2021), adults (16+) only: fitted on the 67 train-split speakers, checked on the 61 test-split speakers. Each sound's expert accuracy (0-2, five raters) was aligned to the espeak en-us sound jingo scores.",
         "phone_shifts: added to a sound's raw GOP ratio before the curve. Each moves the 10th percentile of the sound's ratio, over instances the experts rated correct (>= 1.6 of 2), to the ratio the curve maps to 60; shrunk by n/(n+30) and capped at 3. Only positive shifts are kept, so a perfect sound still scores 100. Percentile and target were picked on train only: fewest clean words flagged while catching at least as many marked errors as v1.3. Reproduce with engine/scripts/english_calibration.py.",
         "R-coloured vowels (ɚ, ɜː, ɑːɹ, ɔːɹ, oːɹ, ɛɹ, ɪɹ, ʊɹ, aɪɚ) get no shift, and ɜː stays skipped. speechocean762's reference is non-rhotic, so shifts fitted on them would in effect accept non-rhotic vowels.",
@@ -161,6 +163,7 @@
         "ɚ": [["ɚ", "ɹ"]],
         "t": [["t", "ɾ"]]
       },
+      "extra_vowel": { "min_peak": 0.9, "word_cap": 70.0 },
       "uncertainty": { "phone_bands": {} }
     }
   }

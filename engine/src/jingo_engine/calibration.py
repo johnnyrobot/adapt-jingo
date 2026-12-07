@@ -47,6 +47,16 @@ class UncertaintyConfig:
 
 
 @dataclass(frozen=True)
+class ExtraVowelCheck:
+    """Find a vowel the learner added that the record doesn't have ("eschool",
+    "bigu"): a stretch the alignment leaves to no sound, where the model is at
+    least min_peak sure it hears a vowel. The word it belongs to scores at most
+    word_cap per sound, so the widget shows it amber, not green."""
+    min_peak: float
+    word_cap: float
+
+
+@dataclass(frozen=True)
 class LanguageCalibration:
     """Settings fitted for one language. Each field left as None falls back to
     the global value, so a language with no entry is scored exactly as before."""
@@ -60,6 +70,7 @@ class LanguageCalibration:
     # its parts in order, each a tuple of accepted tokens (the first is the one
     # aligned). The sound's ratio is the mean of its parts' ratios.
     phone_parts: dict[str, tuple[tuple[str, ...], ...]] = field(default_factory=dict)
+    extra_vowel: ExtraVowelCheck | None = None
 
 
 @dataclass(frozen=True)
@@ -84,6 +95,10 @@ class Calibration:
     def phone_parts(self, phone: str, lang: str | None = None) -> tuple[tuple[str, ...], ...] | None:
         language = self._language(lang)
         return language.phone_parts.get(phone) if language else None
+
+    def extra_vowel(self, lang: str | None = None) -> ExtraVowelCheck | None:
+        language = self._language(lang)
+        return language.extra_vowel if language else None
 
     @property
     def unreliable_bases(self) -> frozenset[str]:
@@ -189,7 +204,17 @@ def _load_language(raw: dict) -> LanguageCalibration:
             str(p): tuple(tuple(str(t) for t in part) for part in parts)
             for p, parts in raw.get("phone_parts", {}).items()
         },
+        extra_vowel=_load_extra_vowel(raw.get("extra_vowel")),
     )
+
+
+def _load_extra_vowel(raw: dict | None) -> ExtraVowelCheck | None:
+    if raw is None:
+        return None
+    check = ExtraVowelCheck(min_peak=float(raw["min_peak"]), word_cap=float(raw["word_cap"]))
+    if not 0.0 < check.min_peak <= 1.0 or not 0.0 <= check.word_cap <= 100.0:
+        raise ValueError(f"bad extra_vowel settings: {raw}")
+    return check
 
 
 def _load_bands(raw: dict) -> dict[str, PhoneUncertaintyBand]:
