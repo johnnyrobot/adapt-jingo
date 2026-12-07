@@ -398,7 +398,9 @@ class GopScorer:
         to no sound, where the model's summed vowel probability peaks at
         min_peak or more. Each run sits in a gap between two aligned units.
         Vowels either neighbour accepts don't count, so a correct vowel that
-        lasts into the gap (u heard for uː) isn't taken for an added one."""
+        lasts into the gap (u heard for uː) isn't taken for an added one.
+        A gap next to a reduced vowel (REDUCED_LETTERS) isn't checked at all,
+        so an added vowel there goes unreported too."""
         vowel_ids = {i for t, i in self._vocab.items() if t[:1] in VOWEL_LETTERS}
         accepted = []
         for pid, alternatives in zip(unit_ids, unit_alternatives):
