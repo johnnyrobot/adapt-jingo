@@ -20,6 +20,7 @@ human-label validation is claimed for this pack.
 """
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -61,7 +62,7 @@ def read_drills(tsv_path: Path = TSV_PATH) -> list[tuple[str, str]]:
     for n, line in enumerate(tsv_path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
-        cols = line.split("\t")
+        cols = line.split("\t", 1)  # as gen_word_records.py reads it
         if len(cols) < 2 or not cols[0].strip() or not cols[1].strip():
             raise SystemExit(f"{tsv_path}:{n}: expected <exercise_id> TAB <sentence>")
         exercise_id = cols[0].strip()
@@ -82,8 +83,8 @@ def load_record(records_dir: Path, exercise_id: str, sentence: str) -> dict:
         raise SystemExit(f"no record for {exercise_id}: {path}")
     try:
         rec = json.loads(path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as e:
-        raise SystemExit(f"{exercise_id}: record is not valid JSON ({e})")
+    except (json.JSONDecodeError, UnicodeDecodeError, OSError) as e:
+        raise SystemExit(f"{exercise_id}: cannot read record {path} ({e})")
     if not isinstance(rec, dict):
         raise SystemExit(f"{exercise_id}: record is not a JSON object")
     missing = [k for k in ("phones", "ids") if not rec.get(k)]
@@ -94,12 +95,12 @@ def load_record(records_dir: Path, exercise_id: str, sentence: str) -> dict:
     if len(rec["phones"]) != len(rec["ids"]):
         raise SystemExit(f"{exercise_id}: phones/ids length mismatch")
     coverage = rec.get("coverage")
-    if not isinstance(coverage, (int, float)) or coverage < 1.0:
+    if not isinstance(coverage, (int, float)) or not math.isfinite(coverage) or coverage < 1.0:
         raise SystemExit(f"{exercise_id}: coverage {rec.get('coverage')} < 1.0")
     words = rec.get("words")
     if not isinstance(words, list) or not all(isinstance(w, dict) for w in words):
         raise SystemExit(f"{exercise_id}: record words must be a list of objects")
-    if not words or not all(w.get("text") for w in words):
+    if not words or not all(isinstance(w.get("text"), str) and w["text"] for w in words):
         raise SystemExit(f"{exercise_id}: record has unlabeled word spans; regenerate it "
                          "(gen_word_records.py) so every word carries its text")
     # Guard against a stale record: its word texts must spell the sentence.
