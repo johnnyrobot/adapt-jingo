@@ -188,6 +188,10 @@ def min_ctc_frames(ids: list[int]) -> int:
 # A vocab token is a vowel when it starts with one of these (diphthongs and
 # r-coloured vowels included). Used to spot a vowel the learner added.
 VOWEL_LETTERS = frozenset("aeiouyäæɑɐɒɔəɛɜɚɪʊʌʏøœɵɤɯɨʉᵻ")
+# Reduced vowels. A gap next to one is not checked: a speaker who uses the full
+# form of a word the record has reduced ("to" as /tuː/ for /tə/, "am" as /æm/)
+# says a full vowel there, which spills into the gap and would look added.
+REDUCED_LETTERS = frozenset("əɐᵻɚ")
 
 
 def _gap_word(gap: int, unit_words: list[int | None], unit_phones: list[str]) -> int | None:
@@ -394,7 +398,9 @@ class GopScorer:
         to no sound, where the model's summed vowel probability peaks at
         min_peak or more. Each run sits in a gap between two aligned units.
         Vowels either neighbour accepts don't count, so a correct vowel that
-        lasts into the gap (u heard for uː) isn't taken for an added one."""
+        lasts into the gap (u heard for uː) isn't taken for an added one.
+        A gap next to a reduced vowel (REDUCED_LETTERS) isn't checked at all,
+        so an added vowel there goes unreported too."""
         vowel_ids = {i for t, i in self._vocab.items() if t[:1] in VOWEL_LETTERS}
         accepted = []
         for pid, alternatives in zip(unit_ids, unit_alternatives):
@@ -422,7 +428,9 @@ class GopScorer:
             gap = int(frame_phone[t - 1]) + 1 if t > 0 else 0
             neighbours = (accepted[gap - 1] if gap > 0 else set()) | (accepted[gap] if gap < len(accepted) else set())
             added = sorted(vowel_ids - neighbours)
-            if probs[t:end][:, added].sum(-1).max() >= min_peak:
+            touches_reduced = ((gap > 0 and unit_phones[gap - 1][:1] in REDUCED_LETTERS)
+                               or (gap < len(unit_phones) and unit_phones[gap][:1] in REDUCED_LETTERS))
+            if not touches_reduced and probs[t:end][:, added].sum(-1).max() >= min_peak:
                 word = _gap_word(gap, unit_words, unit_phones)
                 if word is not None:
                     found.add(word)

@@ -180,8 +180,10 @@ Colours come from the calibrated score in both views: **≥ 75 = good** (green),
 phonemes render grey with a `–`. Word colour is the mean of the word's reliable sounds.
 In English, when the scorer hears a vowel the sentence doesn't have ("eschool"),
 it lowers that word's sounds by the same amount so the mean is 70, which shows
-amber; a word already amber or red keeps its scores. Its `word_scores` entry
-carries `extra_vowel: true`.
+amber; a word already amber or red keeps its scores. Gaps next to a reduced
+vowel (ə ɐ ᵻ ɚ) aren't checked, so "to" said in full is not flagged. The
+engine payload's `word_scores` entry carries `extra_vowel: true`; the service
+passes on only the sounds.
 
 ### Important caveats (from the engine's own calibration notes)
 

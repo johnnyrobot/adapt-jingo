@@ -17,7 +17,9 @@ word_bands), so the numbers are what a learner would see.
        <ins_dir>: step 1's output.
        <so_dir>: a speechocean762 split as english_calibration.py leaves it
          (items.json, audio/, records/en/), normally test.
-       Prints: clean native words not green; added-vowel words not green;
+       Prints: clean native words not green; added-vowel words not green, and
+       clips where the check flagged a different word (Kokoro says each word
+       separately, so function words come out in full form: "to" as /tuː/);
        learner words the experts rated 10 (perfect) and below 10, not green.
 
 Run each with the engine and authoring/ on the path, e.g.
@@ -107,9 +109,11 @@ def measure(model_dir: str, spk: str, ins: str, records: str, so: str, calibrati
     kw = {"calibration_path": calibration} if calibration else {}
     eng = Engine(EngineConfig(model_dir, **kw))
 
-    def bands(wav, record):
+    def bands(wav, record, flagged=None):
         payload = eng.score(wav, record)
         payload["words"] = record["words"]
+        if flagged is not None:
+            flagged.extend(i for i, w in enumerate(payload["word_scores"]) if w.get("extra_vowel"))
         return [b for _, b, _ in c.word_bands(payload)]
 
     r = collections.Counter()
@@ -120,9 +124,11 @@ def measure(model_dir: str, spk: str, ins: str, records: str, so: str, calibrati
         r["clean"] += len(b)
         r["clean_marked"] += sum(x in (c.OK, c.BAD) for x in b)
     for it in json.load(open(f"{ins}/items.json")):
-        b = bands(it["wav"], json.load(open(f"{records}/{it['exercise_id']}.json")))
+        flagged: list[int] = []
+        b = bands(it["wav"], json.load(open(f"{records}/{it['exercise_id']}.json")), flagged)
         r["added"] += 1
         r["added_marked"] += b[it["target_word"]] in (c.OK, c.BAD)
+        r["added_other"] += any(i != it["target_word"] for i in flagged)  # a correct word flagged
     for it in json.load(open(f"{so}/items.json")):
         path = f"{so}/records/en/{it['id']}.json"
         if not os.path.exists(path):
@@ -147,6 +153,7 @@ def measure(model_dir: str, spk: str, ins: str, records: str, so: str, calibrati
     pct = lambda k: f"{r[k + '_marked']}/{r[k]} ({100 * r[k + '_marked'] / max(r[k], 1):.1f}%)"
     print(f"clean native words not green: {pct('clean')}")
     print(f"added-vowel words not green:  {pct('added')}")
+    print(f"added-vowel clips where another (correct) word was flagged: {r['added_other']}/{r['added']}")
     print(f"learner words rated 10, not green: {pct('perfect')}")
     print(f"learner words rated <10, not green: {pct('lower')}")
     print(f"utterances skipped: {r['so_skipped_merged']} with merged words, {r['so_skipped_short']} too short")
