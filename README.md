@@ -116,7 +116,7 @@ jingo scores at the **phoneme** level and rolls up to a single 0–100 number.
    bite harder, this is the place to change the aggregation (e.g. penalize the
    worst phoneme, or use a low percentile instead of the mean).
 
-### Current curve — **STRICT** (`midpoint −2.0, slope 1.5`; since `v1.3-strict-rr-2026.09`, unchanged in `v1.4-en-2026.12` and `v1.5-en-2026.12`)
+### Current curve — **STRICT** (`midpoint −2.0, slope 1.5`; since `v1.3-strict-rr-2026.09`, unchanged in `v1.4-en-2026.12`, `v1.5-en-2026.12` and `v1.6-en-2026.12`)
 
 | Sound quality | GOP ratio | Score |
 |---|---|---|
@@ -159,7 +159,9 @@ container — a plain restart is not enough.
   curve; `unreliable_phones` and `uncertainty.phone_bands` replace the global
   values (`{}` means no bands). `phone_parts` scores a record sound as the
   tokens the model hears for it (ɑːɹ as ɑː then ɹ), each part accepting the
-  tokens listed. A language with no entry uses the global values.
+  tokens listed. `extra_vowel` looks for a vowel the learner added
+  ("eschool") and lowers a green word to amber (see below). A language with no
+  entry uses the global values.
   Only English has one: see
   [`engine/README.md`](engine/README.md#english-calibration).
 
@@ -176,6 +178,10 @@ to the flat per-sound chips.
 Colours come from the calibrated score in both views: **≥ 75 = good** (green),
 **≥ 60 = ok** (amber), **otherwise = needs work** (red); quarantined/low-confidence
 phonemes render grey with a `–`. Word colour is the mean of the word's reliable sounds.
+In English, when the scorer hears a vowel the sentence doesn't have ("eschool"),
+it lowers that word's sounds by the same amount so the mean is 70, which shows
+amber; a word already amber or red keeps its scores. Its `word_scores` entry
+carries `extra_vowel: true`.
 
 ### Important caveats (from the engine's own calibration notes)
 

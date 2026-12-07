@@ -81,7 +81,22 @@ speakers.
   with an r-coloured vowel (65 → 57 of 74 caught), while correct words with one
   shown red fall from 205 to 89 of 618. A correct American "are" now scores as
   correct, as the owner asked; a non-rhotic "are" is marked.
-- **Known gaps.** Added sounds (an extra vowel, "eschool") are not scored. th
+- **Added vowels** (`extra_vowel`, v1.6). A vowel the learner adds
+  ("eschool", "bigu") falls in a gap between the record's sounds, which isn't
+  scored. Where the alignment leaves a gap and the model is at least 90% sure
+  it hears a vowel that neither neighbouring sound accepts, the word that gap
+  belongs to is lowered to an average of 70 (amber) if it was green; an amber
+  or red word keeps its scores. Measured with `scripts/extra_vowel_eval.py`,
+  words coloured as the widget does:
+  - One-vowel insertions in 174 synthetic drill clips, word not green:
+    1.7% → 53.4%.
+  - Clean native drill clips (1,176 words): unchanged, 32 not green.
+  - speechocean762 test speakers (181 utterances whose words pair one to one
+    with the record's; 59 where espeak merged words are left out): words
+    rated 10 (perfect) shown red or amber 23.3% → 28.2%; words rated below
+    10, 71.0% → 77.6%. No word turns red: a lowered word averages 70.
+- **Known gaps.** About half of added vowels are still missed, and a vowel
+  swapped for another can also be reported as added. th
   said as d is accepted (the global ð/d class). th said as t is forgiven more
   often than before.
 
