@@ -163,13 +163,21 @@ def test_packaged_english_r_vowel_said_cleanly_is_not_flagged():
 
 
 def test_an_added_vowel_after_an_r_vowel_marks_that_word():
-    """"farə away": ɑːɹ is split into ɑː + ɹ, so the gap after it follows a
+    """"farə day": ɑːɹ is split into ɑː + ɹ, so the gap after it follows a
     consonant (ɹ) and belongs to "far", not to the next word."""
-    words = [["f", "ɑːɹ"], ["ə", "w", "eɪ"]]
-    frames = said("f", "ɑː", "ɹ") + [{"ɛ": 0.0, None: -5.0}] + said("ə", "w", "eɪ")
+    words = [["f", "ɑːɹ"], ["d", "eɪ"]]
+    frames = said("f", "ɑː", "ɹ") + [{"ɛ": 0.0, None: -5.0}] + said("d", "eɪ")
     res, _ = score(words, frames, cal=replace(load_calibration(), languages={
         "en": replace(load_calibration().languages["en"], extra_vowel=CHECK)}))
     assert res.extra_vowel_words == [0]
+
+
+def test_a_full_form_of_a_reduced_word_is_not_an_added_vowel():
+    """"to" recorded /tə/ but said /tuː/: the uː lands next to the ə."""
+    words = [["t", "ə"], ["s", "k", "uː", "l"]]
+    frames = said("t") + [{"uː": 0.0, None: -5.0}] + said("ə", "s", "k", "uː", "l")
+    res, _ = score(words, frames)
+    assert res.extra_vowel_words == []
 
 
 def test_packaged_check_is_english_only():
