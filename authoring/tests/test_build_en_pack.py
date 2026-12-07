@@ -156,3 +156,39 @@ def test_committed_pack_is_what_the_builder_writes(pack, tmp_path):
 def test_builder_rejects_a_missing_record(tmp_path):
     with pytest.raises(SystemExit, match="no record"):
         bep.build_pack(tmp_path)
+
+
+@pytest.mark.parametrize("body, message", [
+    ("en-x1-c1-a\tA.\nen-x1-c1-a\tA.\n", "appears twice"),
+    ("en-x1-c1-a A.\n", "expected <exercise_id> TAB <sentence>"),
+    ("  # indented comment\n", None),
+])
+def test_tsv_lines_are_checked(tmp_path, body, message):
+    tsv = tmp_path / "drills.tsv"
+    tsv.write_text(body, encoding="utf-8")
+    if message is None:
+        assert bep.read_drills(tsv) == []
+    else:
+        with pytest.raises(SystemExit, match=re.escape(message)):
+            bep.read_drills(tsv)
+
+
+def test_builder_rejects_a_missing_chapter(pack, tmp_path):
+    recs = tmp_path / "en"
+    recs.mkdir()
+    rows = [d for u in pack["units"] for l in u["lessons"] for d in l["drills"] if d["id"].startswith("en-x1-c1-")]
+    for d in rows:
+        (recs / f"{d['id']}.json").write_text(json.dumps(d["phonetics_record"]), encoding="utf-8")
+    tsv = tmp_path / "drills.tsv"
+    tsv.write_text("".join(f"{d['id']}\t{d['prompt']}\n" for d in rows), encoding="utf-8")
+    with pytest.raises(SystemExit, match="no drills for chapter"):
+        bep.build_pack(recs, tsv)
+
+
+def test_builder_rejects_unlabeled_word_spans(pack, tmp_path):
+    d = pack["units"][0]["lessons"][0]["drills"][0]
+    rec = dict(d["phonetics_record"], words=[{k: v for k, v in w.items() if k != "text"}
+                                             for w in d["phonetics_record"]["words"]])
+    (tmp_path / f"{d['id']}.json").write_text(json.dumps(rec), encoding="utf-8")
+    with pytest.raises(SystemExit, match="unlabeled word spans"):
+        bep.load_record(tmp_path, d["id"], d["prompt"])

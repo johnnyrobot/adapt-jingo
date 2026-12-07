@@ -57,12 +57,18 @@ RECORD_KEYS = ("lang", "phones", "ids", "words", "coverage", "unknown", "espeak_
 
 def read_drills(tsv_path: Path = TSV_PATH) -> list[tuple[str, str]]:
     """(exercise_id, sentence) pairs in file order; '#' lines are comments."""
-    rows = []
-    for line in tsv_path.read_text(encoding="utf-8").splitlines():
-        if not line.strip() or line.startswith("#"):
+    rows, seen = [], set()
+    for n, line in enumerate(tsv_path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
             continue
         cols = line.split("\t")
-        rows.append((cols[0].strip(), cols[1].strip()))
+        if len(cols) < 2 or not cols[0].strip() or not cols[1].strip():
+            raise SystemExit(f"{tsv_path}:{n}: expected <exercise_id> TAB <sentence>")
+        exercise_id = cols[0].strip()
+        if exercise_id in seen:
+            raise SystemExit(f"{tsv_path}:{n}: {exercise_id} appears twice")
+        seen.add(exercise_id)
+        rows.append((exercise_id, cols[1].strip()))
     return rows
 
 
@@ -74,7 +80,12 @@ def load_record(records_dir: Path, exercise_id: str, sentence: str) -> dict:
     path = records_dir / f"{exercise_id}.json"
     if not path.is_file():
         raise SystemExit(f"no record for {exercise_id}: {path}")
-    rec = json.loads(path.read_text(encoding="utf-8"))
+    try:
+        rec = json.loads(path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        raise SystemExit(f"{exercise_id}: record is not valid JSON ({e})")
+    if not isinstance(rec, dict):
+        raise SystemExit(f"{exercise_id}: record is not a JSON object")
     missing = [k for k in ("phones", "ids") if not rec.get(k)]
     if missing:
         raise SystemExit(f"{exercise_id}: record lacks {missing}")
@@ -82,10 +93,17 @@ def load_record(records_dir: Path, exercise_id: str, sentence: str) -> dict:
         raise SystemExit(f"{exercise_id}: record lang {rec.get('lang')!r} != {LANGUAGE!r}")
     if len(rec["phones"]) != len(rec["ids"]):
         raise SystemExit(f"{exercise_id}: phones/ids length mismatch")
-    if rec.get("coverage", 0) < 1.0:
+    coverage = rec.get("coverage")
+    if not isinstance(coverage, (int, float)) or coverage < 1.0:
         raise SystemExit(f"{exercise_id}: coverage {rec.get('coverage')} < 1.0")
+    words = rec.get("words")
+    if not isinstance(words, list) or not all(isinstance(w, dict) for w in words):
+        raise SystemExit(f"{exercise_id}: record words must be a list of objects")
+    if not words or not all(w.get("text") for w in words):
+        raise SystemExit(f"{exercise_id}: record has unlabeled word spans; regenerate it "
+                         "(gen_word_records.py) so every word carries its text")
     # Guard against a stale record: its word texts must spell the sentence.
-    word_text = "".join(w.get("text", "") for w in rec.get("words", []))
+    word_text = "".join(w["text"] for w in words)
     if _letters(word_text) != _letters(sentence):
         raise SystemExit(f"{exercise_id}: record words {word_text!r} do not match {sentence!r}")
     return {k: rec[k] for k in RECORD_KEYS if k in rec}
@@ -106,6 +124,9 @@ def build_pack(records_dir: Path, tsv_path: Path = TSV_PATH) -> dict:
             "phonetics_record": load_record(records_dir, exercise_id, sentence),
         })
 
+    missing = sorted(set(CHAPTERS) - set(by_chapter))
+    if missing:
+        raise SystemExit(f"no drills for chapter(s) {missing} in {tsv_path}")
     units = []
     for n in sorted(by_chapter):
         topic = CHAPTERS[n]
