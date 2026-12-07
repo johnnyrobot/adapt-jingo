@@ -2,8 +2,9 @@
 
 These scripts build pronunciation-drill **content packs** (JSON) with embedded
 phonetics records, for import into ADAPT via `php artisan
-libretexts:import-language-pack`. They are **build-time, Mac-only tools** —
-nothing here ships in the product or runs on the box.
+libretexts:import-language-pack`. They are **build-time, workstation tools** —
+nothing here ships in the product or runs on the box. The ones that run G2P
+are Mac-only (below); `build_en_pack.py` runs none and works anywhere.
 
 ## Why Mac-only
 
@@ -76,6 +77,15 @@ export JINGO_ENGINE_SRC=/path/to/other-checkout/engine/src
   the new drills into the Unit 1 exam. Usage:
   ```bash
   python augment_spanish_pack.py <in_pack.json> <out_pack.json>
+  ```
+
+- **`build_en_pack.py`** — builds `service/packs/english-explorations-1.json`
+  from `packs/en-explorations-1.tsv`, one unit per book chapter. It runs no
+  G2P: it embeds the existing English records (from `gen_word_records.py`)
+  verbatim, so it needs no espeak. Usage:
+  ```bash
+  python authoring/build_en_pack.py --records-dir <records>/en \
+      --out service/packs/english-explorations-1.json
   ```
 
 - **`gen_word_records.py`** — writes one scorer record per line of a word or

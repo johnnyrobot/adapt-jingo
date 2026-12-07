@@ -170,6 +170,22 @@ php artisan libretexts:import-language-pack
 This is an **admin/CLI step with no instructor-facing UI**. Instructors work by
 copying pronunciation questions from a pre-seeded course.
 
+#### The English Explorations 1 course (TESOL login demo)
+
+`service/packs/english-explorations-1.json` builds the course
+"English — Explorations 1": four assignments, one per book chapter, 59 drills.
+Its records are already in `JINGO_RECORDS_DIR/en`, so point `--records-dir` at
+a scratch folder rather than at the live records:
+
+1. Back up the ADAPT database (the import writes to it; it is additive and
+   re-running it updates the same course).
+2. Copy the pack into the ADAPT app container and run
+   `php artisan libretexts:import-language-pack <pack> --user=<instructor id> --records-dir=/tmp/en-pack-records`.
+   The Spanish and French courses are owned by user 1.
+3. The importer enrolls the sandbox students, including
+   `student@libretexts.dev`, the login handed to demo attendees.
+4. Log in as that student, record one drill, and check it scores.
+
 ### Adding new words is a workstation task, not a server one
 
 Generating a record requires grapheme-to-phoneme conversion, which needs the

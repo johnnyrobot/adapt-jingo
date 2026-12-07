@@ -1,0 +1,6255 @@
+{
+  "manifest": {
+    "course_title": "English — Explorations 1",
+    "language": "en",
+    "version": "1.0.0",
+    "summary": "Pronunciation drills for chapters 1-4 of Explorations 1: Grammar for the Experienced Beginner (Caisse, Emens-Hesslink, Rueda; CC BY-NC-SA 4.0)."
+  },
+  "course_code": "ENGL-X1",
+  "units": [
+    {
+      "id": "en-x1-u1",
+      "title": "Ch 1 — BE verb",
+      "order": 1,
+      "lessons": [
+        {
+          "id": "en-x1-u1-l1",
+          "title": "BE verb",
+          "order": 1,
+          "drills": [
+            {
+              "id": "en-x1-c1-i-am-happy",
+              "type": "pronunciation",
+              "prompt": "I am happy.",
+              "target_text": "I am happy.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "ɐ",
+                  "m",
+                  "h",
+                  "æ",
+                  "p",
+                  "i"
+                ],
+                "ids": [
+                  37,
+                  20,
+                  13,
+                  39,
+                  36,
+                  18,
+                  10
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "aɪ",
+                      "ɐ",
+                      "m"
+                    ],
+                    "text": "I am"
+                  },
+                  {
+                    "start": 3,
+                    "len": 4,
+                    "phones": [
+                      "h",
+                      "æ",
+                      "p",
+                      "i"
+                    ],
+                    "text": "happy"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-she-is-young",
+              "type": "pronunciation",
+              "prompt": "She is young.",
+              "target_text": "She is young.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ʃ",
+                  "iː",
+                  "ɪ",
+                  "z",
+                  "j",
+                  "ʌ",
+                  "ŋ"
+                ],
+                "ids": [
+                  38,
+                  30,
+                  17,
+                  21,
+                  24,
+                  33,
+                  42
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "ʃ",
+                      "iː"
+                    ],
+                    "text": "She"
+                  },
+                  {
+                    "start": 2,
+                    "len": 2,
+                    "phones": [
+                      "ɪ",
+                      "z"
+                    ],
+                    "text": "is"
+                  },
+                  {
+                    "start": 4,
+                    "len": 3,
+                    "phones": [
+                      "j",
+                      "ʌ",
+                      "ŋ"
+                    ],
+                    "text": "young"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-i-am-a-student",
+              "type": "pronunciation",
+              "prompt": "I am a student.",
+              "target_text": "I am a student.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "ɐ",
+                  "m",
+                  "ɐ",
+                  "s",
+                  "t",
+                  "uː",
+                  "d",
+                  "ə",
+                  "n",
+                  "t"
+                ],
+                "ids": [
+                  37,
+                  20,
+                  13,
+                  20,
+                  5,
+                  6,
+                  46,
+                  12,
+                  7,
+                  4,
+                  6
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "aɪ",
+                      "ɐ",
+                      "m"
+                    ],
+                    "text": "I am"
+                  },
+                  {
+                    "start": 3,
+                    "len": 1,
+                    "phones": [
+                      "ɐ"
+                    ],
+                    "text": "a"
+                  },
+                  {
+                    "start": 4,
+                    "len": 7,
+                    "phones": [
+                      "s",
+                      "t",
+                      "uː",
+                      "d",
+                      "ə",
+                      "n",
+                      "t"
+                    ],
+                    "text": "student"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-from-guatemala",
+              "type": "pronunciation",
+              "prompt": "Ana and Pedro are from Guatemala.",
+              "target_text": "Ana and Pedro are from Guatemala.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ɑː",
+                  "n",
+                  "ə",
+                  "æ",
+                  "n",
+                  "d",
+                  "p",
+                  "ɛ",
+                  "d",
+                  "ɹ",
+                  "oʊ",
+                  "ɑːɹ",
+                  "f",
+                  "ɹ",
+                  "ʌ",
+                  "m",
+                  "ɡ",
+                  "w",
+                  "ɑː",
+                  "ɾ",
+                  "ɪ",
+                  "m",
+                  "ɑː",
+                  "l",
+                  "ə"
+                ],
+                "ids": [
+                  41,
+                  4,
+                  7,
+                  36,
+                  4,
+                  12,
+                  18,
+                  14,
+                  12,
+                  27,
+                  49,
+                  68,
+                  23,
+                  27,
+                  33,
+                  13,
+                  35,
+                  32,
+                  41,
+                  15,
+                  17,
+                  13,
+                  41,
+                  8,
+                  7
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "ɑː",
+                      "n",
+                      "ə"
+                    ],
+                    "text": "Ana"
+                  },
+                  {
+                    "start": 3,
+                    "len": 3,
+                    "phones": [
+                      "æ",
+                      "n",
+                      "d"
+                    ],
+                    "text": "and"
+                  },
+                  {
+                    "start": 6,
+                    "len": 5,
+                    "phones": [
+                      "p",
+                      "ɛ",
+                      "d",
+                      "ɹ",
+                      "oʊ"
+                    ],
+                    "text": "Pedro"
+                  },
+                  {
+                    "start": 11,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "are"
+                  },
+                  {
+                    "start": 12,
+                    "len": 4,
+                    "phones": [
+                      "f",
+                      "ɹ",
+                      "ʌ",
+                      "m"
+                    ],
+                    "text": "from"
+                  },
+                  {
+                    "start": 16,
+                    "len": 9,
+                    "phones": [
+                      "ɡ",
+                      "w",
+                      "ɑː",
+                      "ɾ",
+                      "ɪ",
+                      "m",
+                      "ɑː",
+                      "l",
+                      "ə"
+                    ],
+                    "text": "Guatemala"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-trees-near",
+              "type": "pronunciation",
+              "prompt": "There are trees near our apartment.",
+              "target_text": "There are trees near our apartment.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ð",
+                  "ɛ",
+                  "ɹ",
+                  "ɑːɹ",
+                  "t",
+                  "ɹ",
+                  "iː",
+                  "z",
+                  "n",
+                  "ɪ",
+                  "ɹ",
+                  "aʊ",
+                  "ɚ",
+                  "ɹ",
+                  "ɐ",
+                  "p",
+                  "ɑːɹ",
+                  "t",
+                  "m",
+                  "ə",
+                  "n",
+                  "t"
+                ],
+                "ids": [
+                  22,
+                  14,
+                  27,
+                  68,
+                  6,
+                  27,
+                  30,
+                  21,
+                  4,
+                  17,
+                  27,
+                  53,
+                  43,
+                  27,
+                  20,
+                  18,
+                  68,
+                  6,
+                  13,
+                  7,
+                  4,
+                  6
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 4,
+                    "phones": [
+                      "ð",
+                      "ɛ",
+                      "ɹ",
+                      "ɑːɹ"
+                    ],
+                    "text": "There are"
+                  },
+                  {
+                    "start": 4,
+                    "len": 4,
+                    "phones": [
+                      "t",
+                      "ɹ",
+                      "iː",
+                      "z"
+                    ],
+                    "text": "trees"
+                  },
+                  {
+                    "start": 8,
+                    "len": 3,
+                    "phones": [
+                      "n",
+                      "ɪ",
+                      "ɹ"
+                    ],
+                    "text": "near"
+                  },
+                  {
+                    "start": 11,
+                    "len": 3,
+                    "phones": [
+                      "aʊ",
+                      "ɚ",
+                      "ɹ"
+                    ],
+                    "text": "our"
+                  },
+                  {
+                    "start": 14,
+                    "len": 8,
+                    "phones": [
+                      "ɐ",
+                      "p",
+                      "ɑːɹ",
+                      "t",
+                      "m",
+                      "ə",
+                      "n",
+                      "t"
+                    ],
+                    "text": "apartment"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-im-a-student",
+              "type": "pronunciation",
+              "prompt": "I’m a student.",
+              "target_text": "I’m a student.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "m",
+                  "ɐ",
+                  "s",
+                  "t",
+                  "uː",
+                  "d",
+                  "ə",
+                  "n",
+                  "t"
+                ],
+                "ids": [
+                  37,
+                  13,
+                  20,
+                  5,
+                  6,
+                  46,
+                  12,
+                  7,
+                  4,
+                  6
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "aɪ",
+                      "m"
+                    ],
+                    "text": "I’m"
+                  },
+                  {
+                    "start": 2,
+                    "len": 1,
+                    "phones": [
+                      "ɐ"
+                    ],
+                    "text": "a"
+                  },
+                  {
+                    "start": 3,
+                    "len": 7,
+                    "phones": [
+                      "s",
+                      "t",
+                      "uː",
+                      "d",
+                      "ə",
+                      "n",
+                      "t"
+                    ],
+                    "text": "student"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-shes-at-work",
+              "type": "pronunciation",
+              "prompt": "She’s at work.",
+              "target_text": "She’s at work.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ʃ",
+                  "iː",
+                  "z",
+                  "æ",
+                  "t",
+                  "w",
+                  "ɜː",
+                  "k"
+                ],
+                "ids": [
+                  38,
+                  30,
+                  21,
+                  36,
+                  6,
+                  32,
+                  63,
+                  11
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "ʃ",
+                      "iː",
+                      "z"
+                    ],
+                    "text": "She’s"
+                  },
+                  {
+                    "start": 3,
+                    "len": 2,
+                    "phones": [
+                      "æ",
+                      "t"
+                    ],
+                    "text": "at"
+                  },
+                  {
+                    "start": 5,
+                    "len": 3,
+                    "phones": [
+                      "w",
+                      "ɜː",
+                      "k"
+                    ],
+                    "text": "work"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-were-in-class",
+              "type": "pronunciation",
+              "prompt": "We’re in class.",
+              "target_text": "We’re in class.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "w",
+                  "ɪ",
+                  "ɹ",
+                  "ɪ",
+                  "n",
+                  "k",
+                  "l",
+                  "æ",
+                  "s"
+                ],
+                "ids": [
+                  32,
+                  17,
+                  27,
+                  17,
+                  4,
+                  11,
+                  8,
+                  36,
+                  5
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "w",
+                      "ɪ",
+                      "ɹ"
+                    ],
+                    "text": "We’re"
+                  },
+                  {
+                    "start": 3,
+                    "len": 2,
+                    "phones": [
+                      "ɪ",
+                      "n"
+                    ],
+                    "text": "in"
+                  },
+                  {
+                    "start": 5,
+                    "len": 4,
+                    "phones": [
+                      "k",
+                      "l",
+                      "æ",
+                      "s"
+                    ],
+                    "text": "class"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-theyre-smart",
+              "type": "pronunciation",
+              "prompt": "They’re smart.",
+              "target_text": "They’re smart.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ð",
+                  "eɪ",
+                  "ɚ",
+                  "s",
+                  "m",
+                  "ɑːɹ",
+                  "t"
+                ],
+                "ids": [
+                  22,
+                  44,
+                  43,
+                  5,
+                  13,
+                  68,
+                  6
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "ð",
+                      "eɪ",
+                      "ɚ"
+                    ],
+                    "text": "They’re"
+                  },
+                  {
+                    "start": 3,
+                    "len": 4,
+                    "phones": [
+                      "s",
+                      "m",
+                      "ɑːɹ",
+                      "t"
+                    ],
+                    "text": "smart"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-not-thin",
+              "type": "pronunciation",
+              "prompt": "We are not thin.",
+              "target_text": "We are not thin.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "w",
+                  "iː",
+                  "ɑːɹ",
+                  "n",
+                  "ɑː",
+                  "t",
+                  "θ",
+                  "ɪ",
+                  "n"
+                ],
+                "ids": [
+                  32,
+                  30,
+                  68,
+                  4,
+                  41,
+                  6,
+                  52,
+                  17,
+                  4
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "w",
+                      "iː"
+                    ],
+                    "text": "We"
+                  },
+                  {
+                    "start": 2,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "are"
+                  },
+                  {
+                    "start": 3,
+                    "len": 3,
+                    "phones": [
+                      "n",
+                      "ɑː",
+                      "t"
+                    ],
+                    "text": "not"
+                  },
+                  {
+                    "start": 6,
+                    "len": 3,
+                    "phones": [
+                      "θ",
+                      "ɪ",
+                      "n"
+                    ],
+                    "text": "thin"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-not-tall",
+              "type": "pronunciation",
+              "prompt": "Ana and Pedro are not tall.",
+              "target_text": "Ana and Pedro are not tall.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ɑː",
+                  "n",
+                  "ə",
+                  "æ",
+                  "n",
+                  "d",
+                  "p",
+                  "ɛ",
+                  "d",
+                  "ɹ",
+                  "oʊ",
+                  "ɑːɹ",
+                  "n",
+                  "ɑː",
+                  "t",
+                  "t",
+                  "ɔː",
+                  "l"
+                ],
+                "ids": [
+                  41,
+                  4,
+                  7,
+                  36,
+                  4,
+                  12,
+                  18,
+                  14,
+                  12,
+                  27,
+                  49,
+                  68,
+                  4,
+                  41,
+                  6,
+                  6,
+                  67,
+                  8
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "ɑː",
+                      "n",
+                      "ə"
+                    ],
+                    "text": "Ana"
+                  },
+                  {
+                    "start": 3,
+                    "len": 3,
+                    "phones": [
+                      "æ",
+                      "n",
+                      "d"
+                    ],
+                    "text": "and"
+                  },
+                  {
+                    "start": 6,
+                    "len": 5,
+                    "phones": [
+                      "p",
+                      "ɛ",
+                      "d",
+                      "ɹ",
+                      "oʊ"
+                    ],
+                    "text": "Pedro"
+                  },
+                  {
+                    "start": 11,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "are"
+                  },
+                  {
+                    "start": 12,
+                    "len": 3,
+                    "phones": [
+                      "n",
+                      "ɑː",
+                      "t"
+                    ],
+                    "text": "not"
+                  },
+                  {
+                    "start": 15,
+                    "len": 3,
+                    "phones": [
+                      "t",
+                      "ɔː",
+                      "l"
+                    ],
+                    "text": "tall"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-tigers-arent",
+              "type": "pronunciation",
+              "prompt": "Tigers aren’t blue and orange.",
+              "target_text": "Tigers aren’t blue and orange.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "t",
+                  "aɪ",
+                  "ɡ",
+                  "ɚ",
+                  "z",
+                  "ɑːɹ",
+                  "n",
+                  "t",
+                  "b",
+                  "l",
+                  "uː",
+                  "æ",
+                  "n",
+                  "d",
+                  "ɔ",
+                  "ɹ",
+                  "ɪ",
+                  "n",
+                  "dʒ"
+                ],
+                "ids": [
+                  6,
+                  37,
+                  35,
+                  43,
+                  21,
+                  68,
+                  4,
+                  6,
+                  26,
+                  8,
+                  46,
+                  36,
+                  4,
+                  12,
+                  40,
+                  27,
+                  17,
+                  4,
+                  60
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 5,
+                    "phones": [
+                      "t",
+                      "aɪ",
+                      "ɡ",
+                      "ɚ",
+                      "z"
+                    ],
+                    "text": "Tigers"
+                  },
+                  {
+                    "start": 5,
+                    "len": 3,
+                    "phones": [
+                      "ɑːɹ",
+                      "n",
+                      "t"
+                    ],
+                    "text": "aren’t"
+                  },
+                  {
+                    "start": 8,
+                    "len": 3,
+                    "phones": [
+                      "b",
+                      "l",
+                      "uː"
+                    ],
+                    "text": "blue"
+                  },
+                  {
+                    "start": 11,
+                    "len": 3,
+                    "phones": [
+                      "æ",
+                      "n",
+                      "d"
+                    ],
+                    "text": "and"
+                  },
+                  {
+                    "start": 14,
+                    "len": 5,
+                    "phones": [
+                      "ɔ",
+                      "ɹ",
+                      "ɪ",
+                      "n",
+                      "dʒ"
+                    ],
+                    "text": "orange"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c1-cats-soft",
+              "type": "pronunciation",
+              "prompt": "Are cats soft? Yes, they are.",
+              "target_text": "Are cats soft? Yes, they are.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ɑːɹ",
+                  "k",
+                  "æ",
+                  "t",
+                  "s",
+                  "s",
+                  "ɔ",
+                  "f",
+                  "t",
+                  "j",
+                  "ɛ",
+                  "s",
+                  "ð",
+                  "eɪ",
+                  "ɑːɹ"
+                ],
+                "ids": [
+                  68,
+                  11,
+                  36,
+                  6,
+                  5,
+                  5,
+                  40,
+                  23,
+                  6,
+                  24,
+                  14,
+                  5,
+                  22,
+                  44,
+                  68
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "Are"
+                  },
+                  {
+                    "start": 1,
+                    "len": 4,
+                    "phones": [
+                      "k",
+                      "æ",
+                      "t",
+                      "s"
+                    ],
+                    "text": "cats"
+                  },
+                  {
+                    "start": 5,
+                    "len": 4,
+                    "phones": [
+                      "s",
+                      "ɔ",
+                      "f",
+                      "t"
+                    ],
+                    "text": "soft"
+                  },
+                  {
+                    "start": 9,
+                    "len": 3,
+                    "phones": [
+                      "j",
+                      "ɛ",
+                      "s"
+                    ],
+                    "text": "Yes"
+                  },
+                  {
+                    "start": 12,
+                    "len": 2,
+                    "phones": [
+                      "ð",
+                      "eɪ"
+                    ],
+                    "text": "they"
+                  },
+                  {
+                    "start": 14,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "are"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-x1-u2",
+      "title": "Ch 2 — Present progressive",
+      "order": 2,
+      "lessons": [
+        {
+          "id": "en-x1-u2-l1",
+          "title": "Present progressive",
+          "order": 1,
+          "drills": [
+            {
+              "id": "en-x1-c2-walking-store",
+              "type": "pronunciation",
+              "prompt": "They are walking to the grocery store.",
+              "target_text": "They are walking to the grocery store.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ð",
+                  "eɪ",
+                  "ɑːɹ",
+                  "w",
+                  "ɔː",
+                  "k",
+                  "ɪ",
+                  "ŋ",
+                  "t",
+                  "ə",
+                  "ð",
+                  "ə",
+                  "ɡ",
+                  "ɹ",
+                  "oʊ",
+                  "s",
+                  "ɚ",
+                  "ɹ",
+                  "i",
+                  "s",
+                  "t",
+                  "ɔːɹ"
+                ],
+                "ids": [
+                  22,
+                  44,
+                  68,
+                  32,
+                  67,
+                  11,
+                  17,
+                  42,
+                  6,
+                  7,
+                  22,
+                  7,
+                  35,
+                  27,
+                  49,
+                  5,
+                  43,
+                  27,
+                  10,
+                  5,
+                  6,
+                  71
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "ð",
+                      "eɪ"
+                    ],
+                    "text": "They"
+                  },
+                  {
+                    "start": 2,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "are"
+                  },
+                  {
+                    "start": 3,
+                    "len": 5,
+                    "phones": [
+                      "w",
+                      "ɔː",
+                      "k",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "walking"
+                  },
+                  {
+                    "start": 8,
+                    "len": 2,
+                    "phones": [
+                      "t",
+                      "ə"
+                    ],
+                    "text": "to"
+                  },
+                  {
+                    "start": 10,
+                    "len": 2,
+                    "phones": [
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "the"
+                  },
+                  {
+                    "start": 12,
+                    "len": 7,
+                    "phones": [
+                      "ɡ",
+                      "ɹ",
+                      "oʊ",
+                      "s",
+                      "ɚ",
+                      "ɹ",
+                      "i"
+                    ],
+                    "text": "grocery"
+                  },
+                  {
+                    "start": 19,
+                    "len": 3,
+                    "phones": [
+                      "s",
+                      "t",
+                      "ɔːɹ"
+                    ],
+                    "text": "store"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-raining-hard",
+              "type": "pronunciation",
+              "prompt": "It is raining hard.",
+              "target_text": "It is raining hard.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ɪ",
+                  "ɾ",
+                  "ɪ",
+                  "z",
+                  "ɹ",
+                  "eɪ",
+                  "n",
+                  "ɪ",
+                  "ŋ",
+                  "h",
+                  "ɑːɹ",
+                  "d"
+                ],
+                "ids": [
+                  17,
+                  15,
+                  17,
+                  21,
+                  27,
+                  44,
+                  4,
+                  17,
+                  42,
+                  39,
+                  68,
+                  12
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "ɪ",
+                      "ɾ"
+                    ],
+                    "text": "It"
+                  },
+                  {
+                    "start": 2,
+                    "len": 2,
+                    "phones": [
+                      "ɪ",
+                      "z"
+                    ],
+                    "text": "is"
+                  },
+                  {
+                    "start": 4,
+                    "len": 5,
+                    "phones": [
+                      "ɹ",
+                      "eɪ",
+                      "n",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "raining"
+                  },
+                  {
+                    "start": 9,
+                    "len": 3,
+                    "phones": [
+                      "h",
+                      "ɑːɹ",
+                      "d"
+                    ],
+                    "text": "hard"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-baby-crying",
+              "type": "pronunciation",
+              "prompt": "The baby in the cart behind them is crying.",
+              "target_text": "The baby in the cart behind them is crying.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ð",
+                  "ə",
+                  "b",
+                  "eɪ",
+                  "b",
+                  "i",
+                  "ɪ",
+                  "n",
+                  "ð",
+                  "ə",
+                  "k",
+                  "ɑːɹ",
+                  "t",
+                  "b",
+                  "ᵻ",
+                  "h",
+                  "aɪ",
+                  "n",
+                  "d",
+                  "ð",
+                  "ɛ",
+                  "m",
+                  "ɪ",
+                  "z",
+                  "k",
+                  "ɹ",
+                  "aɪ",
+                  "ɪ",
+                  "ŋ"
+                ],
+                "ids": [
+                  22,
+                  7,
+                  26,
+                  44,
+                  26,
+                  10,
+                  17,
+                  4,
+                  22,
+                  7,
+                  11,
+                  68,
+                  6,
+                  26,
+                  50,
+                  39,
+                  37,
+                  4,
+                  12,
+                  22,
+                  14,
+                  13,
+                  17,
+                  21,
+                  11,
+                  27,
+                  37,
+                  17,
+                  42
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "The"
+                  },
+                  {
+                    "start": 2,
+                    "len": 4,
+                    "phones": [
+                      "b",
+                      "eɪ",
+                      "b",
+                      "i"
+                    ],
+                    "text": "baby"
+                  },
+                  {
+                    "start": 6,
+                    "len": 4,
+                    "phones": [
+                      "ɪ",
+                      "n",
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "in the"
+                  },
+                  {
+                    "start": 10,
+                    "len": 3,
+                    "phones": [
+                      "k",
+                      "ɑːɹ",
+                      "t"
+                    ],
+                    "text": "cart"
+                  },
+                  {
+                    "start": 13,
+                    "len": 6,
+                    "phones": [
+                      "b",
+                      "ᵻ",
+                      "h",
+                      "aɪ",
+                      "n",
+                      "d"
+                    ],
+                    "text": "behind"
+                  },
+                  {
+                    "start": 19,
+                    "len": 3,
+                    "phones": [
+                      "ð",
+                      "ɛ",
+                      "m"
+                    ],
+                    "text": "them"
+                  },
+                  {
+                    "start": 22,
+                    "len": 2,
+                    "phones": [
+                      "ɪ",
+                      "z"
+                    ],
+                    "text": "is"
+                  },
+                  {
+                    "start": 24,
+                    "len": 5,
+                    "phones": [
+                      "k",
+                      "ɹ",
+                      "aɪ",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "crying"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-paying-cash",
+              "type": "pronunciation",
+              "prompt": "Tatiana is paying with cash.",
+              "target_text": "Tatiana is paying with cash.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "t",
+                  "ɑː",
+                  "t",
+                  "j",
+                  "ɑː",
+                  "n",
+                  "ə",
+                  "ɪ",
+                  "z",
+                  "p",
+                  "eɪ",
+                  "ɪ",
+                  "ŋ",
+                  "w",
+                  "ɪ",
+                  "ð",
+                  "k",
+                  "æ",
+                  "ʃ"
+                ],
+                "ids": [
+                  6,
+                  41,
+                  6,
+                  24,
+                  41,
+                  4,
+                  7,
+                  17,
+                  21,
+                  18,
+                  44,
+                  17,
+                  42,
+                  32,
+                  17,
+                  22,
+                  11,
+                  36,
+                  38
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 7,
+                    "phones": [
+                      "t",
+                      "ɑː",
+                      "t",
+                      "j",
+                      "ɑː",
+                      "n",
+                      "ə"
+                    ],
+                    "text": "Tatiana"
+                  },
+                  {
+                    "start": 7,
+                    "len": 2,
+                    "phones": [
+                      "ɪ",
+                      "z"
+                    ],
+                    "text": "is"
+                  },
+                  {
+                    "start": 9,
+                    "len": 4,
+                    "phones": [
+                      "p",
+                      "eɪ",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "paying"
+                  },
+                  {
+                    "start": 13,
+                    "len": 3,
+                    "phones": [
+                      "w",
+                      "ɪ",
+                      "ð"
+                    ],
+                    "text": "with"
+                  },
+                  {
+                    "start": 16,
+                    "len": 3,
+                    "phones": [
+                      "k",
+                      "æ",
+                      "ʃ"
+                    ],
+                    "text": "cash"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-sun-shining",
+              "type": "pronunciation",
+              "prompt": "The sun is shining.",
+              "target_text": "The sun is shining.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ð",
+                  "ə",
+                  "s",
+                  "ʌ",
+                  "n",
+                  "ɪ",
+                  "z",
+                  "ʃ",
+                  "aɪ",
+                  "n",
+                  "ɪ",
+                  "ŋ"
+                ],
+                "ids": [
+                  22,
+                  7,
+                  5,
+                  33,
+                  4,
+                  17,
+                  21,
+                  38,
+                  37,
+                  4,
+                  17,
+                  42
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "The"
+                  },
+                  {
+                    "start": 2,
+                    "len": 3,
+                    "phones": [
+                      "s",
+                      "ʌ",
+                      "n"
+                    ],
+                    "text": "sun"
+                  },
+                  {
+                    "start": 5,
+                    "len": 2,
+                    "phones": [
+                      "ɪ",
+                      "z"
+                    ],
+                    "text": "is"
+                  },
+                  {
+                    "start": 7,
+                    "len": 5,
+                    "phones": [
+                      "ʃ",
+                      "aɪ",
+                      "n",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "shining"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-smiling",
+              "type": "pronunciation",
+              "prompt": "They are smiling.",
+              "target_text": "They are smiling.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ð",
+                  "eɪ",
+                  "ɑːɹ",
+                  "s",
+                  "m",
+                  "aɪ",
+                  "l",
+                  "ɪ",
+                  "ŋ"
+                ],
+                "ids": [
+                  22,
+                  44,
+                  68,
+                  5,
+                  13,
+                  37,
+                  8,
+                  17,
+                  42
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "ð",
+                      "eɪ"
+                    ],
+                    "text": "They"
+                  },
+                  {
+                    "start": 2,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "are"
+                  },
+                  {
+                    "start": 3,
+                    "len": 6,
+                    "phones": [
+                      "s",
+                      "m",
+                      "aɪ",
+                      "l",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "smiling"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-learning-grammar",
+              "type": "pronunciation",
+              "prompt": "I am learning grammar right now.",
+              "target_text": "I am learning grammar right now.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "ɐ",
+                  "m",
+                  "l",
+                  "ɜː",
+                  "n",
+                  "ɪ",
+                  "ŋ",
+                  "ɡ",
+                  "ɹ",
+                  "æ",
+                  "m",
+                  "ɚ",
+                  "ɹ",
+                  "aɪ",
+                  "t",
+                  "n",
+                  "aʊ"
+                ],
+                "ids": [
+                  37,
+                  20,
+                  13,
+                  8,
+                  63,
+                  4,
+                  17,
+                  42,
+                  35,
+                  27,
+                  36,
+                  13,
+                  43,
+                  27,
+                  37,
+                  6,
+                  4,
+                  53
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "aɪ",
+                      "ɐ",
+                      "m"
+                    ],
+                    "text": "I am"
+                  },
+                  {
+                    "start": 3,
+                    "len": 5,
+                    "phones": [
+                      "l",
+                      "ɜː",
+                      "n",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "learning"
+                  },
+                  {
+                    "start": 8,
+                    "len": 5,
+                    "phones": [
+                      "ɡ",
+                      "ɹ",
+                      "æ",
+                      "m",
+                      "ɚ"
+                    ],
+                    "text": "grammar"
+                  },
+                  {
+                    "start": 13,
+                    "len": 3,
+                    "phones": [
+                      "ɹ",
+                      "aɪ",
+                      "t"
+                    ],
+                    "text": "right"
+                  },
+                  {
+                    "start": 16,
+                    "len": 2,
+                    "phones": [
+                      "n",
+                      "aʊ"
+                    ],
+                    "text": "now"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-english-classes",
+              "type": "pronunciation",
+              "prompt": "I am taking English classes this term.",
+              "target_text": "I am taking English classes this term.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "ɐ",
+                  "m",
+                  "t",
+                  "eɪ",
+                  "k",
+                  "ɪ",
+                  "ŋ",
+                  "ɪ",
+                  "ŋ",
+                  "ɡ",
+                  "l",
+                  "ɪ",
+                  "ʃ",
+                  "k",
+                  "l",
+                  "æ",
+                  "s",
+                  "ᵻ",
+                  "z",
+                  "ð",
+                  "ɪ",
+                  "s",
+                  "t",
+                  "ɜː",
+                  "m"
+                ],
+                "ids": [
+                  37,
+                  20,
+                  13,
+                  6,
+                  44,
+                  11,
+                  17,
+                  42,
+                  17,
+                  42,
+                  35,
+                  8,
+                  17,
+                  38,
+                  11,
+                  8,
+                  36,
+                  5,
+                  50,
+                  21,
+                  22,
+                  17,
+                  5,
+                  6,
+                  63,
+                  13
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "aɪ",
+                      "ɐ",
+                      "m"
+                    ],
+                    "text": "I am"
+                  },
+                  {
+                    "start": 3,
+                    "len": 5,
+                    "phones": [
+                      "t",
+                      "eɪ",
+                      "k",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "taking"
+                  },
+                  {
+                    "start": 8,
+                    "len": 6,
+                    "phones": [
+                      "ɪ",
+                      "ŋ",
+                      "ɡ",
+                      "l",
+                      "ɪ",
+                      "ʃ"
+                    ],
+                    "text": "English"
+                  },
+                  {
+                    "start": 14,
+                    "len": 6,
+                    "phones": [
+                      "k",
+                      "l",
+                      "æ",
+                      "s",
+                      "ᵻ",
+                      "z"
+                    ],
+                    "text": "classes"
+                  },
+                  {
+                    "start": 20,
+                    "len": 3,
+                    "phones": [
+                      "ð",
+                      "ɪ",
+                      "s"
+                    ],
+                    "text": "this"
+                  },
+                  {
+                    "start": 23,
+                    "len": 3,
+                    "phones": [
+                      "t",
+                      "ɜː",
+                      "m"
+                    ],
+                    "text": "term"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-taking-bus",
+              "type": "pronunciation",
+              "prompt": "I usually drive to school. This week, I am taking the bus.",
+              "target_text": "I usually drive to school. This week, I am taking the bus.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "j",
+                  "uː",
+                  "ʒ",
+                  "uː",
+                  "əl",
+                  "i",
+                  "d",
+                  "ɹ",
+                  "aɪ",
+                  "v",
+                  "t",
+                  "ə",
+                  "s",
+                  "k",
+                  "uː",
+                  "l",
+                  "ð",
+                  "ɪ",
+                  "s",
+                  "w",
+                  "iː",
+                  "k",
+                  "aɪ",
+                  "ɐ",
+                  "m",
+                  "t",
+                  "eɪ",
+                  "k",
+                  "ɪ",
+                  "ŋ",
+                  "ð",
+                  "ə",
+                  "b",
+                  "ʌ",
+                  "s"
+                ],
+                "ids": [
+                  37,
+                  24,
+                  46,
+                  65,
+                  46,
+                  61,
+                  10,
+                  12,
+                  27,
+                  37,
+                  25,
+                  6,
+                  7,
+                  5,
+                  11,
+                  46,
+                  8,
+                  22,
+                  17,
+                  5,
+                  32,
+                  30,
+                  11,
+                  37,
+                  20,
+                  13,
+                  6,
+                  44,
+                  11,
+                  17,
+                  42,
+                  22,
+                  7,
+                  26,
+                  33,
+                  5
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 1,
+                    "phones": [
+                      "aɪ"
+                    ],
+                    "text": "I"
+                  },
+                  {
+                    "start": 1,
+                    "len": 6,
+                    "phones": [
+                      "j",
+                      "uː",
+                      "ʒ",
+                      "uː",
+                      "əl",
+                      "i"
+                    ],
+                    "text": "usually"
+                  },
+                  {
+                    "start": 7,
+                    "len": 4,
+                    "phones": [
+                      "d",
+                      "ɹ",
+                      "aɪ",
+                      "v"
+                    ],
+                    "text": "drive"
+                  },
+                  {
+                    "start": 11,
+                    "len": 2,
+                    "phones": [
+                      "t",
+                      "ə"
+                    ],
+                    "text": "to"
+                  },
+                  {
+                    "start": 13,
+                    "len": 4,
+                    "phones": [
+                      "s",
+                      "k",
+                      "uː",
+                      "l"
+                    ],
+                    "text": "school"
+                  },
+                  {
+                    "start": 17,
+                    "len": 3,
+                    "phones": [
+                      "ð",
+                      "ɪ",
+                      "s"
+                    ],
+                    "text": "This"
+                  },
+                  {
+                    "start": 20,
+                    "len": 3,
+                    "phones": [
+                      "w",
+                      "iː",
+                      "k"
+                    ],
+                    "text": "week"
+                  },
+                  {
+                    "start": 23,
+                    "len": 3,
+                    "phones": [
+                      "aɪ",
+                      "ɐ",
+                      "m"
+                    ],
+                    "text": "I am"
+                  },
+                  {
+                    "start": 26,
+                    "len": 5,
+                    "phones": [
+                      "t",
+                      "eɪ",
+                      "k",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "taking"
+                  },
+                  {
+                    "start": 31,
+                    "len": 2,
+                    "phones": [
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "the"
+                  },
+                  {
+                    "start": 33,
+                    "len": 3,
+                    "phones": [
+                      "b",
+                      "ʌ",
+                      "s"
+                    ],
+                    "text": "bus"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-isnt-shopping",
+              "type": "pronunciation",
+              "prompt": "Is she shopping right now? No, she isn’t shopping right now.",
+              "target_text": "Is she shopping right now? No, she isn’t shopping right now.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ɪ",
+                  "z",
+                  "ʃ",
+                  "iː",
+                  "ʃ",
+                  "ɑː",
+                  "p",
+                  "ɪ",
+                  "ŋ",
+                  "ɹ",
+                  "aɪ",
+                  "t",
+                  "n",
+                  "aʊ",
+                  "n",
+                  "oʊ",
+                  "ʃ",
+                  "iː",
+                  "ɪ",
+                  "z",
+                  "ə",
+                  "n",
+                  "t",
+                  "ʃ",
+                  "ɑː",
+                  "p",
+                  "ɪ",
+                  "ŋ",
+                  "ɹ",
+                  "aɪ",
+                  "t",
+                  "n",
+                  "aʊ"
+                ],
+                "ids": [
+                  17,
+                  21,
+                  38,
+                  30,
+                  38,
+                  41,
+                  18,
+                  17,
+                  42,
+                  27,
+                  37,
+                  6,
+                  4,
+                  53,
+                  4,
+                  49,
+                  38,
+                  30,
+                  17,
+                  21,
+                  7,
+                  4,
+                  6,
+                  38,
+                  41,
+                  18,
+                  17,
+                  42,
+                  27,
+                  37,
+                  6,
+                  4,
+                  53
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "ɪ",
+                      "z"
+                    ],
+                    "text": "Is"
+                  },
+                  {
+                    "start": 2,
+                    "len": 2,
+                    "phones": [
+                      "ʃ",
+                      "iː"
+                    ],
+                    "text": "she"
+                  },
+                  {
+                    "start": 4,
+                    "len": 5,
+                    "phones": [
+                      "ʃ",
+                      "ɑː",
+                      "p",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "shopping"
+                  },
+                  {
+                    "start": 9,
+                    "len": 3,
+                    "phones": [
+                      "ɹ",
+                      "aɪ",
+                      "t"
+                    ],
+                    "text": "right"
+                  },
+                  {
+                    "start": 12,
+                    "len": 2,
+                    "phones": [
+                      "n",
+                      "aʊ"
+                    ],
+                    "text": "now"
+                  },
+                  {
+                    "start": 14,
+                    "len": 2,
+                    "phones": [
+                      "n",
+                      "oʊ"
+                    ],
+                    "text": "No"
+                  },
+                  {
+                    "start": 16,
+                    "len": 2,
+                    "phones": [
+                      "ʃ",
+                      "iː"
+                    ],
+                    "text": "she"
+                  },
+                  {
+                    "start": 18,
+                    "len": 5,
+                    "phones": [
+                      "ɪ",
+                      "z",
+                      "ə",
+                      "n",
+                      "t"
+                    ],
+                    "text": "isn’t"
+                  },
+                  {
+                    "start": 23,
+                    "len": 5,
+                    "phones": [
+                      "ʃ",
+                      "ɑː",
+                      "p",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "shopping"
+                  },
+                  {
+                    "start": 28,
+                    "len": 3,
+                    "phones": [
+                      "ɹ",
+                      "aɪ",
+                      "t"
+                    ],
+                    "text": "right"
+                  },
+                  {
+                    "start": 31,
+                    "len": 2,
+                    "phones": [
+                      "n",
+                      "aʊ"
+                    ],
+                    "text": "now"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-running",
+              "type": "pronunciation",
+              "prompt": "running",
+              "target_text": "running",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ɹ",
+                  "ʌ",
+                  "n",
+                  "ɪ",
+                  "ŋ"
+                ],
+                "ids": [
+                  27,
+                  33,
+                  4,
+                  17,
+                  42
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 5,
+                    "phones": [
+                      "ɹ",
+                      "ʌ",
+                      "n",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "running"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-swimming",
+              "type": "pronunciation",
+              "prompt": "swimming",
+              "target_text": "swimming",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "s",
+                  "w",
+                  "ɪ",
+                  "m",
+                  "ɪ",
+                  "ŋ"
+                ],
+                "ids": [
+                  5,
+                  32,
+                  17,
+                  13,
+                  17,
+                  42
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 6,
+                    "phones": [
+                      "s",
+                      "w",
+                      "ɪ",
+                      "m",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "swimming"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-stopping",
+              "type": "pronunciation",
+              "prompt": "stopping",
+              "target_text": "stopping",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "s",
+                  "t",
+                  "ɑː",
+                  "p",
+                  "ɪ",
+                  "ŋ"
+                ],
+                "ids": [
+                  5,
+                  6,
+                  41,
+                  18,
+                  17,
+                  42
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 6,
+                    "phones": [
+                      "s",
+                      "t",
+                      "ɑː",
+                      "p",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "stopping"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-writing",
+              "type": "pronunciation",
+              "prompt": "writing",
+              "target_text": "writing",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ɹ",
+                  "aɪ",
+                  "ɾ",
+                  "ɪ",
+                  "ŋ"
+                ],
+                "ids": [
+                  27,
+                  37,
+                  15,
+                  17,
+                  42
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 5,
+                    "phones": [
+                      "ɹ",
+                      "aɪ",
+                      "ɾ",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "writing"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-dancing",
+              "type": "pronunciation",
+              "prompt": "dancing",
+              "target_text": "dancing",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "d",
+                  "æ",
+                  "n",
+                  "s",
+                  "ɪ",
+                  "ŋ"
+                ],
+                "ids": [
+                  12,
+                  36,
+                  4,
+                  5,
+                  17,
+                  42
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 6,
+                    "phones": [
+                      "d",
+                      "æ",
+                      "n",
+                      "s",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "dancing"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c2-playing",
+              "type": "pronunciation",
+              "prompt": "playing",
+              "target_text": "playing",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "p",
+                  "l",
+                  "eɪ",
+                  "ɪ",
+                  "ŋ"
+                ],
+                "ids": [
+                  18,
+                  8,
+                  44,
+                  17,
+                  42
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 5,
+                    "phones": [
+                      "p",
+                      "l",
+                      "eɪ",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "playing"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-x1-u3",
+      "title": "Ch 3 — Simple present",
+      "order": 3,
+      "lessons": [
+        {
+          "id": "en-x1-u3-l1",
+          "title": "Simple present",
+          "order": 1,
+          "drills": [
+            {
+              "id": "en-x1-c3-laughs",
+              "type": "pronunciation",
+              "prompt": "laughs",
+              "target_text": "laughs",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "l",
+                  "æ",
+                  "f",
+                  "s"
+                ],
+                "ids": [
+                  8,
+                  36,
+                  23,
+                  5
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 4,
+                    "phones": [
+                      "l",
+                      "æ",
+                      "f",
+                      "s"
+                    ],
+                    "text": "laughs"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-sleeps",
+              "type": "pronunciation",
+              "prompt": "sleeps",
+              "target_text": "sleeps",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "s",
+                  "l",
+                  "iː",
+                  "p",
+                  "s"
+                ],
+                "ids": [
+                  5,
+                  8,
+                  30,
+                  18,
+                  5
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 5,
+                    "phones": [
+                      "s",
+                      "l",
+                      "iː",
+                      "p",
+                      "s"
+                    ],
+                    "text": "sleeps"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-rides",
+              "type": "pronunciation",
+              "prompt": "rides",
+              "target_text": "rides",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ɹ",
+                  "aɪ",
+                  "d",
+                  "z"
+                ],
+                "ids": [
+                  27,
+                  37,
+                  12,
+                  21
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 4,
+                    "phones": [
+                      "ɹ",
+                      "aɪ",
+                      "d",
+                      "z"
+                    ],
+                    "text": "rides"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-plays",
+              "type": "pronunciation",
+              "prompt": "plays",
+              "target_text": "plays",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "p",
+                  "l",
+                  "eɪ",
+                  "z"
+                ],
+                "ids": [
+                  18,
+                  8,
+                  44,
+                  21
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 4,
+                    "phones": [
+                      "p",
+                      "l",
+                      "eɪ",
+                      "z"
+                    ],
+                    "text": "plays"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-teaches",
+              "type": "pronunciation",
+              "prompt": "teaches",
+              "target_text": "teaches",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "t",
+                  "iː",
+                  "tʃ",
+                  "ᵻ",
+                  "z"
+                ],
+                "ids": [
+                  6,
+                  30,
+                  66,
+                  50,
+                  21
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 5,
+                    "phones": [
+                      "t",
+                      "iː",
+                      "tʃ",
+                      "ᵻ",
+                      "z"
+                    ],
+                    "text": "teaches"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-fixes",
+              "type": "pronunciation",
+              "prompt": "fixes",
+              "target_text": "fixes",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "f",
+                  "ɪ",
+                  "k",
+                  "s",
+                  "ᵻ",
+                  "z"
+                ],
+                "ids": [
+                  23,
+                  17,
+                  11,
+                  5,
+                  50,
+                  21
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 6,
+                    "phones": [
+                      "f",
+                      "ɪ",
+                      "k",
+                      "s",
+                      "ᵻ",
+                      "z"
+                    ],
+                    "text": "fixes"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-lives-sister",
+              "type": "pronunciation",
+              "prompt": "He lives with his sister.",
+              "target_text": "He lives with his sister.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "h",
+                  "iː",
+                  "l",
+                  "ɪ",
+                  "v",
+                  "z",
+                  "w",
+                  "ɪ",
+                  "ð",
+                  "h",
+                  "ɪ",
+                  "z",
+                  "s",
+                  "ɪ",
+                  "s",
+                  "t",
+                  "ɚ"
+                ],
+                "ids": [
+                  39,
+                  30,
+                  8,
+                  17,
+                  25,
+                  21,
+                  32,
+                  17,
+                  22,
+                  39,
+                  17,
+                  21,
+                  5,
+                  17,
+                  5,
+                  6,
+                  43
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "h",
+                      "iː"
+                    ],
+                    "text": "He"
+                  },
+                  {
+                    "start": 2,
+                    "len": 4,
+                    "phones": [
+                      "l",
+                      "ɪ",
+                      "v",
+                      "z"
+                    ],
+                    "text": "lives"
+                  },
+                  {
+                    "start": 6,
+                    "len": 3,
+                    "phones": [
+                      "w",
+                      "ɪ",
+                      "ð"
+                    ],
+                    "text": "with"
+                  },
+                  {
+                    "start": 9,
+                    "len": 3,
+                    "phones": [
+                      "h",
+                      "ɪ",
+                      "z"
+                    ],
+                    "text": "his"
+                  },
+                  {
+                    "start": 12,
+                    "len": 5,
+                    "phones": [
+                      "s",
+                      "ɪ",
+                      "s",
+                      "t",
+                      "ɚ"
+                    ],
+                    "text": "sister"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-cooks-evening",
+              "type": "pronunciation",
+              "prompt": "He cooks for her in the evening.",
+              "target_text": "He cooks for her in the evening.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "h",
+                  "iː",
+                  "k",
+                  "ʊ",
+                  "k",
+                  "s",
+                  "f",
+                  "ɔːɹ",
+                  "h",
+                  "ɜː",
+                  "ɹ",
+                  "ɪ",
+                  "n",
+                  "ð",
+                  "ɪ",
+                  "iː",
+                  "v",
+                  "n",
+                  "ɪ",
+                  "ŋ"
+                ],
+                "ids": [
+                  39,
+                  30,
+                  11,
+                  29,
+                  11,
+                  5,
+                  23,
+                  71,
+                  39,
+                  63,
+                  27,
+                  17,
+                  4,
+                  22,
+                  17,
+                  30,
+                  25,
+                  4,
+                  17,
+                  42
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "h",
+                      "iː"
+                    ],
+                    "text": "He"
+                  },
+                  {
+                    "start": 2,
+                    "len": 4,
+                    "phones": [
+                      "k",
+                      "ʊ",
+                      "k",
+                      "s"
+                    ],
+                    "text": "cooks"
+                  },
+                  {
+                    "start": 6,
+                    "len": 2,
+                    "phones": [
+                      "f",
+                      "ɔːɹ"
+                    ],
+                    "text": "for"
+                  },
+                  {
+                    "start": 8,
+                    "len": 3,
+                    "phones": [
+                      "h",
+                      "ɜː",
+                      "ɹ"
+                    ],
+                    "text": "her"
+                  },
+                  {
+                    "start": 11,
+                    "len": 4,
+                    "phones": [
+                      "ɪ",
+                      "n",
+                      "ð",
+                      "ɪ"
+                    ],
+                    "text": "in the"
+                  },
+                  {
+                    "start": 15,
+                    "len": 5,
+                    "phones": [
+                      "iː",
+                      "v",
+                      "n",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "evening"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-washes-dishes",
+              "type": "pronunciation",
+              "prompt": "He washes the dishes.",
+              "target_text": "He washes the dishes.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "h",
+                  "iː",
+                  "w",
+                  "ɑː",
+                  "ʃ",
+                  "ᵻ",
+                  "z",
+                  "ð",
+                  "ə",
+                  "d",
+                  "ɪ",
+                  "ʃ",
+                  "ᵻ",
+                  "z"
+                ],
+                "ids": [
+                  39,
+                  30,
+                  32,
+                  41,
+                  38,
+                  50,
+                  21,
+                  22,
+                  7,
+                  12,
+                  17,
+                  38,
+                  50,
+                  21
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "h",
+                      "iː"
+                    ],
+                    "text": "He"
+                  },
+                  {
+                    "start": 2,
+                    "len": 5,
+                    "phones": [
+                      "w",
+                      "ɑː",
+                      "ʃ",
+                      "ᵻ",
+                      "z"
+                    ],
+                    "text": "washes"
+                  },
+                  {
+                    "start": 7,
+                    "len": 2,
+                    "phones": [
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "the"
+                  },
+                  {
+                    "start": 9,
+                    "len": 5,
+                    "phones": [
+                      "d",
+                      "ɪ",
+                      "ʃ",
+                      "ᵻ",
+                      "z"
+                    ],
+                    "text": "dishes"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-boys-soccer",
+              "type": "pronunciation",
+              "prompt": "The boys play soccer in the park.",
+              "target_text": "The boys play soccer in the park.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ð",
+                  "ə",
+                  "b",
+                  "ɔɪ",
+                  "z",
+                  "p",
+                  "l",
+                  "eɪ",
+                  "s",
+                  "ɑː",
+                  "k",
+                  "ɚ",
+                  "ɹ",
+                  "ɪ",
+                  "n",
+                  "ð",
+                  "ə",
+                  "p",
+                  "ɑːɹ",
+                  "k"
+                ],
+                "ids": [
+                  22,
+                  7,
+                  26,
+                  100,
+                  21,
+                  18,
+                  8,
+                  44,
+                  5,
+                  41,
+                  11,
+                  43,
+                  27,
+                  17,
+                  4,
+                  22,
+                  7,
+                  18,
+                  68,
+                  11
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "The"
+                  },
+                  {
+                    "start": 2,
+                    "len": 3,
+                    "phones": [
+                      "b",
+                      "ɔɪ",
+                      "z"
+                    ],
+                    "text": "boys"
+                  },
+                  {
+                    "start": 5,
+                    "len": 3,
+                    "phones": [
+                      "p",
+                      "l",
+                      "eɪ"
+                    ],
+                    "text": "play"
+                  },
+                  {
+                    "start": 8,
+                    "len": 5,
+                    "phones": [
+                      "s",
+                      "ɑː",
+                      "k",
+                      "ɚ",
+                      "ɹ"
+                    ],
+                    "text": "soccer"
+                  },
+                  {
+                    "start": 13,
+                    "len": 4,
+                    "phones": [
+                      "ɪ",
+                      "n",
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "in the"
+                  },
+                  {
+                    "start": 17,
+                    "len": 3,
+                    "phones": [
+                      "p",
+                      "ɑːɹ",
+                      "k"
+                    ],
+                    "text": "park"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-cooks-dinner",
+              "type": "pronunciation",
+              "prompt": "How often does he cook dinner? He usually cooks dinner.",
+              "target_text": "How often does he cook dinner? He usually cooks dinner.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "h",
+                  "aʊ",
+                  "ɔ",
+                  "f",
+                  "ə",
+                  "n",
+                  "d",
+                  "ʌ",
+                  "z",
+                  "h",
+                  "iː",
+                  "k",
+                  "ʊ",
+                  "k",
+                  "d",
+                  "ɪ",
+                  "n",
+                  "ɚ",
+                  "h",
+                  "iː",
+                  "j",
+                  "uː",
+                  "ʒ",
+                  "uː",
+                  "əl",
+                  "i",
+                  "k",
+                  "ʊ",
+                  "k",
+                  "s",
+                  "d",
+                  "ɪ",
+                  "n",
+                  "ɚ"
+                ],
+                "ids": [
+                  39,
+                  53,
+                  40,
+                  23,
+                  7,
+                  4,
+                  12,
+                  33,
+                  21,
+                  39,
+                  30,
+                  11,
+                  29,
+                  11,
+                  12,
+                  17,
+                  4,
+                  43,
+                  39,
+                  30,
+                  24,
+                  46,
+                  65,
+                  46,
+                  61,
+                  10,
+                  11,
+                  29,
+                  11,
+                  5,
+                  12,
+                  17,
+                  4,
+                  43
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "h",
+                      "aʊ"
+                    ],
+                    "text": "How"
+                  },
+                  {
+                    "start": 2,
+                    "len": 4,
+                    "phones": [
+                      "ɔ",
+                      "f",
+                      "ə",
+                      "n"
+                    ],
+                    "text": "often"
+                  },
+                  {
+                    "start": 6,
+                    "len": 3,
+                    "phones": [
+                      "d",
+                      "ʌ",
+                      "z"
+                    ],
+                    "text": "does"
+                  },
+                  {
+                    "start": 9,
+                    "len": 2,
+                    "phones": [
+                      "h",
+                      "iː"
+                    ],
+                    "text": "he"
+                  },
+                  {
+                    "start": 11,
+                    "len": 3,
+                    "phones": [
+                      "k",
+                      "ʊ",
+                      "k"
+                    ],
+                    "text": "cook"
+                  },
+                  {
+                    "start": 14,
+                    "len": 4,
+                    "phones": [
+                      "d",
+                      "ɪ",
+                      "n",
+                      "ɚ"
+                    ],
+                    "text": "dinner"
+                  },
+                  {
+                    "start": 18,
+                    "len": 2,
+                    "phones": [
+                      "h",
+                      "iː"
+                    ],
+                    "text": "He"
+                  },
+                  {
+                    "start": 20,
+                    "len": 6,
+                    "phones": [
+                      "j",
+                      "uː",
+                      "ʒ",
+                      "uː",
+                      "əl",
+                      "i"
+                    ],
+                    "text": "usually"
+                  },
+                  {
+                    "start": 26,
+                    "len": 4,
+                    "phones": [
+                      "k",
+                      "ʊ",
+                      "k",
+                      "s"
+                    ],
+                    "text": "cooks"
+                  },
+                  {
+                    "start": 30,
+                    "len": 4,
+                    "phones": [
+                      "d",
+                      "ɪ",
+                      "n",
+                      "ɚ"
+                    ],
+                    "text": "dinner"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-does-not-sing",
+              "type": "pronunciation",
+              "prompt": "He does not sing in the shower.",
+              "target_text": "He does not sing in the shower.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "h",
+                  "iː",
+                  "d",
+                  "ʌ",
+                  "z",
+                  "n",
+                  "ɑː",
+                  "t",
+                  "s",
+                  "ɪ",
+                  "ŋ",
+                  "ɪ",
+                  "n",
+                  "ð",
+                  "ə",
+                  "ʃ",
+                  "aʊ",
+                  "ɚ"
+                ],
+                "ids": [
+                  39,
+                  30,
+                  12,
+                  33,
+                  21,
+                  4,
+                  41,
+                  6,
+                  5,
+                  17,
+                  42,
+                  17,
+                  4,
+                  22,
+                  7,
+                  38,
+                  53,
+                  43
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "h",
+                      "iː"
+                    ],
+                    "text": "He"
+                  },
+                  {
+                    "start": 2,
+                    "len": 6,
+                    "phones": [
+                      "d",
+                      "ʌ",
+                      "z",
+                      "n",
+                      "ɑː",
+                      "t"
+                    ],
+                    "text": "does not"
+                  },
+                  {
+                    "start": 8,
+                    "len": 3,
+                    "phones": [
+                      "s",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "sing"
+                  },
+                  {
+                    "start": 11,
+                    "len": 4,
+                    "phones": [
+                      "ɪ",
+                      "n",
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "in the"
+                  },
+                  {
+                    "start": 15,
+                    "len": 3,
+                    "phones": [
+                      "ʃ",
+                      "aʊ",
+                      "ɚ"
+                    ],
+                    "text": "shower"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-doesnt-eat",
+              "type": "pronunciation",
+              "prompt": "I eat breakfast at home, but Palani doesn’t eat breakfast.",
+              "target_text": "I eat breakfast at home, but Palani doesn’t eat breakfast.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "iː",
+                  "t",
+                  "b",
+                  "ɹ",
+                  "ɛ",
+                  "k",
+                  "f",
+                  "ə",
+                  "s",
+                  "t",
+                  "æ",
+                  "t",
+                  "h",
+                  "oʊ",
+                  "m",
+                  "b",
+                  "ʌ",
+                  "t",
+                  "p",
+                  "æ",
+                  "l",
+                  "ɑː",
+                  "n",
+                  "i",
+                  "d",
+                  "ʌ",
+                  "z",
+                  "ə",
+                  "n",
+                  "t",
+                  "iː",
+                  "t",
+                  "b",
+                  "ɹ",
+                  "ɛ",
+                  "k",
+                  "f",
+                  "ə",
+                  "s",
+                  "t"
+                ],
+                "ids": [
+                  37,
+                  30,
+                  6,
+                  26,
+                  27,
+                  14,
+                  11,
+                  23,
+                  7,
+                  5,
+                  6,
+                  36,
+                  6,
+                  39,
+                  49,
+                  13,
+                  26,
+                  33,
+                  6,
+                  18,
+                  36,
+                  8,
+                  41,
+                  4,
+                  10,
+                  12,
+                  33,
+                  21,
+                  7,
+                  4,
+                  6,
+                  30,
+                  6,
+                  26,
+                  27,
+                  14,
+                  11,
+                  23,
+                  7,
+                  5,
+                  6
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 1,
+                    "phones": [
+                      "aɪ"
+                    ],
+                    "text": "I"
+                  },
+                  {
+                    "start": 1,
+                    "len": 2,
+                    "phones": [
+                      "iː",
+                      "t"
+                    ],
+                    "text": "eat"
+                  },
+                  {
+                    "start": 3,
+                    "len": 8,
+                    "phones": [
+                      "b",
+                      "ɹ",
+                      "ɛ",
+                      "k",
+                      "f",
+                      "ə",
+                      "s",
+                      "t"
+                    ],
+                    "text": "breakfast"
+                  },
+                  {
+                    "start": 11,
+                    "len": 2,
+                    "phones": [
+                      "æ",
+                      "t"
+                    ],
+                    "text": "at"
+                  },
+                  {
+                    "start": 13,
+                    "len": 3,
+                    "phones": [
+                      "h",
+                      "oʊ",
+                      "m"
+                    ],
+                    "text": "home"
+                  },
+                  {
+                    "start": 16,
+                    "len": 3,
+                    "phones": [
+                      "b",
+                      "ʌ",
+                      "t"
+                    ],
+                    "text": "but"
+                  },
+                  {
+                    "start": 19,
+                    "len": 6,
+                    "phones": [
+                      "p",
+                      "æ",
+                      "l",
+                      "ɑː",
+                      "n",
+                      "i"
+                    ],
+                    "text": "Palani"
+                  },
+                  {
+                    "start": 25,
+                    "len": 6,
+                    "phones": [
+                      "d",
+                      "ʌ",
+                      "z",
+                      "ə",
+                      "n",
+                      "t"
+                    ],
+                    "text": "doesn’t"
+                  },
+                  {
+                    "start": 31,
+                    "len": 2,
+                    "phones": [
+                      "iː",
+                      "t"
+                    ],
+                    "text": "eat"
+                  },
+                  {
+                    "start": 33,
+                    "len": 8,
+                    "phones": [
+                      "b",
+                      "ɹ",
+                      "ɛ",
+                      "k",
+                      "f",
+                      "ə",
+                      "s",
+                      "t"
+                    ],
+                    "text": "breakfast"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-drink-coffee",
+              "type": "pronunciation",
+              "prompt": "Does he drink coffee in the morning? No, he doesn’t",
+              "target_text": "Does he drink coffee in the morning? No, he doesn’t",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "d",
+                  "ʌ",
+                  "z",
+                  "h",
+                  "iː",
+                  "d",
+                  "ɹ",
+                  "ɪ",
+                  "ŋ",
+                  "k",
+                  "k",
+                  "ɔ",
+                  "f",
+                  "i",
+                  "ɪ",
+                  "n",
+                  "ð",
+                  "ə",
+                  "m",
+                  "ɔːɹ",
+                  "n",
+                  "ɪ",
+                  "ŋ",
+                  "n",
+                  "oʊ",
+                  "h",
+                  "iː",
+                  "d",
+                  "ʌ",
+                  "z",
+                  "ə",
+                  "n",
+                  "t"
+                ],
+                "ids": [
+                  12,
+                  33,
+                  21,
+                  39,
+                  30,
+                  12,
+                  27,
+                  17,
+                  42,
+                  11,
+                  11,
+                  40,
+                  23,
+                  10,
+                  17,
+                  4,
+                  22,
+                  7,
+                  13,
+                  71,
+                  4,
+                  17,
+                  42,
+                  4,
+                  49,
+                  39,
+                  30,
+                  12,
+                  33,
+                  21,
+                  7,
+                  4,
+                  6
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "d",
+                      "ʌ",
+                      "z"
+                    ],
+                    "text": "Does"
+                  },
+                  {
+                    "start": 3,
+                    "len": 2,
+                    "phones": [
+                      "h",
+                      "iː"
+                    ],
+                    "text": "he"
+                  },
+                  {
+                    "start": 5,
+                    "len": 5,
+                    "phones": [
+                      "d",
+                      "ɹ",
+                      "ɪ",
+                      "ŋ",
+                      "k"
+                    ],
+                    "text": "drink"
+                  },
+                  {
+                    "start": 10,
+                    "len": 4,
+                    "phones": [
+                      "k",
+                      "ɔ",
+                      "f",
+                      "i"
+                    ],
+                    "text": "coffee"
+                  },
+                  {
+                    "start": 14,
+                    "len": 4,
+                    "phones": [
+                      "ɪ",
+                      "n",
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "in the"
+                  },
+                  {
+                    "start": 18,
+                    "len": 5,
+                    "phones": [
+                      "m",
+                      "ɔːɹ",
+                      "n",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "morning"
+                  },
+                  {
+                    "start": 23,
+                    "len": 2,
+                    "phones": [
+                      "n",
+                      "oʊ"
+                    ],
+                    "text": "No"
+                  },
+                  {
+                    "start": 25,
+                    "len": 2,
+                    "phones": [
+                      "h",
+                      "iː"
+                    ],
+                    "text": "he"
+                  },
+                  {
+                    "start": 27,
+                    "len": 6,
+                    "phones": [
+                      "d",
+                      "ʌ",
+                      "z",
+                      "ə",
+                      "n",
+                      "t"
+                    ],
+                    "text": "doesn’t"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-bike-school",
+              "type": "pronunciation",
+              "prompt": "I bike to school, but Palani drives to school.",
+              "target_text": "I bike to school, but Palani drives to school.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "b",
+                  "aɪ",
+                  "k",
+                  "t",
+                  "ə",
+                  "s",
+                  "k",
+                  "uː",
+                  "l",
+                  "b",
+                  "ʌ",
+                  "t",
+                  "p",
+                  "æ",
+                  "l",
+                  "ɑː",
+                  "n",
+                  "i",
+                  "d",
+                  "ɹ",
+                  "aɪ",
+                  "v",
+                  "z",
+                  "t",
+                  "ə",
+                  "s",
+                  "k",
+                  "uː",
+                  "l"
+                ],
+                "ids": [
+                  37,
+                  26,
+                  37,
+                  11,
+                  6,
+                  7,
+                  5,
+                  11,
+                  46,
+                  8,
+                  26,
+                  33,
+                  6,
+                  18,
+                  36,
+                  8,
+                  41,
+                  4,
+                  10,
+                  12,
+                  27,
+                  37,
+                  25,
+                  21,
+                  6,
+                  7,
+                  5,
+                  11,
+                  46,
+                  8
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 1,
+                    "phones": [
+                      "aɪ"
+                    ],
+                    "text": "I"
+                  },
+                  {
+                    "start": 1,
+                    "len": 3,
+                    "phones": [
+                      "b",
+                      "aɪ",
+                      "k"
+                    ],
+                    "text": "bike"
+                  },
+                  {
+                    "start": 4,
+                    "len": 2,
+                    "phones": [
+                      "t",
+                      "ə"
+                    ],
+                    "text": "to"
+                  },
+                  {
+                    "start": 6,
+                    "len": 4,
+                    "phones": [
+                      "s",
+                      "k",
+                      "uː",
+                      "l"
+                    ],
+                    "text": "school"
+                  },
+                  {
+                    "start": 10,
+                    "len": 3,
+                    "phones": [
+                      "b",
+                      "ʌ",
+                      "t"
+                    ],
+                    "text": "but"
+                  },
+                  {
+                    "start": 13,
+                    "len": 6,
+                    "phones": [
+                      "p",
+                      "æ",
+                      "l",
+                      "ɑː",
+                      "n",
+                      "i"
+                    ],
+                    "text": "Palani"
+                  },
+                  {
+                    "start": 19,
+                    "len": 5,
+                    "phones": [
+                      "d",
+                      "ɹ",
+                      "aɪ",
+                      "v",
+                      "z"
+                    ],
+                    "text": "drives"
+                  },
+                  {
+                    "start": 24,
+                    "len": 2,
+                    "phones": [
+                      "t",
+                      "ə"
+                    ],
+                    "text": "to"
+                  },
+                  {
+                    "start": 26,
+                    "len": 4,
+                    "phones": [
+                      "s",
+                      "k",
+                      "uː",
+                      "l"
+                    ],
+                    "text": "school"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c3-takes-shower",
+              "type": "pronunciation",
+              "prompt": "I take a shower in the morning, but Palani takes a shower at night.",
+              "target_text": "I take a shower in the morning, but Palani takes a shower at night.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "t",
+                  "eɪ",
+                  "k",
+                  "ɐ",
+                  "ʃ",
+                  "aʊ",
+                  "ɚ",
+                  "ɹ",
+                  "ɪ",
+                  "n",
+                  "ð",
+                  "ə",
+                  "m",
+                  "ɔːɹ",
+                  "n",
+                  "ɪ",
+                  "ŋ",
+                  "b",
+                  "ʌ",
+                  "t",
+                  "p",
+                  "æ",
+                  "l",
+                  "ɑː",
+                  "n",
+                  "i",
+                  "t",
+                  "eɪ",
+                  "k",
+                  "s",
+                  "ɐ",
+                  "ʃ",
+                  "aʊ",
+                  "ɚ",
+                  "ɹ",
+                  "æ",
+                  "t",
+                  "n",
+                  "aɪ",
+                  "t"
+                ],
+                "ids": [
+                  37,
+                  6,
+                  44,
+                  11,
+                  20,
+                  38,
+                  53,
+                  43,
+                  27,
+                  17,
+                  4,
+                  22,
+                  7,
+                  13,
+                  71,
+                  4,
+                  17,
+                  42,
+                  26,
+                  33,
+                  6,
+                  18,
+                  36,
+                  8,
+                  41,
+                  4,
+                  10,
+                  6,
+                  44,
+                  11,
+                  5,
+                  20,
+                  38,
+                  53,
+                  43,
+                  27,
+                  36,
+                  6,
+                  4,
+                  37,
+                  6
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 1,
+                    "phones": [
+                      "aɪ"
+                    ],
+                    "text": "I"
+                  },
+                  {
+                    "start": 1,
+                    "len": 3,
+                    "phones": [
+                      "t",
+                      "eɪ",
+                      "k"
+                    ],
+                    "text": "take"
+                  },
+                  {
+                    "start": 4,
+                    "len": 1,
+                    "phones": [
+                      "ɐ"
+                    ],
+                    "text": "a"
+                  },
+                  {
+                    "start": 5,
+                    "len": 4,
+                    "phones": [
+                      "ʃ",
+                      "aʊ",
+                      "ɚ",
+                      "ɹ"
+                    ],
+                    "text": "shower"
+                  },
+                  {
+                    "start": 9,
+                    "len": 4,
+                    "phones": [
+                      "ɪ",
+                      "n",
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "in the"
+                  },
+                  {
+                    "start": 13,
+                    "len": 5,
+                    "phones": [
+                      "m",
+                      "ɔːɹ",
+                      "n",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "morning"
+                  },
+                  {
+                    "start": 18,
+                    "len": 3,
+                    "phones": [
+                      "b",
+                      "ʌ",
+                      "t"
+                    ],
+                    "text": "but"
+                  },
+                  {
+                    "start": 21,
+                    "len": 6,
+                    "phones": [
+                      "p",
+                      "æ",
+                      "l",
+                      "ɑː",
+                      "n",
+                      "i"
+                    ],
+                    "text": "Palani"
+                  },
+                  {
+                    "start": 27,
+                    "len": 4,
+                    "phones": [
+                      "t",
+                      "eɪ",
+                      "k",
+                      "s"
+                    ],
+                    "text": "takes"
+                  },
+                  {
+                    "start": 31,
+                    "len": 1,
+                    "phones": [
+                      "ɐ"
+                    ],
+                    "text": "a"
+                  },
+                  {
+                    "start": 32,
+                    "len": 4,
+                    "phones": [
+                      "ʃ",
+                      "aʊ",
+                      "ɚ",
+                      "ɹ"
+                    ],
+                    "text": "shower"
+                  },
+                  {
+                    "start": 36,
+                    "len": 2,
+                    "phones": [
+                      "æ",
+                      "t"
+                    ],
+                    "text": "at"
+                  },
+                  {
+                    "start": 38,
+                    "len": 3,
+                    "phones": [
+                      "n",
+                      "aɪ",
+                      "t"
+                    ],
+                    "text": "night"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-x1-u4",
+      "title": "Ch 4 — Simple present or present progressive",
+      "order": 4,
+      "lessons": [
+        {
+          "id": "en-x1-u4-l1",
+          "title": "Simple present or present progressive",
+          "order": 1,
+          "drills": [
+            {
+              "id": "en-x1-c4-gets-older",
+              "type": "pronunciation",
+              "prompt": "Everyone gets older.",
+              "target_text": "Everyone gets older.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ɛ",
+                  "v",
+                  "ɹ",
+                  "ɪ",
+                  "w",
+                  "ʌ",
+                  "n",
+                  "ɡ",
+                  "ɛ",
+                  "t",
+                  "s",
+                  "oʊ",
+                  "l",
+                  "d",
+                  "ɚ"
+                ],
+                "ids": [
+                  14,
+                  25,
+                  27,
+                  17,
+                  32,
+                  33,
+                  4,
+                  35,
+                  14,
+                  6,
+                  5,
+                  49,
+                  8,
+                  12,
+                  43
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 7,
+                    "phones": [
+                      "ɛ",
+                      "v",
+                      "ɹ",
+                      "ɪ",
+                      "w",
+                      "ʌ",
+                      "n"
+                    ],
+                    "text": "Everyone"
+                  },
+                  {
+                    "start": 7,
+                    "len": 4,
+                    "phones": [
+                      "ɡ",
+                      "ɛ",
+                      "t",
+                      "s"
+                    ],
+                    "text": "gets"
+                  },
+                  {
+                    "start": 11,
+                    "len": 4,
+                    "phones": [
+                      "oʊ",
+                      "l",
+                      "d",
+                      "ɚ"
+                    ],
+                    "text": "older"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-getting-older",
+              "type": "pronunciation",
+              "prompt": "You are getting older right now.",
+              "target_text": "You are getting older right now.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "j",
+                  "uː",
+                  "ɑːɹ",
+                  "ɡ",
+                  "ɛ",
+                  "ɾ",
+                  "ɪ",
+                  "ŋ",
+                  "oʊ",
+                  "l",
+                  "d",
+                  "ɚ",
+                  "ɹ",
+                  "aɪ",
+                  "t",
+                  "n",
+                  "aʊ"
+                ],
+                "ids": [
+                  24,
+                  46,
+                  68,
+                  35,
+                  14,
+                  15,
+                  17,
+                  42,
+                  49,
+                  8,
+                  12,
+                  43,
+                  27,
+                  37,
+                  6,
+                  4,
+                  53
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "j",
+                      "uː"
+                    ],
+                    "text": "You"
+                  },
+                  {
+                    "start": 2,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "are"
+                  },
+                  {
+                    "start": 3,
+                    "len": 5,
+                    "phones": [
+                      "ɡ",
+                      "ɛ",
+                      "ɾ",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "getting"
+                  },
+                  {
+                    "start": 8,
+                    "len": 4,
+                    "phones": [
+                      "oʊ",
+                      "l",
+                      "d",
+                      "ɚ"
+                    ],
+                    "text": "older"
+                  },
+                  {
+                    "start": 12,
+                    "len": 3,
+                    "phones": [
+                      "ɹ",
+                      "aɪ",
+                      "t"
+                    ],
+                    "text": "right"
+                  },
+                  {
+                    "start": 15,
+                    "len": 2,
+                    "phones": [
+                      "n",
+                      "aʊ"
+                    ],
+                    "text": "now"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-ahmed-cake",
+              "type": "pronunciation",
+              "prompt": "Ahmed always eats cake at his birthday party.",
+              "target_text": "Ahmed always eats cake at his birthday party.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "æ",
+                  "x",
+                  "m",
+                  "ɛ",
+                  "d",
+                  "ɔː",
+                  "l",
+                  "w",
+                  "eɪ",
+                  "z",
+                  "iː",
+                  "t",
+                  "s",
+                  "k",
+                  "eɪ",
+                  "k",
+                  "æ",
+                  "t",
+                  "h",
+                  "ɪ",
+                  "z",
+                  "b",
+                  "ɜː",
+                  "θ",
+                  "d",
+                  "eɪ",
+                  "p",
+                  "ɑːɹ",
+                  "ɾ",
+                  "i"
+                ],
+                "ids": [
+                  36,
+                  62,
+                  13,
+                  14,
+                  12,
+                  67,
+                  8,
+                  32,
+                  44,
+                  21,
+                  30,
+                  6,
+                  5,
+                  11,
+                  44,
+                  11,
+                  36,
+                  6,
+                  39,
+                  17,
+                  21,
+                  26,
+                  63,
+                  52,
+                  12,
+                  44,
+                  18,
+                  68,
+                  15,
+                  10
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 5,
+                    "phones": [
+                      "æ",
+                      "x",
+                      "m",
+                      "ɛ",
+                      "d"
+                    ],
+                    "text": "Ahmed"
+                  },
+                  {
+                    "start": 5,
+                    "len": 5,
+                    "phones": [
+                      "ɔː",
+                      "l",
+                      "w",
+                      "eɪ",
+                      "z"
+                    ],
+                    "text": "always"
+                  },
+                  {
+                    "start": 10,
+                    "len": 3,
+                    "phones": [
+                      "iː",
+                      "t",
+                      "s"
+                    ],
+                    "text": "eats"
+                  },
+                  {
+                    "start": 13,
+                    "len": 3,
+                    "phones": [
+                      "k",
+                      "eɪ",
+                      "k"
+                    ],
+                    "text": "cake"
+                  },
+                  {
+                    "start": 16,
+                    "len": 2,
+                    "phones": [
+                      "æ",
+                      "t"
+                    ],
+                    "text": "at"
+                  },
+                  {
+                    "start": 18,
+                    "len": 3,
+                    "phones": [
+                      "h",
+                      "ɪ",
+                      "z"
+                    ],
+                    "text": "his"
+                  },
+                  {
+                    "start": 21,
+                    "len": 5,
+                    "phones": [
+                      "b",
+                      "ɜː",
+                      "θ",
+                      "d",
+                      "eɪ"
+                    ],
+                    "text": "birthday"
+                  },
+                  {
+                    "start": 26,
+                    "len": 4,
+                    "phones": [
+                      "p",
+                      "ɑːɹ",
+                      "ɾ",
+                      "i"
+                    ],
+                    "text": "party"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-studying-grammar",
+              "type": "pronunciation",
+              "prompt": "You are studying grammar this term.",
+              "target_text": "You are studying grammar this term.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "j",
+                  "uː",
+                  "ɑːɹ",
+                  "s",
+                  "t",
+                  "ʌ",
+                  "d",
+                  "i",
+                  "ɪ",
+                  "ŋ",
+                  "ɡ",
+                  "ɹ",
+                  "æ",
+                  "m",
+                  "ɚ",
+                  "ð",
+                  "ɪ",
+                  "s",
+                  "t",
+                  "ɜː",
+                  "m"
+                ],
+                "ids": [
+                  24,
+                  46,
+                  68,
+                  5,
+                  6,
+                  33,
+                  12,
+                  10,
+                  17,
+                  42,
+                  35,
+                  27,
+                  36,
+                  13,
+                  43,
+                  22,
+                  17,
+                  5,
+                  6,
+                  63,
+                  13
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "j",
+                      "uː"
+                    ],
+                    "text": "You"
+                  },
+                  {
+                    "start": 2,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "are"
+                  },
+                  {
+                    "start": 3,
+                    "len": 7,
+                    "phones": [
+                      "s",
+                      "t",
+                      "ʌ",
+                      "d",
+                      "i",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "studying"
+                  },
+                  {
+                    "start": 10,
+                    "len": 5,
+                    "phones": [
+                      "ɡ",
+                      "ɹ",
+                      "æ",
+                      "m",
+                      "ɚ"
+                    ],
+                    "text": "grammar"
+                  },
+                  {
+                    "start": 15,
+                    "len": 3,
+                    "phones": [
+                      "ð",
+                      "ɪ",
+                      "s"
+                    ],
+                    "text": "this"
+                  },
+                  {
+                    "start": 18,
+                    "len": 3,
+                    "phones": [
+                      "t",
+                      "ɜː",
+                      "m"
+                    ],
+                    "text": "term"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-alex-party",
+              "type": "pronunciation",
+              "prompt": "Alex always has a party at his parent’s house.",
+              "target_text": "Alex always has a party at his parent’s house.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "æ",
+                  "l",
+                  "ɪ",
+                  "k",
+                  "s",
+                  "ɔː",
+                  "l",
+                  "w",
+                  "eɪ",
+                  "z",
+                  "h",
+                  "ɐ",
+                  "z",
+                  "ɐ",
+                  "p",
+                  "ɑːɹ",
+                  "ɾ",
+                  "i",
+                  "æ",
+                  "t",
+                  "h",
+                  "ɪ",
+                  "z",
+                  "p",
+                  "ɛ",
+                  "ɹ",
+                  "ə",
+                  "n",
+                  "t",
+                  "s",
+                  "h",
+                  "aʊ",
+                  "s"
+                ],
+                "ids": [
+                  36,
+                  8,
+                  17,
+                  11,
+                  5,
+                  67,
+                  8,
+                  32,
+                  44,
+                  21,
+                  39,
+                  20,
+                  21,
+                  20,
+                  18,
+                  68,
+                  15,
+                  10,
+                  36,
+                  6,
+                  39,
+                  17,
+                  21,
+                  18,
+                  14,
+                  27,
+                  7,
+                  4,
+                  6,
+                  5,
+                  39,
+                  53,
+                  5
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 5,
+                    "phones": [
+                      "æ",
+                      "l",
+                      "ɪ",
+                      "k",
+                      "s"
+                    ],
+                    "text": "Alex"
+                  },
+                  {
+                    "start": 5,
+                    "len": 5,
+                    "phones": [
+                      "ɔː",
+                      "l",
+                      "w",
+                      "eɪ",
+                      "z"
+                    ],
+                    "text": "always"
+                  },
+                  {
+                    "start": 10,
+                    "len": 3,
+                    "phones": [
+                      "h",
+                      "ɐ",
+                      "z"
+                    ],
+                    "text": "has"
+                  },
+                  {
+                    "start": 13,
+                    "len": 1,
+                    "phones": [
+                      "ɐ"
+                    ],
+                    "text": "a"
+                  },
+                  {
+                    "start": 14,
+                    "len": 4,
+                    "phones": [
+                      "p",
+                      "ɑːɹ",
+                      "ɾ",
+                      "i"
+                    ],
+                    "text": "party"
+                  },
+                  {
+                    "start": 18,
+                    "len": 2,
+                    "phones": [
+                      "æ",
+                      "t"
+                    ],
+                    "text": "at"
+                  },
+                  {
+                    "start": 20,
+                    "len": 3,
+                    "phones": [
+                      "h",
+                      "ɪ",
+                      "z"
+                    ],
+                    "text": "his"
+                  },
+                  {
+                    "start": 23,
+                    "len": 7,
+                    "phones": [
+                      "p",
+                      "ɛ",
+                      "ɹ",
+                      "ə",
+                      "n",
+                      "t",
+                      "s"
+                    ],
+                    "text": "parent’s"
+                  },
+                  {
+                    "start": 30,
+                    "len": 3,
+                    "phones": [
+                      "h",
+                      "aʊ",
+                      "s"
+                    ],
+                    "text": "house"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-planning-party",
+              "type": "pronunciation",
+              "prompt": "We are planning John’s party right now.",
+              "target_text": "We are planning John’s party right now.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "w",
+                  "iː",
+                  "ɑːɹ",
+                  "p",
+                  "l",
+                  "æ",
+                  "n",
+                  "ɪ",
+                  "ŋ",
+                  "dʒ",
+                  "ɑː",
+                  "n",
+                  "z",
+                  "p",
+                  "ɑːɹ",
+                  "ɾ",
+                  "i",
+                  "ɹ",
+                  "aɪ",
+                  "t",
+                  "n",
+                  "aʊ"
+                ],
+                "ids": [
+                  32,
+                  30,
+                  68,
+                  18,
+                  8,
+                  36,
+                  4,
+                  17,
+                  42,
+                  60,
+                  41,
+                  4,
+                  21,
+                  18,
+                  68,
+                  15,
+                  10,
+                  27,
+                  37,
+                  6,
+                  4,
+                  53
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "w",
+                      "iː"
+                    ],
+                    "text": "We"
+                  },
+                  {
+                    "start": 2,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "are"
+                  },
+                  {
+                    "start": 3,
+                    "len": 6,
+                    "phones": [
+                      "p",
+                      "l",
+                      "æ",
+                      "n",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "planning"
+                  },
+                  {
+                    "start": 9,
+                    "len": 4,
+                    "phones": [
+                      "dʒ",
+                      "ɑː",
+                      "n",
+                      "z"
+                    ],
+                    "text": "John’s"
+                  },
+                  {
+                    "start": 13,
+                    "len": 4,
+                    "phones": [
+                      "p",
+                      "ɑːɹ",
+                      "ɾ",
+                      "i"
+                    ],
+                    "text": "party"
+                  },
+                  {
+                    "start": 17,
+                    "len": 3,
+                    "phones": [
+                      "ɹ",
+                      "aɪ",
+                      "t"
+                    ],
+                    "text": "right"
+                  },
+                  {
+                    "start": 20,
+                    "len": 2,
+                    "phones": [
+                      "n",
+                      "aʊ"
+                    ],
+                    "text": "now"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-think-spicy",
+              "type": "pronunciation",
+              "prompt": "I think that Thai food is too spicy.",
+              "target_text": "I think that Thai food is too spicy.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "θ",
+                  "ɪ",
+                  "ŋ",
+                  "k",
+                  "ð",
+                  "æ",
+                  "t",
+                  "t",
+                  "aɪ",
+                  "f",
+                  "uː",
+                  "d",
+                  "ɪ",
+                  "z",
+                  "t",
+                  "uː",
+                  "s",
+                  "p",
+                  "aɪ",
+                  "s",
+                  "i"
+                ],
+                "ids": [
+                  37,
+                  52,
+                  17,
+                  42,
+                  11,
+                  22,
+                  36,
+                  6,
+                  6,
+                  37,
+                  23,
+                  46,
+                  12,
+                  17,
+                  21,
+                  6,
+                  46,
+                  5,
+                  18,
+                  37,
+                  5,
+                  10
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 1,
+                    "phones": [
+                      "aɪ"
+                    ],
+                    "text": "I"
+                  },
+                  {
+                    "start": 1,
+                    "len": 4,
+                    "phones": [
+                      "θ",
+                      "ɪ",
+                      "ŋ",
+                      "k"
+                    ],
+                    "text": "think"
+                  },
+                  {
+                    "start": 5,
+                    "len": 3,
+                    "phones": [
+                      "ð",
+                      "æ",
+                      "t"
+                    ],
+                    "text": "that"
+                  },
+                  {
+                    "start": 8,
+                    "len": 2,
+                    "phones": [
+                      "t",
+                      "aɪ"
+                    ],
+                    "text": "Thai"
+                  },
+                  {
+                    "start": 10,
+                    "len": 3,
+                    "phones": [
+                      "f",
+                      "uː",
+                      "d"
+                    ],
+                    "text": "food"
+                  },
+                  {
+                    "start": 13,
+                    "len": 2,
+                    "phones": [
+                      "ɪ",
+                      "z"
+                    ],
+                    "text": "is"
+                  },
+                  {
+                    "start": 15,
+                    "len": 2,
+                    "phones": [
+                      "t",
+                      "uː"
+                    ],
+                    "text": "too"
+                  },
+                  {
+                    "start": 17,
+                    "len": 5,
+                    "phones": [
+                      "s",
+                      "p",
+                      "aɪ",
+                      "s",
+                      "i"
+                    ],
+                    "text": "spicy"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-thinking-sister",
+              "type": "pronunciation",
+              "prompt": "I’m thinking about my sister today.",
+              "target_text": "I’m thinking about my sister today.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "m",
+                  "θ",
+                  "ɪ",
+                  "ŋ",
+                  "k",
+                  "ɪ",
+                  "ŋ",
+                  "ɐ",
+                  "b",
+                  "aʊ",
+                  "t",
+                  "m",
+                  "aɪ",
+                  "s",
+                  "ɪ",
+                  "s",
+                  "t",
+                  "ɚ",
+                  "t",
+                  "ə",
+                  "d",
+                  "eɪ"
+                ],
+                "ids": [
+                  37,
+                  13,
+                  52,
+                  17,
+                  42,
+                  11,
+                  17,
+                  42,
+                  20,
+                  26,
+                  53,
+                  6,
+                  13,
+                  37,
+                  5,
+                  17,
+                  5,
+                  6,
+                  43,
+                  6,
+                  7,
+                  12,
+                  44
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "aɪ",
+                      "m"
+                    ],
+                    "text": "I’m"
+                  },
+                  {
+                    "start": 2,
+                    "len": 6,
+                    "phones": [
+                      "θ",
+                      "ɪ",
+                      "ŋ",
+                      "k",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "thinking"
+                  },
+                  {
+                    "start": 8,
+                    "len": 4,
+                    "phones": [
+                      "ɐ",
+                      "b",
+                      "aʊ",
+                      "t"
+                    ],
+                    "text": "about"
+                  },
+                  {
+                    "start": 12,
+                    "len": 2,
+                    "phones": [
+                      "m",
+                      "aɪ"
+                    ],
+                    "text": "my"
+                  },
+                  {
+                    "start": 14,
+                    "len": 5,
+                    "phones": [
+                      "s",
+                      "ɪ",
+                      "s",
+                      "t",
+                      "ɚ"
+                    ],
+                    "text": "sister"
+                  },
+                  {
+                    "start": 19,
+                    "len": 4,
+                    "phones": [
+                      "t",
+                      "ə",
+                      "d",
+                      "eɪ"
+                    ],
+                    "text": "today"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-kids-fun",
+              "type": "pronunciation",
+              "prompt": "Are the kids having fun? Yes, they are.",
+              "target_text": "Are the kids having fun? Yes, they are.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "ɑːɹ",
+                  "ð",
+                  "ə",
+                  "k",
+                  "ɪ",
+                  "d",
+                  "z",
+                  "h",
+                  "æ",
+                  "v",
+                  "ɪ",
+                  "ŋ",
+                  "f",
+                  "ʌ",
+                  "n",
+                  "j",
+                  "ɛ",
+                  "s",
+                  "ð",
+                  "eɪ",
+                  "ɑːɹ"
+                ],
+                "ids": [
+                  68,
+                  22,
+                  7,
+                  11,
+                  17,
+                  12,
+                  21,
+                  39,
+                  36,
+                  25,
+                  17,
+                  42,
+                  23,
+                  33,
+                  4,
+                  24,
+                  14,
+                  5,
+                  22,
+                  44,
+                  68
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "Are"
+                  },
+                  {
+                    "start": 1,
+                    "len": 2,
+                    "phones": [
+                      "ð",
+                      "ə"
+                    ],
+                    "text": "the"
+                  },
+                  {
+                    "start": 3,
+                    "len": 4,
+                    "phones": [
+                      "k",
+                      "ɪ",
+                      "d",
+                      "z"
+                    ],
+                    "text": "kids"
+                  },
+                  {
+                    "start": 7,
+                    "len": 5,
+                    "phones": [
+                      "h",
+                      "æ",
+                      "v",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "having"
+                  },
+                  {
+                    "start": 12,
+                    "len": 3,
+                    "phones": [
+                      "f",
+                      "ʌ",
+                      "n"
+                    ],
+                    "text": "fun"
+                  },
+                  {
+                    "start": 15,
+                    "len": 3,
+                    "phones": [
+                      "j",
+                      "ɛ",
+                      "s"
+                    ],
+                    "text": "Yes"
+                  },
+                  {
+                    "start": 18,
+                    "len": 2,
+                    "phones": [
+                      "ð",
+                      "eɪ"
+                    ],
+                    "text": "they"
+                  },
+                  {
+                    "start": 20,
+                    "len": 1,
+                    "phones": [
+                      "ɑːɹ"
+                    ],
+                    "text": "are"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-halloween",
+              "type": "pronunciation",
+              "prompt": "Do you like to celebrate Halloween? Yes, I do.",
+              "target_text": "Do you like to celebrate Halloween? Yes, I do.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "d",
+                  "uː",
+                  "j",
+                  "uː",
+                  "l",
+                  "aɪ",
+                  "k",
+                  "t",
+                  "ə",
+                  "s",
+                  "ɛ",
+                  "l",
+                  "ə",
+                  "b",
+                  "ɹ",
+                  "eɪ",
+                  "t",
+                  "h",
+                  "æ",
+                  "l",
+                  "oʊ",
+                  "iː",
+                  "n",
+                  "j",
+                  "ɛ",
+                  "s",
+                  "aɪ",
+                  "d",
+                  "uː"
+                ],
+                "ids": [
+                  12,
+                  46,
+                  24,
+                  46,
+                  8,
+                  37,
+                  11,
+                  6,
+                  7,
+                  5,
+                  14,
+                  8,
+                  7,
+                  26,
+                  27,
+                  44,
+                  6,
+                  39,
+                  36,
+                  8,
+                  49,
+                  30,
+                  4,
+                  24,
+                  14,
+                  5,
+                  37,
+                  12,
+                  46
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 2,
+                    "phones": [
+                      "d",
+                      "uː"
+                    ],
+                    "text": "Do"
+                  },
+                  {
+                    "start": 2,
+                    "len": 2,
+                    "phones": [
+                      "j",
+                      "uː"
+                    ],
+                    "text": "you"
+                  },
+                  {
+                    "start": 4,
+                    "len": 3,
+                    "phones": [
+                      "l",
+                      "aɪ",
+                      "k"
+                    ],
+                    "text": "like"
+                  },
+                  {
+                    "start": 7,
+                    "len": 2,
+                    "phones": [
+                      "t",
+                      "ə"
+                    ],
+                    "text": "to"
+                  },
+                  {
+                    "start": 9,
+                    "len": 8,
+                    "phones": [
+                      "s",
+                      "ɛ",
+                      "l",
+                      "ə",
+                      "b",
+                      "ɹ",
+                      "eɪ",
+                      "t"
+                    ],
+                    "text": "celebrate"
+                  },
+                  {
+                    "start": 17,
+                    "len": 6,
+                    "phones": [
+                      "h",
+                      "æ",
+                      "l",
+                      "oʊ",
+                      "iː",
+                      "n"
+                    ],
+                    "text": "Halloween"
+                  },
+                  {
+                    "start": 23,
+                    "len": 3,
+                    "phones": [
+                      "j",
+                      "ɛ",
+                      "s"
+                    ],
+                    "text": "Yes"
+                  },
+                  {
+                    "start": 26,
+                    "len": 1,
+                    "phones": [
+                      "aɪ"
+                    ],
+                    "text": "I"
+                  },
+                  {
+                    "start": 27,
+                    "len": 2,
+                    "phones": [
+                      "d",
+                      "uː"
+                    ],
+                    "text": "do"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-live-valley",
+              "type": "pronunciation",
+              "prompt": "I live in Happy Valley.",
+              "target_text": "I live in Happy Valley.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "l",
+                  "ɪ",
+                  "v",
+                  "ɪ",
+                  "n",
+                  "h",
+                  "æ",
+                  "p",
+                  "i",
+                  "v",
+                  "æ",
+                  "l",
+                  "i"
+                ],
+                "ids": [
+                  37,
+                  8,
+                  17,
+                  25,
+                  17,
+                  4,
+                  39,
+                  36,
+                  18,
+                  10,
+                  25,
+                  36,
+                  8,
+                  10
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 1,
+                    "phones": [
+                      "aɪ"
+                    ],
+                    "text": "I"
+                  },
+                  {
+                    "start": 1,
+                    "len": 3,
+                    "phones": [
+                      "l",
+                      "ɪ",
+                      "v"
+                    ],
+                    "text": "live"
+                  },
+                  {
+                    "start": 4,
+                    "len": 2,
+                    "phones": [
+                      "ɪ",
+                      "n"
+                    ],
+                    "text": "in"
+                  },
+                  {
+                    "start": 6,
+                    "len": 4,
+                    "phones": [
+                      "h",
+                      "æ",
+                      "p",
+                      "i"
+                    ],
+                    "text": "Happy"
+                  },
+                  {
+                    "start": 10,
+                    "len": 4,
+                    "phones": [
+                      "v",
+                      "æ",
+                      "l",
+                      "i"
+                    ],
+                    "text": "Valley"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-living-valley",
+              "type": "pronunciation",
+              "prompt": "I am living in Happy Valley.",
+              "target_text": "I am living in Happy Valley.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "ɐ",
+                  "m",
+                  "l",
+                  "ɪ",
+                  "v",
+                  "ɪ",
+                  "ŋ",
+                  "ɪ",
+                  "n",
+                  "h",
+                  "æ",
+                  "p",
+                  "i",
+                  "v",
+                  "æ",
+                  "l",
+                  "i"
+                ],
+                "ids": [
+                  37,
+                  20,
+                  13,
+                  8,
+                  17,
+                  25,
+                  17,
+                  42,
+                  17,
+                  4,
+                  39,
+                  36,
+                  18,
+                  10,
+                  25,
+                  36,
+                  8,
+                  10
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "aɪ",
+                      "ɐ",
+                      "m"
+                    ],
+                    "text": "I am"
+                  },
+                  {
+                    "start": 3,
+                    "len": 5,
+                    "phones": [
+                      "l",
+                      "ɪ",
+                      "v",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "living"
+                  },
+                  {
+                    "start": 8,
+                    "len": 2,
+                    "phones": [
+                      "ɪ",
+                      "n"
+                    ],
+                    "text": "in"
+                  },
+                  {
+                    "start": 10,
+                    "len": 4,
+                    "phones": [
+                      "h",
+                      "æ",
+                      "p",
+                      "i"
+                    ],
+                    "text": "Happy"
+                  },
+                  {
+                    "start": 14,
+                    "len": 4,
+                    "phones": [
+                      "v",
+                      "æ",
+                      "l",
+                      "i"
+                    ],
+                    "text": "Valley"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-work-cashier",
+              "type": "pronunciation",
+              "prompt": "I work as a cashier.",
+              "target_text": "I work as a cashier.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "w",
+                  "ɜː",
+                  "k",
+                  "æ",
+                  "z",
+                  "ɐ",
+                  "k",
+                  "æ",
+                  "ʃ",
+                  "ɪɹ"
+                ],
+                "ids": [
+                  37,
+                  32,
+                  63,
+                  11,
+                  36,
+                  21,
+                  20,
+                  11,
+                  36,
+                  38,
+                  97
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 1,
+                    "phones": [
+                      "aɪ"
+                    ],
+                    "text": "I"
+                  },
+                  {
+                    "start": 1,
+                    "len": 3,
+                    "phones": [
+                      "w",
+                      "ɜː",
+                      "k"
+                    ],
+                    "text": "work"
+                  },
+                  {
+                    "start": 4,
+                    "len": 2,
+                    "phones": [
+                      "æ",
+                      "z"
+                    ],
+                    "text": "as"
+                  },
+                  {
+                    "start": 6,
+                    "len": 1,
+                    "phones": [
+                      "ɐ"
+                    ],
+                    "text": "a"
+                  },
+                  {
+                    "start": 7,
+                    "len": 4,
+                    "phones": [
+                      "k",
+                      "æ",
+                      "ʃ",
+                      "ɪɹ"
+                    ],
+                    "text": "cashier"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            },
+            {
+              "id": "en-x1-c4-working-cashier",
+              "type": "pronunciation",
+              "prompt": "I am working as a cashier.",
+              "target_text": "I am working as a cashier.",
+              "grading": "score",
+              "phonetics_record": {
+                "lang": "en",
+                "phones": [
+                  "aɪ",
+                  "ɐ",
+                  "m",
+                  "w",
+                  "ɜː",
+                  "k",
+                  "ɪ",
+                  "ŋ",
+                  "æ",
+                  "z",
+                  "ɐ",
+                  "k",
+                  "æ",
+                  "ʃ",
+                  "ɪɹ"
+                ],
+                "ids": [
+                  37,
+                  20,
+                  13,
+                  32,
+                  63,
+                  11,
+                  17,
+                  42,
+                  36,
+                  21,
+                  20,
+                  11,
+                  36,
+                  38,
+                  97
+                ],
+                "words": [
+                  {
+                    "start": 0,
+                    "len": 3,
+                    "phones": [
+                      "aɪ",
+                      "ɐ",
+                      "m"
+                    ],
+                    "text": "I am"
+                  },
+                  {
+                    "start": 3,
+                    "len": 5,
+                    "phones": [
+                      "w",
+                      "ɜː",
+                      "k",
+                      "ɪ",
+                      "ŋ"
+                    ],
+                    "text": "working"
+                  },
+                  {
+                    "start": 8,
+                    "len": 2,
+                    "phones": [
+                      "æ",
+                      "z"
+                    ],
+                    "text": "as"
+                  },
+                  {
+                    "start": 10,
+                    "len": 1,
+                    "phones": [
+                      "ɐ"
+                    ],
+                    "text": "a"
+                  },
+                  {
+                    "start": 11,
+                    "len": 4,
+                    "phones": [
+                      "k",
+                      "æ",
+                      "ʃ",
+                      "ɪɹ"
+                    ],
+                    "text": "cashier"
+                  }
+                ],
+                "coverage": 1.0,
+                "unknown": [],
+                "espeak_voice": "en-us"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
