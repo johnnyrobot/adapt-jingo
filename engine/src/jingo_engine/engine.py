@@ -158,26 +158,18 @@ def build_payload(
     exclude_abstain = _exclude_abstain_from_aggregates(cal)
     lang = record.get("lang")
     for ps in result.phoneme_scores:
-        tag = tag_map.get(ps.phoneme)
-        reliable = cal.phone_is_reliable(ps.phoneme, lang)
-        uncertainty = cal.phone_uncertainty(
-            ps.phoneme, ps.score, ps.frames, reliable=reliable, lang=lang,
-        )
-        phone_payload = {
-            "phoneme": ps.phoneme,
-            "score": ps.score,
-            "tag": tag,
-            "frames": ps.frames,
-            "reliable": reliable,
-        }
-        if uncertainty is not None:
-            phone_payload["uncertainty"] = uncertainty
-            phone_payload["abstain"] = uncertainty["abstain"]
-        phoneme_scores.append(phone_payload)
+        phoneme_scores.append(_phone_payload(ps.phoneme, ps.score, ps.frames, tag_map.get(ps.phoneme), cal, lang))
+    extra_vowel_words = set(result.extra_vowel_words)
+    check = cal.extra_vowel(lang)
+    if check is not None:
+        for index in sorted(extra_vowel_words):
+            _lower_word_to(check.word_cap, phoneme_scores, record.get("words", []), index,
+                           exclude_abstain=exclude_abstain, cal=cal, lang=lang)
+    for phone_payload in phoneme_scores:
         if _phone_is_actionable(phone_payload, exclude_abstain):
-            aggregate_values.append(ps.score)
-            if tag:
-                tag_totals.setdefault(tag, []).append(ps.score)
+            aggregate_values.append(phone_payload["score"])
+            if phone_payload["tag"]:
+                tag_totals.setdefault(phone_payload["tag"], []).append(phone_payload["score"])
 
     tag_scores = {tag: round(sum(v) / len(v), 1) for tag, v in tag_totals.items()}
     weak_tags = sorted(t for t, s in tag_scores.items() if s < cal.weak_tag_threshold)
@@ -195,7 +187,7 @@ def build_payload(
             phoneme_scores,
             record.get("words", []),
             exclude_abstain=exclude_abstain,
-            extra_vowel_words=set(getattr(result, "extra_vowel_words", ()) or ()),
+            extra_vowel_words=extra_vowel_words,
         ),
         "tag_scores": tag_scores,
         "weak_tags": weak_tags,
@@ -206,6 +198,39 @@ def build_payload(
         "calibration_version": cal.version,
         "provisional": cal.provisional,
     }
+
+
+def _phone_payload(phoneme: str, score: float, frames: int, tag: str | None,
+                   cal: Calibration, lang: str | None) -> dict[str, Any]:
+    reliable = cal.phone_is_reliable(phoneme, lang)
+    payload = {"phoneme": phoneme, "score": score, "tag": tag, "frames": frames, "reliable": reliable}
+    uncertainty = cal.phone_uncertainty(phoneme, score, frames, reliable=reliable, lang=lang)
+    if uncertainty is not None:
+        payload["uncertainty"] = uncertainty
+        payload["abstain"] = uncertainty["abstain"]
+    return payload
+
+
+def _lower_word_to(target: float, phoneme_scores: list[dict[str, Any]], words: list[dict[str, Any]],
+                   index: int, *, exclude_abstain: bool, cal: Calibration, lang: str | None) -> None:
+    """An added vowel was heard in word ``index``: if the word would show above
+    ``target`` (its judged sounds' mean, as the widget colours it), lower every
+    sound by the same amount so the mean lands on ``target``. A word already at
+    or below it keeps its scores, so the check turns a green word amber and
+    never pushes an amber word to red."""
+    if index >= len(words):
+        return
+    start, length = words[index].get("start", 0), words[index].get("len", 0)
+    seg = phoneme_scores[start:start + length]
+    judged = [p for p in seg if _phone_is_actionable(p, exclude_abstain)] or seg
+    if not judged:
+        return
+    excess = sum(p["score"] for p in judged) / len(judged) - target
+    if excess <= 0:
+        return
+    for offset, p in enumerate(seg):
+        lowered = round(max(0.0, p["score"] - excess), 1)
+        phoneme_scores[start + offset] = _phone_payload(p["phoneme"], lowered, p["frames"], p["tag"], cal, lang)
 
 
 def _exclude_abstain_from_aggregates(cal: Calibration) -> bool:

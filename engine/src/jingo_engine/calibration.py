@@ -50,8 +50,10 @@ class UncertaintyConfig:
 class ExtraVowelCheck:
     """Find a vowel the learner added that the record doesn't have ("eschool",
     "bigu"): a stretch the alignment leaves to no sound, where the model is at
-    least min_peak sure it hears a vowel. The word it belongs to scores at most
-    word_cap per sound, so the widget shows it amber, not green."""
+    least min_peak sure it hears a vowel neither neighbouring sound accepts. If
+    the word it belongs to averages above word_cap, every sound is lowered by
+    the same amount so the average is word_cap: a green word shows amber, and
+    an amber or red word is left as it is."""
     min_peak: float
     word_cap: float
 

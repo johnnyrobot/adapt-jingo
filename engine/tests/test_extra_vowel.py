@@ -54,16 +54,31 @@ ADDED_E = {"ɛ": 0.0, None: -5.0}
 SCHOOL = [["s", "k", "uː", "l"]]
 
 
+def payload_scores(res, record, cal=None):
+    payload = build_payload(res, record, calibration=cal or with_english())
+    return [p["score"] for p in payload["phoneme_scores"]], payload
+
+
 def test_an_added_vowel_before_school_makes_it_amber():
-    res, _ = score(SCHOOL, [ADDED_E] + said("s", "k", "uː", "l"))
+    res, record = score(SCHOOL, [ADDED_E] + said("s", "k", "uː", "l"))
     assert res.extra_vowel_words == [0]
-    assert all(p.score <= 70.0 for p in res.phoneme_scores)
+    scores, payload = payload_scores(res, record)
+    assert scores == [70.0] * 4
+    assert payload["word_scores"][0]["extra_vowel"] is True
+    assert payload["overall"] == 70.0
 
 
 def test_school_said_cleanly_stays_green():
-    res, _ = score(SCHOOL, said("s", "k", "uː", "l"))
+    res, record = score(SCHOOL, said("s", "k", "uː", "l"))
     assert res.extra_vowel_words == []
-    assert all(p.score == 100.0 for p in res.phoneme_scores)
+    assert payload_scores(res, record)[0] == [100.0] * 4
+
+
+def test_a_long_vowel_lasting_into_the_gap_is_not_an_added_vowel():
+    """u heard for uː on a second frame the alignment leaves to the blank."""
+    frames = said("s", "k") + [{"uː": 0.0}, {"u": 0.0, None: -3.0}, {None: 0.0}, {"l": 0.0}, {None: 0.0}]
+    res, _ = score(SCHOOL, frames)
+    assert res.extra_vowel_words == []
 
 
 def test_a_faint_vowel_is_not_enough():
@@ -74,9 +89,9 @@ def test_a_faint_vowel_is_not_enough():
 
 @pytest.mark.parametrize("lang", ["es", "fr", None])
 def test_other_languages_are_not_checked(lang):
-    res, _ = score(SCHOOL, [ADDED_E] + said("s", "k", "uː", "l"), lang=lang)
+    res, record = score(SCHOOL, [ADDED_E] + said("s", "k", "uː", "l"), lang=lang)
     assert res.extra_vowel_words == []
-    assert all(p.score == 100.0 for p in res.phoneme_scores)
+    assert payload_scores(res, record)[0] == [100.0] * 4
 
 
 def test_a_vowel_after_a_final_consonant_marks_that_word_only():
@@ -84,19 +99,34 @@ def test_a_vowel_after_a_final_consonant_marks_that_word_only():
     frames = said("b", "ɪ", "ɡ") + [{"ə": 0.0, None: -5.0}] + said("d", "ɔ", "ɡ")
     res, record = score(words, frames)
     assert res.extra_vowel_words == [0]
-    assert [p.score for p in res.phoneme_scores] == [70.0] * 3 + [100.0] * 3
-    payload = build_payload(res, record, calibration=with_english())
+    scores, payload = payload_scores(res, record)
+    assert scores == [70.0] * 3 + [100.0] * 3
     assert [w.get("extra_vowel") for w in payload["word_scores"]] == [True, None]
 
 
-def test_a_word_already_below_the_cap_keeps_its_score():
-    weak = {"k": -4.0, "ʊ": 0.0}  # k heard as something else
-    frames = [ADDED_E, {None: 0.0}, {"s": 0.0}, {None: 0.0}, weak, {None: 0.0},
-              {"uː": 0.0}, {None: 0.0}, {"l": 0.0}, {None: 0.0}]
-    capped, _ = score(SCHOOL, frames)
-    plain, _ = score(SCHOOL, frames, cal=with_english(None))
-    assert plain.phoneme_scores[1].score < 70.0
-    assert capped.phoneme_scores[1].score == plain.phoneme_scores[1].score
+def weak_k(logit):
+    """school with k heard as something else, then an added vowel at the start."""
+    return [ADDED_E, {None: 0.0}, {"s": 0.0}, {None: 0.0}, {"k": -logit, "ʊ": 0.0}, {None: 0.0},
+            {"uː": 0.0}, {None: 0.0}, {"l": 0.0}, {None: 0.0}]
+
+
+def test_a_green_word_with_a_weak_sound_lands_on_amber_not_red():
+    res, record = score(SCHOOL, weak_k(2.5))
+    plain, _ = payload_scores(res, record, cal=with_english(None))
+    assert sum(plain) / 4 >= 75  # green without the check
+    lowered, _ = payload_scores(res, record)
+    assert sum(lowered) / 4 == pytest.approx(70.0, abs=0.1)
+    assert [round(a - b, 1) for a, b in zip(plain, lowered)] == [round(plain[0] - lowered[0], 1)] * 4
+
+
+def test_an_amber_or_red_word_keeps_its_scores():
+    frames = weak_k(12.0)
+    frames[8] = {"l": -12.0, "ʊ": 0.0}  # l missed too: two of four sounds wrong
+    res, record = score(SCHOOL, frames)
+    assert res.extra_vowel_words == [0]
+    plain, _ = payload_scores(res, record, cal=with_english(None))
+    assert sum(plain) / 4 < 60
+    assert payload_scores(res, record)[0] == plain
 
 
 def test_payload_has_no_extra_vowel_key_without_the_check():
@@ -123,6 +153,13 @@ def test_gap_word_between_words_prefers_a_final_consonant():
     # "big apple"-like: ɡ | æ ... and "the dog": ə | d
     assert _gap_word(1, [0, 1], ["ɡ", "æ"]) == 0
     assert _gap_word(1, [0, 1], ["ə", "d"]) == 1
+
+
+def test_packaged_english_r_vowel_said_cleanly_is_not_flagged():
+    """phone_parts split ɑːɹ into two units; the check runs on units."""
+    res, record = score([["k", "ɑːɹ"]], said("k", "ɑː", "ɹ"), cal=load_calibration())
+    assert res.extra_vowel_words == []
+    assert payload_scores(res, record, cal=load_calibration())[0] == [100.0, 100.0]
 
 
 def test_packaged_check_is_english_only():
